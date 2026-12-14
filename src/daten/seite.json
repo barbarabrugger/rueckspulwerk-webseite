@@ -6,7 +6,7 @@
   "absenderin": {
     "name": null,
     "ort": null,
-    "email": null,
+    "email": "kontakt@rueckspulwerk.ch",
     "_hinweis": "Name, Ort und E-Mail werden vor dem Aufschalten eingetragen. Solange null, zeigen Über und Impressum eine offene Stelle."
   },
   "billett": {
