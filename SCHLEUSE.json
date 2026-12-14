@@ -1,7 +1,7 @@
 {
  "schleuse": "Export nur Freigegebenes, siehe Liste unten",
- "erzeugt": "2026-12-14T16:42:27+01:00",
- "stand": "62c03e1",
+ "erzeugt": "2026-12-14T16:49:53+01:00",
+ "stand": "03bd04a",
  "dateien": {
   ".github/workflows/bauen.yml": "2b28e7fc94b6a78e",
   "LIESMICH.md": "363844ff076ced96",
@@ -44,7 +44,7 @@
   "public/bilder/shopville-2026.jpg": "29a68d8046193097",
   "public/zeichen.svg": "3c9bad1215c08283",
   "src/components/Bild.astro": "21b905caf1dd9022",
-  "src/components/Billett.astro": "1f95d3412793c598",
+  "src/components/Billett.astro": "526f87fbb562d1ae",
   "src/components/Film.astro": "134a3b36a14f4d9d",
   "src/components/Stufe.astro": "383d143f918a9b29",
   "src/daten/seite.json": "a5ed57a662a4f49b",
@@ -52,15 +52,15 @@
   "src/lib/srcset.js": "951733f2f7038572",
   "src/lib/weg.js": "52119a4cf0397988",
   "src/pages/404.astro": "642450214c2c2e95",
-  "src/pages/billett.astro": "c209763c73ba412d",
-  "src/pages/datenschutz.astro": "9dcfa1ff4bd7c80a",
+  "src/pages/billett.astro": "0ef3c12118bb1c91",
+  "src/pages/datenschutz.astro": "ab8227a302d28276",
   "src/pages/filme.astro": "afb1b56d2e1a5fe4",
   "src/pages/impressum.astro": "b0f4572d5be5c562",
   "src/pages/index.astro": "cf8021336e329b51",
-  "src/pages/ueber.astro": "f1dee2838aaea709",
+  "src/pages/ueber.astro": "9d20c577bd8005ab",
   "src/pages/werkstatt.astro": "e2285354c6004732",
   "src/pages/wie-gebaut.astro": "1fe10b4b859af39a",
-  "src/paket/paket.json": "cca14ec0389d016c",
+  "src/paket/paket.json": "17da7271a505be94",
   "src/styles/grund.css": "7c15ccc216742bc2"
  }
 }

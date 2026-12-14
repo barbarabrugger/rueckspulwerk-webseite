@@ -19,7 +19,7 @@ const a = seite.absenderin;
         <table class="tafel">
           <tbody>
             <tr><td><b>Verantwortlich</b></td><td>{a.name ?? <span class="offen-stelle">Name folgt</span>}, {a.ort ?? <span class="offen-stelle">Ort folgt</span>}, {a.email ?? <span class="offen-stelle">E-Mail folgt</span>}</td></tr>
-            <tr><td><b>Seite ansehen</b></td><td>Der Server, der diese Seite ausliefert, verarbeitet technisch nötige Angaben wie die IP-Adresse und die aufgerufene Adresse. Anbieter: {seite.hosting ?? <span class="offen-stelle">Anbieter folgt</span>}. Es gibt keine Statistik, keine Werbung und keine Cookies.</td></tr>
+            <tr><td><b>Seite ansehen</b></td><td>Der Server, der diese Seite ausliefert, verarbeitet technisch nötige Angaben wie die IP-Adresse und die aufgerufene Adresse. Anbieter: {seite.hosting ?? <span class="offen-stelle">Anbieter folgt</span>}. Es gibt keine Statistik und keine Cookies.</td></tr>
             <tr><td><b>Tag und Nacht</b></td><td>Wählst du «Tag» oder «Nacht», merkt sich nur dein Browser diese Wahl (lokaler Speicher). Sie wird nicht übertragen.</td></tr>
             <tr><td><b>Schriften</b></td><td>Kommen von dieser Seite selbst, nicht von einem fremden Dienst.</td></tr>
             <tr><td><b>Filme</b></td><td>Auf <a href={weg('filme')}>Filme</a> lädt YouTube erst, wenn du auf «Abspielen» klickst (erweiterter Datenschutzmodus). Ab dann gilt die Datenschutzerklärung von Google. Google LLC sitzt in den USA und ist nach dem Swiss-US Data Privacy Framework zertifiziert. Ein Link «auf YouTube ansehen» öffnet YouTube direkt.</td></tr>
