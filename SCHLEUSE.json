@@ -1,7 +1,7 @@
 {
  "schleuse": "Export nur Freigegebenes, siehe Liste unten",
- "erzeugt": "2026-12-14T08:58:06+01:00",
- "stand": "70bca65",
+ "erzeugt": "2026-12-14T09:12:40+01:00",
+ "stand": "fb6ed08",
  "dateien": {
   ".github/workflows/bauen.yml": "6f3e84572074763c",
   "LIESMICH.md": "363844ff076ced96",
@@ -47,7 +47,7 @@
   "src/components/Billett.astro": "bc3f7a66ca91b839",
   "src/components/Film.astro": "134a3b36a14f4d9d",
   "src/components/Stufe.astro": "383d143f918a9b29",
-  "src/daten/seite.json": "1298fba3da3c89de",
+  "src/daten/seite.json": "629781eb03d8a9a4",
   "src/layouts/Rahmen.astro": "852c6375b07be32c",
   "src/lib/srcset.js": "951733f2f7038572",
   "src/lib/weg.js": "c6c3158f841b8906",
@@ -60,7 +60,7 @@
   "src/pages/ueber.astro": "f1dee2838aaea709",
   "src/pages/werkstatt.astro": "e2285354c6004732",
   "src/pages/wie-gebaut.astro": "1fe10b4b859af39a",
-  "src/paket/paket.json": "2d6b3a4135442a7e",
+  "src/paket/paket.json": "5bd487b11145a2b3",
   "src/styles/grund.css": "7c15ccc216742bc2"
  }
 }
