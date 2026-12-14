@@ -17,8 +17,8 @@
   },
   "aufschalten": true,
   "adresse": {
-    "basis": "/rueckspulwerk-webseite/",
-    "_hinweis": "Unterpfad auf github.io, solange rueckspulwerk.ch nicht auf die Seite zeigt. Mit eigener Domain auf \"/\" setzen. aufschalten=true: die Action stellt main auf GitHub Pages (Barbara 14.12.2026 13:44)."
+    "basis": "/",
+    "_hinweis": "Seit 14.12.2026 15:10 auf rueckspulwerk.ch: \"/\". Ohne eigene Domain (github.io) wäre es \"/rueckspulwerk-webseite/\". aufschalten=true: die Action stellt main auf GitHub Pages (Barbara 14.12.2026 13:44)."
   },
   "hosting": "GitHub Pages (GitHub Inc., USA, nach dem Swiss-US Data Privacy Framework zertifiziert)",
   "nav": [
