@@ -17,6 +17,13 @@ const auswahl = paket.geschichten.slice(0, 6);
 
   <section class="buehne zeitreise" aria-labelledby="regler-titel">
     <div class="blatt rahmen-regler">
+      <div class="auftakt">
+        <p>Zürich HB von 1847 bis heute, Jahr für Jahr als Modell nachgebaut.</p>
+        <div class="knoepfe">
+          <a class="knopf" href={weg('filme')}>Film ansehen</a>
+          <a class="knopf zweit" href={weg('ueber') + '#mitfahren'}>Foto beitragen</a>
+        </div>
+      </div>
       <div class="bildstapel" aria-live="polite">
         {jahre.map((j, i) => (
           i === start

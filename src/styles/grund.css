@@ -170,6 +170,16 @@ figcaption .daten { font-size: .72rem; }
 .knopf:hover { background: var(--goldtext); color: var(--papier); }
 .knopf[disabled], .knopf[aria-disabled="true"] { background: transparent; color: var(--leise); border: 1px dashed var(--leise); cursor: not-allowed; }
 
+/* Auftakt über dem Jahresbild: ein Satz, zwei Knöpfe (Zweitdurchsicht B1, 14.12.2026) */
+.auftakt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 22px; padding: 14px 0 12px; }
+.auftakt p { font-family: var(--titel); font-weight: 600; font-size: clamp(1.15rem, 3.6vw, 1.5rem); line-height: 1.2; color: var(--buehnetext); margin: 0; max-width: 34em; }
+.auftakt .knoepfe { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 760px) { .auftakt { padding-left: 18px; padding-right: 18px; } }
+.buehne .auftakt .knopf { background: var(--gold); color: #17232b; }
+.buehne .auftakt .knopf:hover { background: var(--buehnetext); color: #17232b; }
+.buehne .auftakt .knopf.zweit { background: transparent; color: var(--buehnetext); border: 1px solid var(--buehneleise); }
+.buehne .auftakt .knopf.zweit:hover { border-color: var(--gold); color: var(--gold); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

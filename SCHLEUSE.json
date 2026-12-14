@@ -1,7 +1,7 @@
 {
  "schleuse": "Export nur Freigegebenes, siehe Liste unten",
- "erzeugt": "2026-12-14T16:49:53+01:00",
- "stand": "03bd04a",
+ "erzeugt": "2026-12-14T16:52:43+01:00",
+ "stand": "4a3308c",
  "dateien": {
   ".github/workflows/bauen.yml": "2b28e7fc94b6a78e",
   "LIESMICH.md": "363844ff076ced96",
@@ -56,11 +56,11 @@
   "src/pages/datenschutz.astro": "ab8227a302d28276",
   "src/pages/filme.astro": "afb1b56d2e1a5fe4",
   "src/pages/impressum.astro": "b0f4572d5be5c562",
-  "src/pages/index.astro": "cf8021336e329b51",
+  "src/pages/index.astro": "57704d699eaefcd4",
   "src/pages/ueber.astro": "9d20c577bd8005ab",
   "src/pages/werkstatt.astro": "e2285354c6004732",
   "src/pages/wie-gebaut.astro": "1fe10b4b859af39a",
-  "src/paket/paket.json": "17da7271a505be94",
-  "src/styles/grund.css": "7c15ccc216742bc2"
+  "src/paket/paket.json": "2f928903b64df530",
+  "src/styles/grund.css": "d5c025a59b48215a"
  }
 }
