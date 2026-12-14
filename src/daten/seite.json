@@ -15,7 +15,7 @@
     "url": null,
     "_hinweis": "Der Knopf bleibt aus, solange kein Zahlungsweg gewählt ist."
   },
-  "hosting": null,
+  "hosting": "GitHub Pages (GitHub Inc., USA, nach dem Swiss-US Data Privacy Framework zertifiziert)",
   "nav": [
     { "weg": "", "text": "Start" },
     { "weg": "werkstatt", "text": "Werkstatt" },

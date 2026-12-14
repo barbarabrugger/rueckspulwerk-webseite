@@ -1,20 +1,43 @@
-# Baut die Seite bei jedem Push und Pull Request (nur prüfen, nichts veröffentlichen).
-# Veröffentlichen kommt erst dazu, wenn das Hosting gewählt ist.
+# Baut die Seite bei jedem Push und Pull Request.
+# Aufgeschaltet (GitHub Pages) wird nur von main und nur, wenn die
+# Repo-Variable AUFSCHALTEN den Wert «ja» hat. Diese setzt erst Barbaras Ja.
 name: Seite bauen
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: seite-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   bauen:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run build
+      - if: github.ref == 'refs/heads/main' && vars.AUFSCHALTEN == 'ja'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  aufschalten:
+    if: github.ref == 'refs/heads/main' && vars.AUFSCHALTEN == 'ja'
+    needs: bauen
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
