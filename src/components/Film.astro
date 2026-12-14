@@ -1,0 +1,24 @@
+---
+// Film erst nach Klick: eigenes Vorschaubild, YouTube lädt erst auf Wunsch (Zwei-Klick).
+import { bild } from '../lib/weg.js';
+import paket from '../paket/paket.json';
+const { film } = Astro.props;
+const b = film.vorschau ? paket.bilder[film.vorschau] : null;
+const link = `https://www.youtube.com/watch?v=${film.id}`;
+---
+<article class="film" data-id={film.id}>
+  <div class="filmbild">
+    {b && <img src={bild(b.datei)} width={b.breite} height={b.hoehe} alt={b.alt} loading="lazy" decoding="async" />}
+    <button type="button" class="abspielen" aria-label={`${film.titel} hier abspielen (lädt YouTube)`}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+      Abspielen
+    </button>
+  </div>
+  <div class="filmtext">
+    <h3>{film.titel}</h3>
+    <p class="daten">{film.art} · {film.dauer} · erschienen {film.datum}</p>
+    {film.text && <p>{film.text}</p>}
+    <p class="daten">Erst beim Klick auf «Abspielen» lädt YouTube (Google). Oder direkt: <a href={link} rel="noopener">auf YouTube ansehen</a>.</p>
+    {b && <p class="daten">Vorschaubild: {b.legende}</p>}
+  </div>
+</article>

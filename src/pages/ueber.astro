@@ -1,0 +1,70 @@
+---
+import Rahmen from '../layouts/Rahmen.astro';
+import Billett from '../components/Billett.astro';
+import paket from '../paket/paket.json';
+import seite from '../daten/seite.json';
+import { weg } from '../lib/weg.js';
+const a = seite.absenderin;
+---
+<Rahmen titel="Über" beschreibung="Wer hinter dem Modell des Zürcher Hauptbahnhofs steht, wie man mitfährt und welche Lizenzen gelten."
+        aktiv="ueber" stand={{ angelegt: '14.12.2026', geprueft: paket.erzeugt, reife: 'Entwurf' }}>
+  <div class="seitenkopf">
+    <div class="blatt">
+      <h1>Über</h1>
+      <p class="vorspann">Rückspulwerk baut den Zürcher Hauptbahnhof nach, wie er war und wie er ist: aus Neugier auf Geschichte, Technik und Bau, und mit dem Anspruch, nichts zu behaupten, was sich nicht belegen lässt.</p>
+    </div>
+  </div>
+
+  <section class="abschnitt">
+    <div class="blatt zwei">
+      <div class="feld">
+        <h3>Wer dahinter steht</h3>
+        <p>Rückspulwerk ist ein privates Projekt von {a.name ? <b>{a.name}</b> : <span class="offen-stelle">Name folgt</span>}{a.ort ? `, ${a.ort}` : ''}. Gebaut wird mit KI-Agents, entschieden und abgenommen von einem Menschen, siehe <a href={weg('wie-gebaut')}>Wie gebaut</a>.</p>
+        <p>{seite.fuss_satz}</p>
+      </div>
+      <div class="feld">
+        <h3>Haltung</h3>
+        <ul class="liste">
+          <li>Was belegt ist, ist belegt. Was fehlt, heisst «geschätzt».</li>
+          <li>Eigene Bilder statt Lagerware. Fotos Dritter nur mit freier Lizenz.</li>
+          <li>Namen von Firmen, Zügen und Läden stehen nur als Text, ohne ihre Zeichen.</li>
+          <li>Keine Werbung, keine Statistik, keine Cookies auf dieser Seite.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="mitfahren">
+    <div class="blatt">
+      <h2>Mitfahren</h2>
+      <div class="drei">
+        <div class="feld"><h3>1 Wissen</h3><p>Ein Foto, ein Fahrplan, eine Erinnerung an den Bahnhof. Ein altes Bild aus dem Familienalbum hilft dem Modell mehr als alles andere.</p>
+          <p class="daten">Kontakt: {a.email ? a.email : <span class="offen-stelle">E-Mail folgt</span>}</p></div>
+        <div class="feld"><h3>2 Weitersagen</h3><p>Den Kanal <a href={seite.kanal.url} rel="noopener">{seite.kanal.name}</a> abonnieren, einen Film teilen.</p></div>
+        <div class="feld"><h3>3 Billett lösen</h3><p>Freiwillig, ein Betrag nach Wahl, ohne Gegenleistung.</p><p><a href={weg('billett')}>Zum Billett</a></p></div>
+      </div>
+      <Billett klein />
+    </div>
+  </section>
+
+  <section class="abschnitt" id="lizenzen">
+    <div class="blatt">
+      <h2>Quellen und Lizenzen</h2>
+      <div class="rollen">
+        <table class="tafel">
+          <tbody>
+            <tr><td><b>Modellbilder, Filme, Texte</b></td><td>© {paket.jahr} Rückspulwerk. Bitte frag, bevor du sie anderswo verwendest.</td></tr>
+            <tr><td><b>Quellen</b></td><td>Das Modell stützt sich auf {paket.zahlen.quellen} Quellen: Pläne, Fotos, Zeitungen, Archive, Bücher und offene Daten. Aus geschützten Quellen stammen nur Fakten und Masse. Die Quellen stehen bei jeder Geschichte.</td></tr>
+            <tr><td><b>Schriften</b></td><td>Barlow Condensed, Source Serif 4, IBM Plex Mono, alle unter der SIL Open Font License 1.1, von dieser Seite ausgeliefert.</td></tr>
+            <tr><td><b>Namen</b></td><td>SBB, Zürich HB und andere Namen stehen hier nur, um zu sagen, was gemeint ist. {seite.fuss_satz}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Rahmen>
+
+<style>
+  .liste { padding-left: 1.1em; display: grid; gap: 4px; font-size: .98rem; }
+  #mitfahren .blatt { gap: 30px; }
+</style>

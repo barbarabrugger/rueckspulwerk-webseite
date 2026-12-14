@@ -1,0 +1,108 @@
+---
+import Rahmen from '../layouts/Rahmen.astro';
+import Bild from '../components/Bild.astro';
+import Stufe from '../components/Stufe.astro';
+import paket from '../paket/paket.json';
+import { weg } from '../lib/weg.js';
+
+const z = paket.zahlen;
+const etappen = [
+  { nr: 1, name: 'Schaufenster', was: 'Start, Werkstatt, Filme, Wie gebaut, Über', jetzt: true },
+  { nr: 2, name: 'Belege', was: 'Zeitreise je Epoche, Geschichten, Quellen und Vergleichsblätter' },
+  { nr: 3, name: 'Einsteigen', was: 'Das Modell selbst, zum Herunterladen und im Browser' },
+  { nr: 4, name: 'Schulen und Orte', was: 'Angebote zum Lernen, weitere Bahnhöfe' },
+];
+---
+<Rahmen titel="Werkstatt" beschreibung="Was am Modell des Zürcher Hauptbahnhofs steht, was fehlt und was als Nächstes kommt."
+        aktiv="werkstatt" stand={{ angelegt: '14.12.2026', geprueft: paket.erzeugt, reife: 'Entwurf', daten: true }}>
+
+  <div class="seitenkopf">
+    <div class="blatt">
+      <h1>Werkstatt</h1>
+      <p class="vorspann">Hier entsteht das Modell. Was steht, was fehlt und was als Nächstes kommt, ohne Fassade: Ziele sind ein Fahrplan mit Vorbehalt, kein Versprechen.</p>
+    </div>
+  </div>
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <h2>Stand in Zahlen</h2>
+      <div class="zahlen">
+        <div><b>{z.eintraege}</b><span>Bauteile mit Belegstufe</span></div>
+        <div><b>{z.belegt}</b><span>belegt</span></div>
+        <div><b>{z.abgeleitet}</b><span>abgeleitet</span></div>
+        <div><b>{z.geschaetzt}</b><span>geschätzt</span></div>
+        <div><b>{z.quellen}</b><span>Quellen im Katalog</span></div>
+      </div>
+      <div class="balken" role="img" aria-label={`${z.anteil.belegt} Prozent belegt, ${z.anteil.abgeleitet} Prozent abgeleitet, ${z.anteil.geschaetzt} Prozent geschätzt`}>
+        <i class="b" style={`width:${z.anteil.belegt}%`}></i><i class="a" style={`width:${z.anteil.abgeleitet}%`}></i><i class="g" style={`width:${z.anteil.geschaetzt}%`}></i>
+      </div>
+      <div class="drei">
+        <div class="feld"><Stufe stufe="belegt" /><p>Eine Quelle nennt es: ein Plan, ein Foto, ein Zeitungsbericht, ein Archivstück.</p></div>
+        <div class="feld"><Stufe stufe="abgeleitet" /><p>Aus Belegtem gerechnet, zum Beispiel eine Höhe aus Massstab und Foto.</p></div>
+        <div class="feld"><Stufe stufe="geschaetzt" /><p>Keine Quelle gefunden. Das Modell zeigt es trotzdem, aber markiert. Im Modell schaltet die Taste B die Farben ein.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <h2>Wohin die Reise geht</h2>
+      <div class="rollen">
+        <table class="tafel">
+          <thead><tr><th scope="col">Ziel</th><th scope="col">Worum es geht</th><th scope="col">Stand</th></tr></thead>
+          <tbody>
+            {paket.ziele.map((g) => (
+              <tr><td><b>{g.name}</b></td><td>{g.was}</td><td class="zahl">{g.stand}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="daten">Stand der Ziele zuletzt geprüft am {paket.ziele[0].geprueft?.split('-').reverse().join('.')}. Reihenfolge und Tempo können sich ändern.</p>
+    </div>
+  </section>
+
+  <section class="abschnitt buehne">
+    <div class="blatt">
+      <h2 class="hell">Aus der Werkstatt</h2>
+      <div class="zwei">
+        <Bild name="platz-1933-2026" />
+        <Bild name="roentgen-2026" />
+      </div>
+      <div class="drei">
+        <Bild name="querhalle-2026" />
+        <Bild name="shopville-2026" />
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <h2>Wochenstände</h2>
+      <p>Wenn ein Stück fertig geprüft ist, entsteht ein Wochenstand für Windows, macOS und Linux. Der letzte heisst <b>{z.wochenstand}</b>. Er geht vorerst an einen kleinen Kreis von Testerinnen und Testern, noch nicht öffentlich.</p>
+      <p>Wie ein Stück vom Hinweis bis zum Wochenstand kommt, steht auf <a href={weg('wie-gebaut')}>Wie gebaut</a>.</p>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <h2>Diese Webseite in Etappen</h2>
+      <ol class="etappen">
+        {etappen.map((e) => (
+          <li class={e.jetzt ? 'jetzt' : ''}>
+            <span class="nr">{e.nr}</span>
+            <span><b>{e.name}</b>{e.jetzt && <span class="daten"> · jetzt</span>}<br /><span class="leise">{e.was}</span></span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Rahmen>
+
+<style>
+  .hell { color: var(--buehnetext); }
+  .etappen { list-style: none; padding: 0; display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); border-top: 2px solid var(--tinte); }
+  .etappen li { display: grid; grid-template-columns: auto 1fr; gap: 12px; padding: 14px 14px 14px 0; border-bottom: 1px solid var(--linie); }
+  .etappen .nr { font-family: var(--titel); font-weight: 700; font-size: 2.2rem; line-height: 1; color: var(--leise); font-variant-numeric: tabular-nums; }
+  .etappen .jetzt .nr { color: var(--goldtext); }
+  .etappen .jetzt { border-bottom: 3px solid var(--gold); }
+</style>

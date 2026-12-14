@@ -1,0 +1,26 @@
+---
+import Rahmen from '../layouts/Rahmen.astro';
+import Billett from '../components/Billett.astro';
+import paket from '../paket/paket.json';
+import { weg } from '../lib/weg.js';
+---
+<Rahmen titel="Billett lösen" beschreibung="Freiwillig etwas an das Modell des Zürcher Hauptbahnhofs beitragen, ohne Gegenleistung."
+        aktiv={null} stand={{ angelegt: '14.12.2026', geprueft: paket.erzeugt, reife: 'Entwurf, Schalter geschlossen' }}>
+  <div class="seitenkopf">
+    <div class="blatt">
+      <h1>Billett lösen</h1>
+    </div>
+  </div>
+  <section class="abschnitt">
+    <div class="blatt">
+      <Billett />
+    </div>
+  </section>
+  <section class="abschnitt">
+    <div class="blatt drei">
+      <div class="feld"><h3>Wofür</h3><p>Rechenleistung für Prüfläufe und Filme, Daten und Bilder für das Modell, die Adresse dieser Seite. Was hereinkommt und was es kostet, wird aufgeschrieben.</p></div>
+      <div class="feld"><h3>Was es nicht ist</h3><p>Kein Kauf und kein Abo. Es gibt keine Gegenleistung, keine Stufen und keinen Zähler. Die Fahrt bleibt für alle gratis.</p></div>
+      <div class="feld"><h3>Lieber etwas anderes?</h3><p>Ein Foto, ein Fahrplan oder eine Erinnerung hilft oft mehr. <a href={weg('ueber') + '#mitfahren'}>So geht mitfahren</a>.</p></div>
+    </div>
+  </section>
+</Rahmen>

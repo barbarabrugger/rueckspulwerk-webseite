@@ -1,0 +1,547 @@
+{
+ "erzeugt": "14.12.2026",
+ "datum_kurz": "14.12.26",
+ "jahr": 2026,
+ "stand": "22f51c4",
+ "zahlen": {
+  "quellen": 301,
+  "eintraege": 1518,
+  "belegt": 653,
+  "abgeleitet": 571,
+  "geschaetzt": 294,
+  "anteil": {
+   "belegt": 43,
+   "abgeleitet": 38,
+   "geschaetzt": 19
+  },
+  "geschichten": 18,
+  "geschichten_belegt": 17,
+  "wochenstand": "v2026.12.06",
+  "jahre": "1847–2026"
+ },
+ "bilder": {
+  "jahr-1847": {
+   "datei": "jahr-1847.jpg",
+   "breite": 1600,
+   "hoehe": 900,
+   "varianten": [
+    {
+     "datei": "jahr-1847-800.jpg",
+     "breite": 800
+    },
+    {
+     "datei": "jahr-1847-1200.jpg",
+     "breite": 1200
+    }
+   ],
+   "alt": "Modellbild 1847: Blick von Südwesten über Zürich auf das Bahnhofareal mit dem ersten Bahnhof an der Limmat",
+   "was": "1847 · Erster Bahnhof, Bahn nach Baden",
+   "jahr": 1847,
+   "legende": "Modellbild · Jahr 1847 · Stand a1f7ad3"
+  },
+  "jahr-1871": {
+   "datei": "jahr-1871.jpg",
+   "breite": 1600,
+   "hoehe": 900,
+   "varianten": [
+    {
+     "datei": "jahr-1871-800.jpg",
+     "breite": 800
+    },
+    {
+     "datei": "jahr-1871-1200.jpg",
+     "breite": 1200
+    }
+   ],
+   "alt": "Modellbild 1871: dieselbe Kamera, jetzt steht die grosse Halle von 1871 mit dunklem Dach",
+   "was": "1871 · Die grosse Halle ist eröffnet",
+   "jahr": 1871,
+   "legende": "Modellbild · Jahr 1871 · Stand a1f7ad3"
+  },
+  "jahr-1933": {
+   "datei": "jahr-1933.jpg",
+   "breite": 1600,
+   "hoehe": 900,
+   "varianten": [
+    {
+     "datei": "jahr-1933-800.jpg",
+     "breite": 800
+    },
+    {
+     "datei": "jahr-1933-1200.jpg",
+     "breite": 1200
+    }
+   ],
+   "alt": "Modellbild 1933: die Stadt ist dicht gewachsen, vor der alten Halle liegt die neue Gleishalle",
+   "was": "1933 · Mit Gleishalle, die alte Halle ohne Gleise",
+   "jahr": 1933,
+   "legende": "Modellbild · Jahr 1933 · Stand a1f7ad3"
+  },
+  "jahr-1960": {
+   "datei": "jahr-1960.jpg",
+   "breite": 1600,
+   "hoehe": 900,
+   "varianten": [
+    {
+     "datei": "jahr-1960-800.jpg",
+     "breite": 800
+    },
+    {
+     "datei": "jahr-1960-1200.jpg",
+     "breite": 1200
+    }
+   ],
+   "alt": "Modellbild 1960: Bahnhof mit Gleishalle und Gleisfeld, noch ohne Bauten unter dem Bahnhofplatz",
+   "was": "1960 · Vor dem Shopville",
+   "jahr": 1960,
+   "legende": "Modellbild · Jahr 1960 · Stand a1f7ad3"
+  },
+  "jahr-1990": {
+   "datei": "jahr-1990.jpg",
+   "breite": 1600,
+   "hoehe": 900,
+   "varianten": [
+    {
+     "datei": "jahr-1990-800.jpg",
+     "breite": 800
+    },
+    {
+     "datei": "jahr-1990-1200.jpg",
+     "breite": 1200
+    }
+   ],
+   "alt": "Modellbild 1990: der Bahnhof mit dem neuen Tiefbahnhof Museumstrasse für die S-Bahn",
+   "was": "1990 · S-Bahn, Bahnhof Museumstrasse",
+   "jahr": 1990,
+   "legende": "Modellbild · Jahr 1990 · Stand a1f7ad3"
+  },
+  "jahr-2026": {
+   "datei": "jahr-2026.jpg",
+   "breite": 1600,
+   "hoehe": 900,
+   "varianten": [
+    {
+     "datei": "jahr-2026-800.jpg",
+     "breite": 800
+    },
+    {
+     "datei": "jahr-2026-1200.jpg",
+     "breite": 1200
+    }
+   ],
+   "alt": "Modellbild 2026: der Bahnhof heute, mit dem Durchgangsbahnhof Löwenstrasse unter den Gleisen",
+   "was": "2026 · Heute, mit Löwenstrasse",
+   "jahr": 2026,
+   "legende": "Modellbild · Jahr 2026 · Stand a1f7ad3"
+  },
+  "halle-1871": {
+   "datei": "halle-1871.jpg",
+   "breite": 960,
+   "hoehe": 540,
+   "varianten": [
+    {
+     "datei": "halle-1871-640.jpg",
+     "breite": 640
+    }
+   ],
+   "alt": "Modellbild 1871: Blick in die grosse Halle, in der die Gleise enden",
+   "was": "Halle von 1871 · Bis 1930 endeten die Gleise hier",
+   "jahr": 1871,
+   "legende": "Modellbild · Jahr 1871 · Stand c1b2132"
+  },
+  "gleishalle-1960": {
+   "datei": "gleishalle-1960.jpg",
+   "breite": 960,
+   "hoehe": 540,
+   "varianten": [
+    {
+     "datei": "gleishalle-1960-640.jpg",
+     "breite": 640
+    }
+   ],
+   "alt": "Modellbild 1960: Gleishalle mit Personen- und Gepäckperrons und Zügen",
+   "was": "Gleishalle 1960 · Personen- und Gepäckperrons",
+   "jahr": 1960,
+   "legende": "Modellbild · Jahr 1960 · Stand c1b2132"
+  },
+  "querhalle-2026": {
+   "datei": "querhalle-2026.jpg",
+   "breite": 960,
+   "hoehe": 540,
+   "varianten": [
+    {
+     "datei": "querhalle-2026-640.jpg",
+     "breite": 640
+    }
+   ],
+   "alt": "Modellbild 2026: Querhalle mit Zügen an den Perronenden",
+   "was": "Querhalle 2026",
+   "jahr": 2026,
+   "legende": "Modellbild · Jahr 2026 · Stand c1b2132"
+  },
+  "shopville-2026": {
+   "datei": "shopville-2026.jpg",
+   "breite": 960,
+   "hoehe": 540,
+   "varianten": [
+    {
+     "datei": "shopville-2026-640.jpg",
+     "breite": 640
+    }
+   ],
+   "alt": "Modellbild 2026: Passage im Untergeschoss unter dem Bahnhofplatz",
+   "was": "Shopville 2026 · unter dem Bahnhofplatz",
+   "jahr": 2026,
+   "legende": "Modellbild · Jahr 2026 · Stand c1b2132"
+  },
+  "loewenstrasse-2026": {
+   "datei": "loewenstrasse-2026.jpg",
+   "breite": 960,
+   "hoehe": 540,
+   "varianten": [
+    {
+     "datei": "loewenstrasse-2026-640.jpg",
+     "breite": 640
+    }
+   ],
+   "alt": "Modellbild 2026: Perron im Tiefbahnhof Löwenstrasse",
+   "was": "Bahnhof Löwenstrasse 2026 · 16 m unter den Gleisen",
+   "jahr": 2026,
+   "legende": "Modellbild · Jahr 2026 · Stand c1b2132"
+  },
+  "roentgen-2026": {
+   "datei": "roentgen-2026.jpg",
+   "breite": 1000,
+   "hoehe": 400,
+   "varianten": [],
+   "alt": "Modellbild 2026 im Röntgenblick: alle Ebenen des Bahnhofs übereinander sichtbar",
+   "was": "Röntgenblick 2026 · alle Ebenen auf einmal",
+   "jahr": 2026,
+   "legende": "Modellbild · Jahr 2026 · Stand c1b2132"
+  },
+  "platz-1933-2026": {
+   "datei": "platz-1933-2026.jpg",
+   "breite": 1080,
+   "hoehe": 318,
+   "varianten": [],
+   "alt": "Zwei Modellbilder nebeneinander: der Bahnhofplatz 1933 und 2026 aus derselben Kamera",
+   "was": "Bahnhofplatz 1933 und 2026 · gleiche Kamera",
+   "jahr": "1933 | 2026",
+   "legende": "Modellbild · Jahr 1933 | 2026 · Stand c1b2132"
+  },
+  "film-stellpult-1988": {
+   "datei": "film-stellpult-1988.jpg",
+   "breite": 540,
+   "hoehe": 960,
+   "varianten": [],
+   "alt": "Standbild: oben ein Gleisbildstellpult, unten die Halle, Text «Oben das Stellpult. Unten die Halle. 1988.»",
+   "was": null,
+   "jahr": 1988,
+   "legende": "Standbild aus dem eigenen Film · Jahr 1988"
+  },
+  "film-modell-in-zahlen": {
+   "datei": "film-modell-in-zahlen.jpg",
+   "breite": 540,
+   "hoehe": 960,
+   "varianten": [],
+   "alt": "Standbild: Titeltafel «Das Modell in Zahlen» vor einem Perron mit Rolltreppe",
+   "was": null,
+   "jahr": 2026,
+   "legende": "Standbild aus dem eigenen Film · Jahr 2026"
+  },
+  "film-zeitraffer": {
+   "datei": "film-zeitraffer.jpg",
+   "breite": 506,
+   "hoehe": 900,
+   "varianten": [],
+   "alt": "Modellbild 1933 im Hochformat: die Stadt mit Gleishalle und altem Bahnhof aus der Höhe",
+   "was": null,
+   "jahr": 1933,
+   "legende": "Modellbild · Jahr 1933 · Stand 22f51c4"
+  }
+ },
+ "jahre": [
+  "jahr-1847",
+  "jahr-1871",
+  "jahr-1933",
+  "jahr-1960",
+  "jahr-1990",
+  "jahr-2026"
+ ],
+ "geschichten": [
+  {
+   "titel": "Brötli im Frühzug",
+   "datum": "1847",
+   "von": 1847,
+   "text": "Bei hohem Besuch servierten Zürcher Herrschaftshäuser Spanische Brötli aus Baden. Dienstboten holten sie frühmorgens zu Fuss. Ab 1847 reisten die Brötli im Frühzug mit, und die Bahn bekam ihren Übernamen. Gegen die Legende spricht der Fahrpreis: 80 Rappen in der dritten Klasse, etwa ein Tageslohn. Belegt ist der Übername spätestens 1897.",
+   "stufe": "belegt",
+   "quellen": [
+    {
+     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», Separatdruck Zürichsee-Zeitung 1999, online bei zuerichseebahn150.ch",
+     "url": "https://www.zuerichseebahn150.ch/geschichte/zuerich-hb-wollishofen/aus-den-annalen-des-zuercher-hauptbahnhofs.html"
+    },
+    {
+     "titel": "Wikipedia, Schweizerische Nordbahn",
+     "url": "https://de.wikipedia.org/wiki/Schweizerische_Nordbahn"
+    }
+   ]
+  },
+  {
+   "titel": "Eine, zwei, drei Glocken",
+   "datum": "Juni 1847",
+   "von": 1847,
+   "text": "Laut Signalordnung läutete es zehn Minuten vor der Abfahrt einmal, fünf Minuten vorher zweimal und unmittelbar davor dreimal. Beim ersten Zeichen öffneten die Kondukteure die Wartsäle. Im Bahnhof von 1871 kamen die Glocken in ein Türmchen an der Ostfassade.",
+   "stufe": "belegt",
+   "quellen": [
+    {
+     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», Separatdruck Zürichsee-Zeitung 1999, online bei zuerichseebahn150.ch",
+     "url": "https://www.zuerichseebahn150.ch/geschichte/zuerich-hb-wollishofen/aus-den-annalen-des-zuercher-hauptbahnhofs.html"
+    },
+    {
+     "titel": "Zürich Hauptbahnhof, Wikitext im Wortlaut gelesen am 23.11.2026",
+     "url": "https://de.wikipedia.org/wiki/Z%C3%BCrich_Hauptbahnhof"
+    },
+    {
+     "titel": "Wikipedia (englisch), Zürich Hauptbahnhof",
+     "url": "https://en.wikipedia.org/wiki/Z%C3%BCrich_Hauptbahnhof"
+    }
+   ]
+  },
+  {
+   "titel": "Lenin steigt in den Zug",
+   "datum": "9.4.1917",
+   "von": 1917,
+   "text": "Rund 30 Emigranten, darunter Lenin und Krupskaja, bestiegen einen gewöhnlichen Zug Richtung Schaffhausen. Auf dem Perron stritten Anhänger und Gegner. Erst an der Grenze ging es in deutsche Sonderwagen weiter.",
+   "stufe": "belegt",
+   "quellen": [
+    {
+     "titel": "Blog des Landesmuseums, «By train to the revolution», 9.4.2017",
+     "url": "https://blog.nationalmuseum.ch/en/2017/04/by-train-to-the-revolution/"
+    },
+    {
+     "titel": "Universität Basel, Schenk, Essayband «Lenins Zug» (PDF)",
+     "url": "https://dg.philhist.unibas.ch/fileadmin/user_upload/dg/Bereiche/Osteuropaeische_Geschichte/Forschung/Forschungsprojekte/Lenins_Zug/Schenk_Essayband.pdf"
+    },
+    {
+     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», Separatdruck Zürichsee-Zeitung 1999, online bei zuerichseebahn150.ch",
+     "url": "https://www.zuerichseebahn150.ch/geschichte/zuerich-hb-wollishofen/aus-den-annalen-des-zuercher-hauptbahnhofs.html"
+    }
+   ]
+  },
+  {
+   "titel": "Die Halle ohne Gleise",
+   "datum": "1933",
+   "von": 1933,
+   "text": "Mit Gleishalle und Querhalle hatte die alte Halle keine Gleise mehr. Hinein kam ein Pavillon mit Schaltern. Gleishalle und Querhalle waren als Provisorium für etwa 20 Jahre gedacht und stehen bis heute.",
+   "stufe": "belegt",
+   "quellen": [
+    {
+     "titel": "Zürich Hauptbahnhof, Wikitext im Wortlaut gelesen am 23.11.2026",
+     "url": "https://de.wikipedia.org/wiki/Z%C3%BCrich_Hauptbahnhof"
+    },
+    {
+     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», Separatdruck Zürichsee-Zeitung 1999, online bei zuerichseebahn150.ch",
+     "url": "https://www.zuerichseebahn150.ch/geschichte/zuerich-hb-wollishofen/aus-den-annalen-des-zuercher-hauptbahnhofs.html"
+    }
+   ]
+  },
+  {
+   "titel": "Der Geisterbahnhof",
+   "datum": "1970–1990",
+   "von": 1990,
+   "text": "Beim Bau des Shopville goss man vorsorglich Wände und Pfeiler eines U-Bahnhofs. Am 20. Mai 1973 lehnte das Volk die U-Bahn ab. Der Rohbau blieb leer, bis 1990 die Sihltal-Zürich-Uetliberg-Bahn einzog.",
+   "stufe": "belegt",
+   "quellen": [
+    {
+     "titel": "Zürich Hauptbahnhof, Wikitext im Wortlaut gelesen am 23.11.2026",
+     "url": "https://de.wikipedia.org/wiki/Z%C3%BCrich_Hauptbahnhof"
+    },
+    {
+     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», Separatdruck Zürichsee-Zeitung 1999, online bei zuerichseebahn150.ch",
+     "url": "https://www.zuerichseebahn150.ch/geschichte/zuerich-hb-wollishofen/aus-den-annalen-des-zuercher-hauptbahnhofs.html"
+    }
+   ]
+  },
+  {
+   "titel": "Die Tafel kommt mit dem Kran",
+   "datum": "Nacht auf den 8.1.1976",
+   "von": 1976,
+   "text": "In der Nacht hob ein Kran den grossen Abfahrtsanzeiger in die Querhalle, auf der Höhe von Gleis 7. Ab Mai 1976 ersetzten die automatischen Tafeln das System von 1933, das als baufällig galt.",
+   "stufe": "belegt",
+   "quellen": [
+    {
+     "titel": "nzz 9.1.1976 S. 52",
+     "url": null
+    },
+    {
+     "titel": "nzz 25.5.1976 S. 45",
+     "url": null
+    }
+   ]
+  },
+  {
+   "titel": "Der Schutzengel kommt per Schiff",
+   "datum": "November 1997",
+   "von": 1997,
+   "text": "Der Schutzengel von Niki de Saint Phalle, «L'ange protecteur», ist ein Geschenk der Securitas zum Bahnjubiläum. Er reiste in drei Teilen per Schiff aus den USA über Rotterdam nach Basel und per Tieflader nach Zürich. Heute wird er viermal im Jahr trocken gereinigt.",
+   "stufe": "belegt",
+   "quellen": [
+    {
+     "titel": "SBB, Kunst im Bahnhof Zürich HB, L'ange protecteur",
+     "url": "https://www.sbb.ch/de/reiseinformationen/bahnhoefe/bahnhof-finden/bahnhof-zuerich-hb/kunst/lange-protecteur.html"
+    },
+    {
+     "titel": "srf Beitrag 24e11697",
+     "url": null
+    },
+    {
+     "titel": "srf Dok «3000 Züge pro Tag»",
+     "url": null
+    }
+   ]
+  },
+  {
+   "titel": "Die Fallblatttafel sagt Adieu",
+   "datum": "20.10.2015",
+   "von": 2015,
+   "text": "Das Rattern der blauen Tafel galt als Geräusch des Hauptbahnhofs. Nach 27 Jahren wurde sie in einer Nacht abgebaut, ab Mittag lief die grössere LED-Tafel. Die alte kam ins Museum für digitale Kunst.",
+   "stufe": "belegt",
+   "quellen": [
+    {
+     "titel": "srf Schweiz aktuell 20.10.2015",
+     "url": null
+    },
+    {
+     "titel": "Limmattaler Zeitung, 15.10.2015, info24, Oktober 2015, 20 Minuten, 19.10.2015",
+     "url": "https://www.limmattalerzeitung.ch/limmattal/region-limmattal/in-schlieren-entsteht-die-meistbeachtete-anzeigetafel-der-schweiz-ld.1288491"
+    },
+    {
+     "titel": "Netzwoche, Digital Signage",
+     "url": "https://www.netzwoche.ch/dossier/dossier-digital-signage"
+    }
+   ]
+  },
+  {
+   "titel": "Automatenladen der AVAG",
+   "datum": "1970 bis Mitte 2003",
+   "von": 1970,
+   "text": "Hinter einem Schaufenster lagen nummerierte Fächer mit Preisschildern. Man warf Münzen ein und wählte die Nummer an einer Wählscheibe. Ein Korb fuhr zum Fach und brachte die Ware zu einer kleinen Schiebetür. Der Laden der AVAG Betriebsverpflegung AG war Tag und Nacht offen.",
+   "stufe": "belegt",
+   "quellen": [
+    {
+     "titel": "nzz 17.3.1971 S. 27",
+     "url": null
+    },
+    {
+     "titel": "W72 S. 22–23",
+     "url": null
+    },
+    {
+     "titel": "adressbuch 1978–1990",
+     "url": null
+    },
+    {
+     "titel": "Stadt Zürich, Medienmitteilung vom 19.11.2003: Plan «Shop Ville vor und nach dem Umbau» (Amsler, A-09, 1:1000)",
+     "url": ""
+    },
+    {
+     "titel": "Foto «Zurich - 24h shopping.jpg», 10.8.2002, Rudolphous, Wikimedia Commons: Automatenwand im Shopville vor dem Umbau",
+     "url": ""
+    }
+   ]
+  }
+ ],
+ "fragen": [
+  {
+   "frage": "Wo stand das Kino im HB, und wie lange?",
+   "jahr": "1958–1985",
+   "stufe": "belegt",
+   "antwort": "Im Westpavillon der Halle von 1871. Eröffnet am 24. Juli 1958, über 400 Plätze. Gespielt wurde bis November 1985, 1988 kam der Pavillon weg. Ab etwa 1976 hiess das Kino «Rex»."
+  },
+  {
+   "frage": "Wohin sind Gleis 1 und 2 verschwunden?",
+   "jahr": "1990",
+   "stufe": "belegt",
+   "antwort": "Bis 1989 waren 1 und 2 die südlichsten Hallengleise. 1990 bekam die Sihltal-Zürich-Uetliberg-Bahn unter dem Bahnhofplatz die Nummern 1 und 2, die Hallengleise heissen seither 3 bis 18. Seit Dezember 2013 fährt sie auf 21 und 22. Ein Gleis 1 gibt es heute nicht mehr."
+  },
+  {
+   "frage": "Was stand 17 Jahre leer unter dem Bahnhofplatz?",
+   "jahr": "1973–1990",
+   "stufe": "belegt",
+   "antwort": "Ein Rohbau für eine U-Bahn. Beim Bau des Shopville goss man ihn vorsorglich mit, 1973 lehnte das Volk die U-Bahn ab. 1990 zog die Sihltal-Zürich-Uetliberg-Bahn ein."
+  }
+ ],
+ "filme": [
+  {
+   "id": "SS5QWhpGasI",
+   "titel": "180 Jahre in 30 Sekunden",
+   "art": "Zeitraffer",
+   "dauer": "0:31",
+   "datum": "29.11.2026",
+   "vorschau": "film-zeitraffer",
+   "text": "Eine Kamera, ein Ort, 1847 bis heute. Der Bahnhof wächst, die Stadt wächst mit."
+  },
+  {
+   "id": "C36R81GazP4",
+   "titel": "Stellpult und Halle 1988",
+   "art": "Gleicher Moment",
+   "dauer": "0:24",
+   "datum": "6.12.2026",
+   "vorschau": "film-stellpult-1988",
+   "text": "Oben das Gleisbildstellpult, unten die Halle. Derselbe Zug im selben Moment."
+  },
+  {
+   "id": "2SKCRaiP_p4",
+   "titel": "Das Modell in Zahlen",
+   "art": "Rundgang",
+   "dauer": "0:59",
+   "datum": "13.12.2026",
+   "vorschau": "film-modell-in-zahlen",
+   "text": "Ein Gang vom Perron hinauf in die Querhalle, mit den Zahlen dazu: Rolltreppen, Lifte, Stufen."
+  }
+ ],
+ "ziele": [
+  {
+   "id": "Z1",
+   "name": "Staunen und Eintauchen",
+   "was": "Ein begehbares Modell des ganzen Bahnhofs, 1847 bis heute, jede Angabe mit Belegstufe.",
+   "stand": "im Bau",
+   "geprueft": "2026-12-13"
+  },
+  {
+   "id": "Z2",
+   "name": "Zuerst Tiefe, dann Geschichten",
+   "was": "Geschichten und Infopunkte am Ort, an dem sie geschehen sind, mit Jahr und Beleg.",
+   "stand": "im Bau",
+   "geprueft": "2026-12-13"
+  },
+  {
+   "id": "Z3",
+   "name": "Mehr als Anschauen",
+   "was": "Einfach schauen und hören, etwas suchen, etwas lernen: verschiedene Arten, das Modell zu nutzen.",
+   "stand": "noch nicht begonnen",
+   "geprueft": "2026-12-13"
+  },
+  {
+   "id": "Z4",
+   "name": "Für wen",
+   "was": "Zuerst für Bahnbegeisterte, dann für Familien, später für Schulen und Museen.",
+   "stand": "im Bau",
+   "geprueft": "2026-12-13"
+  },
+  {
+   "id": "Z5",
+   "name": "Veröffentlichen",
+   "was": "Das Modell zum Herunterladen und im Browser, Schritt für Schritt.",
+   "stand": "noch nicht begonnen",
+   "geprueft": "2026-12-13"
+  },
+  {
+   "id": "Z6",
+   "name": "Auch andere Orte",
+   "was": "Die Werkstatt so bauen, dass sie auch andere Bahnhöfe nachbauen kann. Erster Versuch: ein kleiner Bahnhof im Säuliamt.",
+   "stand": "im Bau",
+   "geprueft": "2026-12-13"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+# Baut die Seite bei jedem Push und Pull Request (nur prüfen, nichts veröffentlichen).
+# Veröffentlichen kommt erst dazu, wenn das Hosting gewählt ist.
+name: Seite bauen
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build

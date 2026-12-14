@@ -1,0 +1,24 @@
+---
+import Rahmen from '../layouts/Rahmen.astro';
+import paket from '../paket/paket.json';
+import seite from '../daten/seite.json';
+const a = seite.absenderin;
+---
+<Rahmen titel="Impressum" beschreibung="Impressum der Projekt-Webseite Rückspulwerk."
+        aktiv={null} stand={{ angelegt: '14.12.2026', geprueft: paket.erzeugt, reife: 'Entwurf' }}>
+  <div class="seitenkopf"><div class="blatt"><h1>Impressum</h1></div></div>
+  <section class="abschnitt">
+    <div class="blatt">
+      <table class="tafel">
+        <tbody>
+          <tr><td><b>Projekt</b></td><td>Rückspulwerk, ein privates Projekt</td></tr>
+          <tr><td><b>Verantwortlich</b></td><td>{a.name ?? <span class="offen-stelle">Name folgt</span>}</td></tr>
+          <tr><td><b>Ort</b></td><td>{a.ort ?? <span class="offen-stelle">Ort folgt</span>}</td></tr>
+          <tr><td><b>E-Mail</b></td><td>{a.email ?? <span class="offen-stelle">E-Mail folgt</span>}</td></tr>
+          <tr><td><b>Kanal</b></td><td><a href={seite.kanal.url} rel="noopener">{seite.kanal.name}</a> auf YouTube</td></tr>
+        </tbody>
+      </table>
+      <p>{seite.fuss_satz}</p>
+    </div>
+  </section>
+</Rahmen>

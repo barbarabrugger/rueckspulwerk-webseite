@@ -1,0 +1,45 @@
+---
+// «Billett lösen»: freiwillig, ohne Gegenleistung. Der Knopf bleibt aus, bis ein Zahlungsweg gewählt ist.
+import seite from '../daten/seite.json';
+import paket from '../paket/paket.json';
+const { klein = false } = Astro.props;
+const aktiv = seite.billett.aktiv && seite.billett.url;
+---
+<div class={`billett-block${klein ? ' klein' : ''}`}>
+  <div class="billett" role="img" aria-label="Gestaltetes Kartonbillett: Rückspulwerk, freiwillig, Billett lösen, Zürich HB 1847 bis heute, einfach, gültig immer">
+    <div class="b-kopf"><span>Rückspulwerk</span><span>Freiwillig</span></div>
+    <div class="b-titel">Billett lösen</div>
+    <div class="b-strecke">Zürich HB <span aria-hidden="true">1847 → heute</span></div>
+    <div class="b-fuss"><span>Einfach · Gültig immer</span><span class="b-druck">{paket.datum_kurz}</span></div>
+  </div>
+  <div class="b-text">
+    <p>Die Fahrt durch die Zeit ist gratis und bleibt es. Wenn dir die Zeitreise Freude macht, kannst du freiwillig etwas beitragen. Es fliesst in Rechenleistung, Daten und Bilder für das Modell. Du bekommst dafür nichts ausser einem herzlichen Dank.</p>
+    {aktiv
+      ? <a class="knopf" href={seite.billett.url} rel="noopener">Billett lösen</a>
+      : <button class="knopf" type="button" disabled aria-describedby="billett-zu">Schalter noch geschlossen</button>}
+    {!aktiv && <p id="billett-zu" class="daten">Der Schalter öffnet, sobald ein Zahlungsweg feststeht. Bis dahin hilft ein Foto, ein Fahrplan oder eine Erinnerung mehr als Geld.</p>}
+  </div>
+</div>
+
+<style>
+  .billett-block { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: center; }
+  .billett { --karton: #efe3c4; --druck: #17232b; aspect-ratio: 1.87; max-width: 440px; width: 100%;
+    background: var(--karton); color: var(--druck); border-radius: 4px; position: relative;
+    box-shadow: 0 1px 0 rgba(0,0,0,.18), 0 10px 24px -12px rgba(0,0,0,.45);
+    display: grid; grid-template-rows: auto 1fr auto auto; padding: 5% 6% 4%; gap: 2px;
+    background-image: linear-gradient(90deg, transparent 0 82%, rgba(233,182,92,.55) 82% 88%, transparent 88%); }
+  .billett::before, .billett::after { content: ""; position: absolute; top: 50%; width: 14px; height: 14px; margin-top: -7px;
+    border-radius: 50%; background: var(--papier); }
+  .billett::before { left: -7px; } .billett::after { right: -7px; }
+  .b-kopf { display: flex; justify-content: space-between; font-family: var(--daten); font-size: clamp(.6rem, 1.6vw, .74rem);
+    letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+  .b-titel { font-family: var(--titel); font-weight: 700; font-size: clamp(2rem, 6vw, 3.1rem); line-height: .95;
+    text-transform: uppercase; align-self: center; }
+  .b-strecke { font-family: var(--titel); font-weight: 500; font-size: clamp(1rem, 2.6vw, 1.3rem); letter-spacing: .04em; text-transform: uppercase; }
+  .b-strecke span { margin-left: .4em; }
+  .b-fuss { display: flex; justify-content: space-between; align-items: end; font-family: var(--daten);
+    font-size: clamp(.58rem, 1.5vw, .7rem); letter-spacing: .08em; text-transform: uppercase; }
+  .b-druck { color: #7a2e12; transform: rotate(-4deg); border: 1px solid currentColor; padding: 1px 5px; letter-spacing: .04em; }
+  .b-text { display: grid; gap: 12px; justify-items: start; }
+  .klein .billett { max-width: 330px; }
+</style>

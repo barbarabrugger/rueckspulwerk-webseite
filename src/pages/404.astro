@@ -1,0 +1,12 @@
+---
+import Rahmen from '../layouts/Rahmen.astro';
+import { weg } from '../lib/weg.js';
+---
+<Rahmen titel="Gleis nicht gefunden" beschreibung="Diese Seite gibt es nicht.">
+  <div class="seitenkopf">
+    <div class="blatt">
+      <h1>Dieses Gleis gibt es nicht.</h1>
+      <p class="vorspann">Vielleicht wurde es umnummeriert, wie Gleis 1 und 2 im Jahr 1990. <a href={weg('')}>Zurück zum Start</a>.</p>
+    </div>
+  </div>
+</Rahmen>

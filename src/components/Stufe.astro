@@ -1,0 +1,7 @@
+---
+// Belegstufe als Linie: Farbe wie im Modell (Taste B), dazu die Strichart aus der Planzeichnung.
+const { stufe = 'belegt' } = Astro.props;
+const text = { belegt: 'belegt', abgeleitet: 'abgeleitet', geschaetzt: 'geschätzt', 'geschätzt': 'geschätzt', offen: 'offen' };
+const klasse = stufe === 'geschätzt' ? 'geschaetzt' : stufe;
+---
+<span class={`stufe ${klasse}`}>{text[stufe] ?? stufe}</span>

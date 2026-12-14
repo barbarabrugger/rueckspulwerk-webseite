@@ -1,0 +1,33 @@
+---
+import Rahmen from '../layouts/Rahmen.astro';
+import paket from '../paket/paket.json';
+import seite from '../daten/seite.json';
+import { weg } from '../lib/weg.js';
+const a = seite.absenderin;
+---
+<Rahmen titel="Datenschutz" beschreibung="Datenschutzerklärung der Projekt-Webseite Rückspulwerk."
+        aktiv={null} stand={{ angelegt: '14.12.2026', geprueft: paket.erzeugt, reife: 'Entwurf' }}>
+  <div class="seitenkopf">
+    <div class="blatt">
+      <h1>Datenschutz</h1>
+      <p class="vorspann">Kurz: Diese Seite setzt keine Cookies, zählt niemanden und lädt nichts von fremden Servern, bis du selbst einen Film abspielst.</p>
+    </div>
+  </div>
+  <section class="abschnitt">
+    <div class="blatt">
+      <div class="rollen">
+        <table class="tafel">
+          <tbody>
+            <tr><td><b>Verantwortlich</b></td><td>{a.name ?? <span class="offen-stelle">Name folgt</span>}, {a.ort ?? <span class="offen-stelle">Ort folgt</span>}, {a.email ?? <span class="offen-stelle">E-Mail folgt</span>}</td></tr>
+            <tr><td><b>Seite ansehen</b></td><td>Der Server, der diese Seite ausliefert, verarbeitet technisch nötige Angaben wie die IP-Adresse und die aufgerufene Adresse. Anbieter: {seite.hosting ?? <span class="offen-stelle">Anbieter folgt</span>}. Es gibt keine Statistik, keine Werbung und keine Cookies.</td></tr>
+            <tr><td><b>Tag und Nacht</b></td><td>Wählst du «Tag» oder «Nacht», merkt sich nur dein Browser diese Wahl (lokaler Speicher). Sie wird nicht übertragen.</td></tr>
+            <tr><td><b>Schriften</b></td><td>Kommen von dieser Seite selbst, nicht von einem fremden Dienst.</td></tr>
+            <tr><td><b>Filme</b></td><td>Auf <a href={weg('filme')}>Filme</a> lädt YouTube erst, wenn du auf «Abspielen» klickst (erweiterter Datenschutzmodus). Ab dann gilt die Datenschutzerklärung von Google. Google LLC sitzt in den USA und ist nach dem Swiss-US Data Privacy Framework zertifiziert. Ein Link «auf YouTube ansehen» öffnet YouTube direkt.</td></tr>
+            <tr><td><b>Billett</b></td><td>Der Schalter ist noch geschlossen. Sobald ein Zahlungsweg feststeht, steht hier, wer welche Daten bekommt.</td></tr>
+            <tr><td><b>Deine Rechte</b></td><td>Du kannst Auskunft über deine Daten verlangen, ihre Berichtigung oder Löschung. Schreib an die Adresse oben.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Rahmen>

@@ -1,0 +1,114 @@
+---
+// Rahmen jeder Seite: Kopf mit Navigation und Schalter «Tag | Nacht», Stand-Zeile, Fuss.
+import '@fontsource/barlow-condensed/latin-500.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-400-italic.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/grund.css';
+import seite from '../daten/seite.json';
+import paket from '../paket/paket.json';
+import { weg, istVorschau } from '../lib/weg.js';
+
+const { titel, beschreibung, aktiv = null, stand = null } = Astro.props;
+const voll = titel ? `${titel} · ${seite.name}` : `${seite.name} · ${seite.untertitel}`;
+---
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{voll}</title>
+  <meta name="claude:search" content="Projekt-Webseite Rückspulwerk: ein Modell des Zürcher Hauptbahnhofs Jahr für Jahr von 1847 bis heute. Man blättert mit einem Jahresregler durch Modellbilder, liest belegte Geschichten, sieht die Werkstatt und die Filme. Kursbuch-Look bei Tag, Nachtfahrt in Tintenblau und Gold bei Nacht.">
+  <meta name="description" content={beschreibung}>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f3ee">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10181d">
+  {istVorschau && <meta name="robots" content="noindex, nofollow">}
+  <link rel="icon" type="image/svg+xml" href={istVorschau ? 'zeichen.svg' : '/zeichen.svg'}>
+  <script is:inline>
+    // Tag | Nacht: folgt dem Gerät; eine Wahl merkt sich nur dieser Browser.
+    try { var m = localStorage.getItem('rsw-modus'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="sprung" href="#inhalt">Zum Inhalt</a>
+  {istVorschau && <div class="entwurf">Entwurf · private Vorschau · nicht veröffentlicht · Stand {paket.erzeugt}</div>}
+  <header class="kopf">
+    <div class="blatt">
+      <a class="marke" href={weg('')} aria-label={`${seite.name}, Startseite`}>
+        <svg viewBox="0 0 800 800" width="34" height="34" aria-hidden="true"><rect width="800" height="800" rx="90" fill="#17232b"/><path fill="#e9b65c" d="M241.6 148L325.12 148L325.12 652L241.6 652ZM342.4 400L558.4 148L558.4 652Z"/></svg>
+        <span><b>{seite.name}</b><span>{seite.untertitel}</span></span>
+      </a>
+      <div class="rechts">
+        <nav aria-label="Hauptnavigation">
+          <ul class="navi">
+            {seite.nav.map((n) => (
+              <li><a href={weg(n.weg)} aria-current={aktiv === n.weg ? 'page' : undefined}>{n.text}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="modus" role="group" aria-label="Darstellung">
+          <button type="button" data-modus="light" aria-pressed="false">Tag</button>
+          <button type="button" data-modus="dark" aria-pressed="false">Nacht</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <slot />
+    {stand && (
+      <div class="blatt" style="margin-top:28px">
+        <p class="stand">
+          <span>Angelegt {stand.angelegt}</span>
+          <span>Geprüft {stand.geprueft}</span>
+          <span>Reife: {stand.reife}</span>
+          {stand.daten && <span>Daten: Stand {paket.erzeugt}</span>}
+        </p>
+      </div>
+    )}
+  </main>
+
+  <footer class="fuss">
+    <div class="blatt">
+      <div class="reihe">
+        <span>Filme auf YouTube: <a href={seite.kanal.url} rel="noopener">{seite.kanal.name}</a></span>
+        <a href={weg('billett')}>Billett lösen</a>
+        <a href={weg('ueber') + '#lizenzen'}>Quellen und Lizenzen</a>
+        <a href={weg('impressum')}>Impressum</a>
+        <a href={weg('datenschutz')}>Datenschutz</a>
+      </div>
+      <p class="satz">{seite.fuss_satz}</p>
+      <p class="satz">Modellbilder und Texte © {paket.jahr} {seite.name}. Keine Cookies, keine Statistik, Schriften von dieser Seite.</p>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (function () {
+      var wurzel = document.documentElement;
+      var knoepfe = document.querySelectorAll('.modus button');
+      var dunkel = window.matchMedia('(prefers-color-scheme: dark)');
+      function jetzt() { return wurzel.dataset.theme || (dunkel.matches ? 'dark' : 'light'); }
+      function zeigen() { var j = jetzt(); knoepfe.forEach(function (k) { k.setAttribute('aria-pressed', String(k.dataset.modus === j)); }); }
+      knoepfe.forEach(function (k) {
+        k.addEventListener('click', function () {
+          var wahl = k.dataset.modus;
+          var geraet = dunkel.matches ? 'dark' : 'light';
+          try {
+            // Wer den Modus des Geräts wählt, folgt wieder dem Gerät.
+            if (wahl === geraet) { localStorage.removeItem('rsw-modus'); delete wurzel.dataset.theme; }
+            else { localStorage.setItem('rsw-modus', wahl); wurzel.dataset.theme = wahl; }
+          } catch (e) { wurzel.dataset.theme = wahl; }
+          zeigen();
+        });
+      });
+      dunkel.addEventListener('change', zeigen);
+      new MutationObserver(zeigen).observe(wurzel, { attributes: true, attributeFilter: ['data-theme'] });
+      zeigen();
+    })();
+  </script>
+</body>
+</html>

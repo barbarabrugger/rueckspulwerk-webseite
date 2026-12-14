@@ -1,0 +1,55 @@
+---
+import Rahmen from '../layouts/Rahmen.astro';
+import Film from '../components/Film.astro';
+import paket from '../paket/paket.json';
+import seite from '../daten/seite.json';
+import { weg } from '../lib/weg.js';
+const filme = [...paket.filme].reverse(); // neuster zuerst
+---
+<Rahmen titel="Filme" beschreibung="Kurze Filme aus dem Modell des Zürcher Hauptbahnhofs, auf dem Kanal Rückspulwerk."
+        aktiv="filme" stand={{ angelegt: '14.12.2026', geprueft: paket.erzeugt, reife: 'Entwurf' }}>
+  <div class="seitenkopf">
+    <div class="blatt">
+      <h1>Filme</h1>
+      <p class="vorspann">Kurze Filme, gedreht im Modell. Alle auf dem Kanal <a href={seite.kanal.url} rel="noopener">{seite.kanal.name}</a>.</p>
+      <p class="daten">Die Filme laden erst, wenn du auf «Abspielen» klickst. Dann setzt YouTube (Google) eigene Cookies. Mehr unter <a href={weg('datenschutz')}>Datenschutz</a>.</p>
+    </div>
+  </div>
+  <section class="abschnitt">
+    <div class="blatt filmreihe">
+      {filme.map((f) => <Film film={f} />)}
+    </div>
+  </section>
+
+  <script is:inline>
+    {
+      // Zwei-Klick: erst jetzt wird YouTube (ohne Cookies bis zum Abspielen) eingebettet
+      document.querySelectorAll('.film .abspielen').forEach((k) => {
+        k.addEventListener('click', () => {
+          const film = k.closest('.film');
+          const rahmen = document.createElement('iframe');
+          rahmen.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(film.dataset.id) + '?autoplay=1&rel=0';
+          rahmen.title = film.querySelector('h3').textContent;
+          rahmen.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          rahmen.referrerPolicy = 'strict-origin-when-cross-origin';
+          rahmen.loading = 'lazy';
+          const platz = film.querySelector('.filmbild');
+          platz.replaceChildren(rahmen);
+          rahmen.focus();
+        });
+      });
+    }
+  </script>
+</Rahmen>
+
+<style is:global>
+  .filmreihe { display: grid; gap: 30px 26px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .film { display: grid; gap: 12px; align-content: start; }
+  .filmbild { position: relative; aspect-ratio: 9 / 16; max-height: 560px; background: var(--buehne); overflow: hidden; }
+  .filmbild img, .filmbild iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+  .abspielen { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); display: inline-flex; gap: 8px; align-items: center;
+    min-height: 48px; padding: 10px 20px; background: rgba(12,19,23,.86); color: #f1e8d6; border: 2px solid #e9b65c; cursor: pointer;
+    font-family: var(--titel); font-weight: 600; font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; }
+  .abspielen:hover { background: #e9b65c; color: #17232b; }
+  .filmtext { display: grid; gap: 6px; }
+</style>

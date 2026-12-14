@@ -1,0 +1,129 @@
+---
+import Rahmen from '../layouts/Rahmen.astro';
+import Stufe from '../components/Stufe.astro';
+import paket from '../paket/paket.json';
+const z = paket.zahlen;
+
+const weg_schritte = [
+  { name: 'Hinweis', was: 'Jede Beobachtung bekommt eine Nummer und kommt auf eine Liste. Keine fällt still heraus.' },
+  { name: 'Recherche', was: 'Zuerst Quellen suchen: Pläne, Fotos, Zeitungen, Archive, frei zugänglich und legal. Fehlt ein Beleg, heisst es «geschätzt».' },
+  { name: 'Bau', was: 'Grosse Baukörper entstehen aus Daten, feine Formen als Bauteile. Jede Angabe trägt ihre Belegstufe.' },
+  { name: 'Prüfen', was: 'Prüfläufe in drei Stufen, von Minuten bis über Nacht.' },
+  { name: 'Vergleichsblatt', was: 'Vorher, nachher und der Unterschied aus derselben Kamera, dazu ein Foto der Stelle.' },
+  { name: 'Abnahme', was: 'Ein Mensch schaut hin. Erst nach seinem «passt» gilt ein Stück als fertig.' },
+  { name: 'Wochenstand', was: 'Geprüfte Stücke kommen in den nächsten Stand für Testerinnen und Tester.' },
+];
+
+const rollen = [
+  { rolle: 'Auftraggeberin', wer: 'Mensch', was: 'Legt Ziele fest, entscheidet, nimmt ab. Nichts geht ohne ihr Ja nach draussen.' },
+  { rolle: 'Koordination', wer: 'KI-Agent', was: 'Hält den Fahrplan, verteilt die Arbeit, behält offene Zusagen im Blick. Baut nicht selbst.' },
+  { rolle: 'Recherche', wer: 'KI-Agents', was: 'Suchen Belege und schreiben sie mit Quelle und Belegstufe auf.' },
+  { rolle: 'Bau', wer: 'KI-Agents', was: 'Je ein Stück auf einmal, mit Prüflauf und Vergleichsblatt. Höchstens vier gleichzeitig.' },
+  { rolle: 'Helfer', wer: 'KI-Agents', was: 'Lassen lange Prüfläufe und Filme auf eigenen Rechnern laufen.' },
+];
+
+const stufen = [
+  { name: 'Schnell', wann: 'bei jedem Bau', was: 'Startet das Modell? Stimmen die Daten? Ein paar Minuten.' },
+  { name: 'Gezielt', wann: 'vor dem Zusammenführen', was: 'Nur das Betroffene, dafür gründlich: begehen, Kollisionen, Lage, Licht.' },
+  { name: 'Nachts', wann: 'jeden Tag', was: 'Alles, alle Jahre. Was rot ist, steht am Morgen als Hinweis auf der Liste.' },
+];
+---
+<Rahmen titel="Wie gebaut" beschreibung="Wie das Modell des Zürcher Hauptbahnhofs entsteht: mit KI-Agents, Belegen, Prüfläufen und der Abnahme durch einen Menschen."
+        aktiv="wie-gebaut" stand={{ angelegt: '14.12.2026', geprueft: paket.erzeugt, reife: 'Entwurf' }}>
+  <div class="seitenkopf">
+    <div class="blatt">
+      <h1>Wie gebaut</h1>
+      <p class="vorspann">Dieses Modell entsteht mit KI-Agents. Sie recherchieren, bauen und prüfen. Ziele setzen, entscheiden und abnehmen tut ein Mensch. Hier steht, wie das zusammengeht.</p>
+    </div>
+  </div>
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <h2>Vom Hinweis zum Wochenstand</h2>
+      <ol class="strecke">
+        {weg_schritte.map((s, i) => (
+          <li><span class="halt" aria-hidden="true"></span><b>{s.name}</b><p>{s.was}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <h2>Wer was tut</h2>
+      <div class="rollen">
+        <table class="tafel">
+          <thead><tr><th scope="col">Rolle</th><th scope="col">Wer</th><th scope="col">Was</th></tr></thead>
+          <tbody>
+            {rollen.map((r) => (
+              <tr class={r.wer === 'Mensch' ? 'mensch' : ''}><td><b>{r.rolle}</b></td><td class="zahl">{r.wer}</td><td>{r.was}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <h2>Prüfen in drei Stufen</h2>
+      <div class="drei">
+        {stufen.map((s) => (
+          <div class="feld"><h3>{s.name}</h3><p class="daten">{s.wann}</p><p>{s.was}</p></div>
+        ))}
+      </div>
+      <p class="leise">«Grün» heisst nur: Die Prüfläufe sind bestanden. «Fertig» heisst es erst, wenn ein Mensch die Stelle gesehen hat.</p>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="blatt zwei">
+      <div class="feld">
+        <h3>Belege statt Behauptungen</h3>
+        <p>{z.quellen} Quellen stehen im Katalog. {z.eintraege} Bauteile tragen eine Belegstufe:</p>
+        <p class="daten stufenreihe"><Stufe stufe="belegt" /> {z.belegt} <Stufe stufe="abgeleitet" /> {z.abgeleitet} <Stufe stufe="geschaetzt" /> {z.geschaetzt}</p>
+        <p>Geschütztes wie Zeitungsartikel oder Bücher liefert nur Fakten und Masse, nie Text oder Bild.</p>
+      </div>
+      <div class="feld">
+        <h3>Was die KI nicht tut</h3>
+        <ul class="liste">
+          <li>Sie setzt keine Ziele und entscheidet nicht, was gilt.</li>
+          <li>Sie veröffentlicht nichts ohne Ja.</li>
+          <li>Sie umgeht keine Anmeldung und keine Bezahlschranke.</li>
+          <li>Sie trägt nichts Geschätztes als Tatsache ein.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <h2>Werkzeuge</h2>
+      <div class="rollen">
+        <table class="tafel">
+          <tbody>
+            <tr><td><b>Godot 4</b></td><td>Die Spiel-Engine, in der das Modell läuft und gebaut wird. Offene Software.</td></tr>
+            <tr><td><b>Blender</b></td><td>Feine Bauteile wie Geländer, Lampen oder Rolltreppen, je Typ einmal gebaut.</td></tr>
+            <tr><td><b>Daten</b></td><td>Bauteile, Quellen und Geschichten als Textdateien, jede Angabe mit Belegstufe.</td></tr>
+            <tr><td><b>Prüfwerkzeuge</b></td><td>Eigene Programme, die das Modell begehen, vermessen und mit Fotos vergleichen.</td></tr>
+            <tr><td><b>Diese Seite</b></td><td>Statisch erzeugt mit Astro. Eine Schleuse lässt nur Freigegebenes aus der Werkstatt heraus: eigene Bilder, geprüfte Texte, gerechnete Zahlen.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Rahmen>
+
+<style>
+  .strecke { list-style: none; padding: 0; margin: 0; display: grid; gap: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); counter-reset: halt; }
+  .strecke li { position: relative; padding: 26px 14px 10px 0; display: grid; gap: 6px; align-content: start; border-top: 4px solid var(--tinte); }
+  .strecke .halt { position: absolute; top: -12px; left: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--papier); border: 4px solid var(--tinte); }
+  .strecke li:nth-last-child(2) .halt { background: var(--gold); border-color: var(--gold); }
+  .strecke b { font-family: var(--titel); font-weight: 600; font-size: 1.3rem; text-transform: uppercase; letter-spacing: .03em; }
+  .strecke p { font-size: .93rem; }
+  .mensch td { background: var(--flaeche); }
+  .mensch td:first-child { box-shadow: inset 4px 0 0 var(--gold); padding-left: 10px; }
+  .stufenreihe { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+  .liste { padding-left: 1.1em; display: grid; gap: 4px; }
+</style>

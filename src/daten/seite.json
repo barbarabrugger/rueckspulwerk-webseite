@@ -1,0 +1,26 @@
+{
+  "name": "Rückspulwerk",
+  "untertitel": "Zürich HB, Jahr für Jahr",
+  "kanal": { "name": "@rueckspulwerk", "url": "https://www.youtube.com/@rueckspulwerk" },
+  "fuss_satz": "Privates Projekt. Kein Angebot der SBB und nicht mit ihr verbunden.",
+  "absenderin": {
+    "name": null,
+    "ort": null,
+    "email": null,
+    "_hinweis": "Name, Ort und E-Mail werden vor dem Aufschalten eingetragen. Solange null, zeigen Über und Impressum eine offene Stelle."
+  },
+  "billett": {
+    "aktiv": false,
+    "zahlungsweg": null,
+    "url": null,
+    "_hinweis": "Der Knopf bleibt aus, solange kein Zahlungsweg gewählt ist."
+  },
+  "hosting": null,
+  "nav": [
+    { "weg": "", "text": "Start" },
+    { "weg": "werkstatt", "text": "Werkstatt" },
+    { "weg": "filme", "text": "Filme" },
+    { "weg": "wie-gebaut", "text": "Wie gebaut" },
+    { "weg": "ueber", "text": "Über" }
+  ]
+}

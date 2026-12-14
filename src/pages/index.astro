@@ -1,0 +1,197 @@
+---
+import Rahmen from '../layouts/Rahmen.astro';
+import Bild from '../components/Bild.astro';
+import Stufe from '../components/Stufe.astro';
+import paket from '../paket/paket.json';
+import seite from '../daten/seite.json';
+import { weg, bild } from '../lib/weg.js';
+import { srcset } from '../lib/srcset.js';
+
+const z = paket.zahlen;
+const jahre = paket.jahre.map((n) => ({ name: n, ...paket.bilder[n] }));
+const start = jahre.length - 1; // heute zuerst
+const auswahl = paket.geschichten.slice(0, 6);
+---
+<Rahmen beschreibung="Ein Modell des Zürcher Hauptbahnhofs, Jahr für Jahr von 1847 bis heute, so genau, wie die Quellen es erlauben."
+        aktiv="" stand={{ angelegt: '14.12.2026', geprueft: paket.erzeugt, reife: 'Entwurf', daten: true }}>
+
+  <section class="buehne zeitreise" aria-labelledby="regler-titel">
+    <div class="blatt rahmen-regler">
+      <div class="bildstapel" aria-live="polite">
+        {jahre.map((j, i) => (
+          i === start
+            ? <img src={bild(j.datei)} srcset={srcset(j)} sizes="(max-width: 1240px) 100vw, 1240px" width={j.breite} height={j.hoehe}
+                   alt={j.alt} data-i={i} class="an" decoding="async" fetchpriority="high" />
+            : <img data-src={bild(j.datei)} data-srcset={srcset(j)} sizes="(max-width: 1240px) 100vw, 1240px" width={j.breite} height={j.hoehe}
+                   alt={j.alt} data-i={i} decoding="async" />
+        ))}
+        <p class="jahrzahl" aria-hidden="true"><span>{jahre[start].jahr}</span></p>
+      </div>
+      <div class="regler">
+        <label id="regler-titel" for="jahr">Jahr wählen <span class="daten">(gleiche Kamera, nur das Jahr ändert sich)</span></label>
+        <input id="jahr" type="range" min="0" max={jahre.length - 1} step="1" value={start}
+               aria-valuetext={jahre[start].was} />
+        <div class="marken" role="group" aria-label="Sprung zu einem Jahr">
+          {jahre.map((j, i) => (
+            <button type="button" data-i={i} aria-pressed={i === start ? 'true' : 'false'}>{j.jahr}</button>
+          ))}
+        </div>
+        <p class="legende"><span class="was">{jahre[start].was}</span> <span class="daten">{jahre[start].legende}</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt einstieg">
+    <div class="blatt">
+      <h1>Der Zürcher Hauptbahnhof war nie fertig.</h1>
+      <div class="zwei">
+        <div class="text">
+          <p class="vorspann">Seit 1847 wird hier gebaut, abgerissen, umgenutzt und darunter gegraben. Dieses Modell baut ihn Jahr für Jahr nach, so genau, wie Pläne, Fotos, Zeitungen und Archive es erlauben, und sagt ehrlich, wo es schätzt.</p>
+          <p>Wie der Bahnhof wird auch dieses Modell nie ganz fertig.</p>
+        </div>
+        <div class="zahlen" aria-label="Stand in Zahlen">
+          <div><b>{z.quellen}</b><span>Quellen im Katalog</span></div>
+          <div><b>{z.eintraege}</b><span>Bauteile mit Belegstufe</span></div>
+          <div><b>{z.geschichten_belegt}</b><span>belegte Geschichten</span></div>
+          <div><b>{z.jahre}</b><span>Jahre im Modell</span></div>
+        </div>
+      </div>
+      <div class="stufenzeile">
+        <div class="balken" role="img" aria-label={`${z.anteil.belegt} Prozent belegt, ${z.anteil.abgeleitet} Prozent abgeleitet, ${z.anteil.geschaetzt} Prozent geschätzt`}>
+          <i class="b" style={`width:${z.anteil.belegt}%`}></i><i class="a" style={`width:${z.anteil.abgeleitet}%`}></i><i class="g" style={`width:${z.anteil.geschaetzt}%`}></i>
+        </div>
+        <p class="daten stufen-legende">
+          <span><Stufe stufe="belegt" /> {z.anteil.belegt} % · Quelle genannt</span>
+          <span><Stufe stufe="abgeleitet" /> {z.anteil.abgeleitet} % · daraus gerechnet</span>
+          <span><Stufe stufe="geschaetzt" /> {z.anteil.geschaetzt} % · ohne Quelle, so markiert</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <h2>Drei Fragen, die das Modell beantwortet</h2>
+      <div class="fragen">
+        {paket.fragen.map((f) => (
+          <details>
+            <summary><span>{f.frage}</span></summary>
+            <div class="antwort">
+              <p>{f.antwort}</p>
+              <p class="daten"><Stufe stufe={f.stufe} /> · {f.jahr}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt buehne einblick">
+    <div class="blatt">
+      <h2>Ein Blick hinein</h2>
+      <div class="drei">
+        <Bild name="halle-1871" />
+        <Bild name="gleishalle-1960" />
+        <Bild name="loewenstrasse-2026" />
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <h2>Belegte Geschichten</h2>
+      <p class="vorspann leise">Jede mit Jahr, Belegstufe und Quelle. Weitere folgen mit der eigenen Seite «Geschichten».</p>
+      <div class="geschichten">
+        {auswahl.map((g) => (
+          <article class="geschichte">
+            <span class="jahr">{g.datum}</span>
+            <h3>{g.titel}</h3>
+            <p>{g.text}</p>
+            <p class="quellen"><Stufe stufe={g.stufe} /> · Quellen: {g.quellen.map((q) => q.titel.split(',')[0]).join(' · ')}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="blatt zwei">
+      <div class="feld">
+        <h3>Filme</h3>
+        <p>Kurze Filme aus dem Modell, auf dem Kanal {seite.kanal.name}. Zuletzt: «{paket.filme[paket.filme.length - 1].titel}».</p>
+        <p><a href={weg('filme')}>Alle Filme</a></p>
+      </div>
+      <div class="feld">
+        <h3>Mitfahren</h3>
+        <p>Ein Foto aus dem Familienalbum, ein alter Fahrplan, eine Erinnerung: das hilft dem Modell am meisten. Wer mag, löst zusätzlich ein Billett.</p>
+        <p><a href={weg('ueber') + '#mitfahren'}>So geht mitfahren</a> · <a href={weg('billett')}>Billett lösen</a></p>
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="jahre-daten" set:html={JSON.stringify(jahre.map((j) => ({ jahr: j.jahr, was: j.was, legende: j.legende })))} />
+  <script is:inline>
+  {
+    const stapel = document.querySelectorAll('.bildstapel img');
+    const regler = document.getElementById('jahr');
+    const knoepfe = document.querySelectorAll('.marken button');
+    const zahl = document.querySelector('.jahrzahl span');
+    const was = document.querySelector('.legende .was');
+    const leg = document.querySelector('.legende .daten');
+    const daten = JSON.parse(document.getElementById('jahre-daten').textContent);
+    let jetzt = Number(regler.value);
+    // Die anderen Jahre laden erst nach der Seite (spart beim ersten Aufruf rund drei Viertel der Bilddaten)
+    const holen = (b) => { if (b.dataset.src) { b.srcset = b.dataset.srcset; b.src = b.dataset.src; delete b.dataset.src; } };
+    const alleHolen = () => stapel.forEach(holen);
+    if (document.readyState === 'complete') setTimeout(alleHolen, 800); else addEventListener('load', () => setTimeout(alleHolen, 800));
+    const zeige = (i) => {
+      if (i === jetzt) return;
+      holen(stapel[i]);
+      jetzt = i;
+      stapel.forEach((b) => b.classList.toggle('an', Number(b.dataset.i) === i));
+      knoepfe.forEach((k) => k.setAttribute('aria-pressed', String(Number(k.dataset.i) === i)));
+      regler.value = String(i);
+      regler.setAttribute('aria-valuetext', daten[i].was);
+      zahl.textContent = daten[i].jahr;
+      zahl.classList.remove('klapp'); void zahl.offsetWidth; zahl.classList.add('klapp');
+      was.textContent = daten[i].was;
+      leg.textContent = daten[i].legende;
+    };
+    regler.addEventListener('input', () => zeige(Number(regler.value)));
+    knoepfe.forEach((k) => k.addEventListener('click', () => zeige(Number(k.dataset.i))));
+  }
+</script>
+</Rahmen>
+
+<style>
+  .zeitreise { padding: 0 0 14px; }
+  .rahmen-regler { padding: 0; max-width: 1240px; }
+  .bildstapel { position: relative; aspect-ratio: 16 / 9; max-height: 66vh; width: 100%; overflow: hidden; background: #0a1014; }
+  .bildstapel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease; }
+  .bildstapel img.an { opacity: 1; }
+  .jahrzahl { position: absolute; left: clamp(14px, 3vw, 34px); bottom: clamp(8px, 2.4vw, 26px); margin: 0;
+    font-family: var(--titel); font-weight: 700; font-size: clamp(3.6rem, 13vw, 9rem); line-height: .8;
+    color: var(--gold); text-shadow: 0 2px 22px rgba(10,16,20,.8); font-variant-numeric: tabular-nums; perspective: 600px; }
+  .jahrzahl span { display: inline-block; transform-origin: 50% 60%; }
+  .jahrzahl span.klapp { animation: klapp .32s ease-out; }
+  @keyframes klapp { 0% { transform: rotateX(-80deg); opacity: .2; } 100% { transform: rotateX(0); opacity: 1; } }
+  .regler { padding: 12px 20px 6px; display: grid; gap: 6px; }
+  .regler label { font-family: var(--titel); font-weight: 500; font-size: 1.05rem; letter-spacing: .05em; text-transform: uppercase; color: var(--buehnetext); }
+  .regler label .daten { text-transform: none; letter-spacing: 0; color: var(--buehneleise); }
+  .regler input { width: 100%; accent-color: #e9b65c; margin: 0; height: 30px; }
+  .marken { display: grid; grid-template-columns: repeat(6, 1fr); font-family: var(--daten); font-size: .8rem; }
+  .marken button { all: unset; cursor: pointer; text-align: center; padding: 10px 0; color: var(--buehneleise); border-top: 2px solid #4a5a63; }
+  .marken button:first-child { text-align: left; } .marken button:last-child { text-align: right; }
+  .marken button[aria-pressed="true"] { color: var(--gold); border-top-color: var(--gold); }
+  .marken button:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+  .legende { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; padding-bottom: 6px; }
+  .legende .daten { color: var(--buehneleise); font-size: .72rem; }
+  .einstieg .blatt { gap: 22px; }
+  .einstieg h1 { max-width: 18ch; }
+  .stufenzeile { display: grid; gap: 8px; }
+  .stufen-legende { display: flex; flex-wrap: wrap; gap: 4px 26px; align-items: center; }
+  .stufen-legende > span { display: inline-flex; gap: 8px; align-items: center; }
+  .einstieg .text { display: grid; gap: 12px; align-content: start; }
+  .einblick h2 { color: var(--buehnetext); }
+  .einblick .drei img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+</style>
+

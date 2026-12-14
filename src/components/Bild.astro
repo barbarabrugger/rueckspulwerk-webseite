@@ -1,0 +1,17 @@
+---
+// Kein Bild ohne Legende: Jahr, Ort, Art (Modellbild oder Foto mit Quelle und Lizenz) und Stand.
+import { bild } from '../lib/weg.js';
+import { srcset } from '../lib/srcset.js';
+import paket from '../paket/paket.json';
+const { name, alt, gross = false, laden = 'lazy' } = Astro.props;
+const b = paket.bilder[name];
+if (!b) throw new Error(`Bild ${name} fehlt im Paket der Schleuse`);
+---
+<figure>
+  <img src={bild(b.datei)} srcset={srcset(b)} width={b.breite} height={b.hoehe} alt={alt ?? b.alt} loading={laden} decoding="async"
+       sizes={gross ? '(max-width: 1120px) 100vw, 1080px' : '(max-width: 720px) 100vw, 540px'} />
+  <figcaption>
+    {b.was && <span class="was">{b.was}</span>}
+    <span class="daten">{b.legende}</span>
+  </figcaption>
+</figure>
