@@ -1,5 +1,5 @@
 ---
-// «Billett lösen»: freiwillig, ohne Gegenleistung. Der Knopf bleibt aus, bis ein Zahlungsweg gewählt ist.
+// «Billett lösen»: freiwillig. Der Knopf bleibt aus, bis ein Zahlungsweg gewählt ist.
 import seite from '../daten/seite.json';
 import paket from '../paket/paket.json';
 const { klein = false } = Astro.props;
@@ -13,7 +13,7 @@ const aktiv = seite.billett.aktiv && seite.billett.url;
     <div class="b-fuss"><span>Einfach · Gültig immer</span><span class="b-druck">{paket.datum_kurz}</span></div>
   </div>
   <div class="b-text">
-    <p>Die Fahrt durch die Zeit ist gratis. Wenn dir die Zeitreise Freude macht, kannst du freiwillig etwas beitragen. Du bekommst dafür nichts ausser einem herzlichen Dank.</p>
+    <p>Schauen und lesen auf dieser Seite kostet nichts. Wenn dir die Zeitreise Freude macht, kannst du freiwillig etwas beitragen.</p>
     {aktiv
       ? <a class="knopf" href={seite.billett.url} rel="noopener">Billett lösen</a>
       : <button class="knopf" type="button" disabled aria-describedby="billett-zu">Schalter noch geschlossen</button>}

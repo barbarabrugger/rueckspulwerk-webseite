@@ -2,29 +2,29 @@
 import Rahmen from '../layouts/Rahmen.astro';
 import Bild from '../components/Bild.astro';
 import Stufe from '../components/Stufe.astro';
+import Quellen from '../components/Quellen.astro';
 import paket from '../paket/paket.json';
 import seite from '../daten/seite.json';
 import { weg, bild } from '../lib/weg.js';
 import { srcset } from '../lib/srcset.js';
 
+// Startseite in fünf Akten (Entscheid «ins beste Licht», 14.12.2026):
+// 1 Staunen, 2 Beweis, 3 Hinein, 4 Geschichten, 5 Stand und Mitmachen
 const z = paket.zahlen;
 const jahre = paket.jahre.map((n) => ({ name: n, ...paket.bilder[n] }));
 const start = jahre.length - 1; // heute zuerst
-const auswahl = paket.geschichten.slice(0, 6);
+const auswahl = paket.geschichten.slice(0, 3);
+const film = paket.filme.find((f) => f.id === 'SS5QWhpGasI') ?? paket.filme[0];
+const sekunden = (d) => { const [m, s] = d.split(':').map(Number); return m * 60 + s; };
+const buch = paket.werkstattbuch?.[0];
+const beweis = ['beweis-foto-1959', 'beweis-modell-1960', 'beweis-ueberlagert'].filter((n) => paket.bilder[n]);
 ---
 <Rahmen beschreibung="Ein Modell des Zürcher Hauptbahnhofs, Jahr für Jahr von 1847 bis heute, so genau, wie die Quellen es erlauben."
-        aktiv="" stand={{ angelegt: '14.12.2026', geprueft: paket.erzeugt, reife: 'Entwurf', daten: true }}>
+        aktiv="" stand={{ daten: true }}>
 
-  <section class="buehne zeitreise" aria-labelledby="regler-titel">
+  <section class="buehne zeitreise" aria-labelledby="titel">
     <div class="blatt rahmen-regler">
-      <div class="auftakt">
-        <p>Zürich HB von 1847 bis heute, Jahr für Jahr als Modell nachgebaut.</p>
-        <div class="knoepfe">
-          <a class="knopf" href={weg('filme')}>Film ansehen</a>
-          <a class="knopf zweit" href={weg('ueber') + '#mitfahren'}>Foto beitragen</a>
-        </div>
-      </div>
-      <div class="bildstapel" aria-live="polite">
+      <div class="bildstapel">
         {jahre.map((j, i) => (
           i === start
             ? <img src={bild(j.datei)} srcset={srcset(j)} sizes="(max-width: 1240px) 100vw, 1240px" width={j.breite} height={j.hoehe}
@@ -32,15 +32,27 @@ const auswahl = paket.geschichten.slice(0, 6);
             : <img data-src={bild(j.datei)} data-srcset={srcset(j)} sizes="(max-width: 1240px) 100vw, 1240px" width={j.breite} height={j.hoehe}
                    alt={j.alt} data-i={i} decoding="async" />
         ))}
-        <p class="jahrzahl" aria-hidden="true"><span>{jahre[start].jahr}</span></p>
+        <div class="titelblock">
+          <p class="dachzeile">Erste Rückspulung · Zürich HB</p>
+          <h1 id="titel">Der Zürcher Hauptbahnhof war nie fertig.</h1>
+          <p class="unterzeile">Seit 1847 wird hier gebaut, abgerissen und darunter gegraben. Dieses Modell spult Jahr für Jahr zurück.</p>
+          <div class="knoepfe">
+            <a class="knopf" href={weg('filme') + `#film-${film.id}`}>Film ansehen · {sekunden(film.dauer)} s</a>
+            <a class="knopf zweit" href="#regler">Jahr wählen</a>
+          </div>
+        </div>
       </div>
-      <div class="regler">
-        <label id="regler-titel" for="jahr">Jahr wählen <span class="daten">(gleiche Kamera, nur das Jahr ändert sich)</span></label>
+      <div class="regler" id="regler">
+        <div class="regler-kopf">
+          <label id="regler-titel" for="jahr">Jahr wählen <span class="daten">(gleiche Kamera, nur das Jahr ändert sich)</span></label>
+          <p class="jahrzahl" aria-live="polite"><span>{jahre[start].jahr}</span></p>
+        </div>
         <input id="jahr" type="range" min="0" max={jahre.length - 1} step="1" value={start}
-               aria-valuetext={jahre[start].was} />
+               aria-valuetext={jahre[start].was} style={`--p:${start / (jahre.length - 1)}`} />
         <div class="marken" role="group" aria-label="Sprung zu einem Jahr">
           {jahre.map((j, i) => (
-            <button type="button" data-i={i} aria-pressed={i === start ? 'true' : 'false'}>{j.jahr}</button>
+            <button type="button" data-i={i} aria-pressed={i === start ? 'true' : 'false'}
+                    style={`--p:${i / (jahre.length - 1)}`}>{j.jahr}</button>
           ))}
         </div>
         <p class="legende"><span class="was">{jahre[start].was}</span> <span class="daten">{jahre[start].legende}</span></p>
@@ -48,9 +60,61 @@ const auswahl = paket.geschichten.slice(0, 6);
     </div>
   </section>
 
+  {beweis.length === 3 && (
+    <section class="abschnitt beweis">
+      <div class="blatt">
+        <h2>Gemessen am Foto</h2>
+        <div class="drei">
+          {beweis.map((n) => <Bild name={n} />)}
+        </div>
+        <p class="vorspann">Wo es ein Foto gibt, muss sich das Modell daran messen lassen. Was noch fehlt, sieht man auch: die Schrift «kino» zum Beispiel.</p>
+      </div>
+    </section>
+  )}
+
+  <section class="abschnitt buehne einblick">
+    <div class="blatt">
+      <h2>Ein Blick hinein</h2>
+      <Bild name="halle-nacht-2026" gross />
+      <div class="zwei">
+        <Bild name="halle-tag-2026" />
+        <Bild name="halle-1871" />
+      </div>
+      <Bild name="platz-1933-2026" gross />
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <h2>Drei Fragen, die das Modell beantwortet</h2>
+      <div class="fragen">
+        {paket.fragen.map((f) => (
+          <details open>
+            <summary><span>{f.frage}</span></summary>
+            <div class="antwort">
+              <p>{f.antwort}</p>
+              <p class="daten quellen"><Stufe stufe={f.stufe} /> · {f.jahr} · Quellen: <Quellen liste={f.quellen} /></p>
+            </div>
+          </details>
+        ))}
+      </div>
+      <h2 class="nach">Belegte Geschichten</h2>
+      <div class="geschichten">
+        {auswahl.map((g) => (
+          <article class="geschichte">
+            <span class="jahr">{g.datum}</span>
+            <h3>{g.titel}</h3>
+            <p>{g.text}</p>
+            <p class="quellen"><Stufe stufe={g.stufe} /> · Quellen: <Quellen liste={g.quellen} /></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="abschnitt einstieg">
     <div class="blatt">
-      <h1>Der Zürcher Hauptbahnhof war nie fertig.</h1>
+      <h2>Stand und Mitmachen</h2>
       <div class="zwei">
         <div class="text">
           <p class="vorspann">Seit 1847 wird hier gebaut, abgerissen, umgenutzt und darunter gegraben. Dieses Modell baut ihn Jahr für Jahr nach, so genau, wie Pläne, Fotos, Zeitungen und Archive es erlauben, und sagt ehrlich, wo es schätzt.</p>
@@ -58,7 +122,7 @@ const auswahl = paket.geschichten.slice(0, 6);
         </div>
         <div class="zahlen" aria-label="Stand in Zahlen">
           <div><b>{z.quellen}</b><span>Quellen im Katalog</span></div>
-          <div><b>{z.eintraege}</b><span>Bauteile mit Belegstufe</span></div>
+          <div><b>{z.eintraege}</b><span>Bauteile im Modell</span></div>
           <div><b>{z.geschichten_belegt}</b><span>belegte Geschichten</span></div>
           <div><b>{z.jahre}</b><span>Jahre im Modell</span></div>
         </div>
@@ -73,65 +137,26 @@ const auswahl = paket.geschichten.slice(0, 6);
           <span><Stufe stufe="geschaetzt" /> {z.anteil.geschaetzt} % · ohne Quelle, so markiert</span>
         </p>
       </div>
-    </div>
-  </section>
-
-  <section class="abschnitt">
-    <div class="blatt">
-      <h2>Drei Fragen, die das Modell beantwortet</h2>
-      <div class="fragen">
-        {paket.fragen.map((f) => (
-          <details>
-            <summary><span>{f.frage}</span></summary>
-            <div class="antwort">
-              <p>{f.antwort}</p>
-              <p class="daten"><Stufe stufe={f.stufe} /> · {f.jahr}</p>
-            </div>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="abschnitt buehne einblick">
-    <div class="blatt">
-      <h2>Ein Blick hinein</h2>
       <div class="drei">
-        <Bild name="halle-1871" />
-        <Bild name="gleishalle-1960" />
-        <Bild name="loewenstrasse-2026" />
-      </div>
-    </div>
-  </section>
-
-  <section class="abschnitt">
-    <div class="blatt">
-      <h2>Belegte Geschichten</h2>
-      <p class="vorspann leise">Jede mit Jahr, Belegstufe und Quelle. Weitere folgen mit der eigenen Seite «Geschichten».</p>
-      <div class="geschichten">
-        {auswahl.map((g) => (
-          <article class="geschichte">
-            <span class="jahr">{g.datum}</span>
-            <h3>{g.titel}</h3>
-            <p>{g.text}</p>
-            <p class="quellen"><Stufe stufe={g.stufe} /> · Quellen: {g.quellen.map((q) => q.titel.split(',')[0]).join(' · ')}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="abschnitt">
-    <div class="blatt zwei">
-      <div class="feld">
-        <h3>Filme</h3>
-        <p>Kurze Filme aus dem Modell, auf dem Kanal {seite.kanal.name}. Zuletzt: «{paket.filme[paket.filme.length - 1].titel}».</p>
-        <p><a href={weg('filme')}>Alle Filme</a></p>
-      </div>
-      <div class="feld">
-        <h3>Mitfahren</h3>
-        <p>Ein Foto aus dem Familienalbum, ein alter Fahrplan, eine Erinnerung: das hilft dem Modell am meisten. Wer mag, löst zusätzlich ein Billett.</p>
-        <p><a href={weg('ueber') + '#mitfahren'}>So geht mitfahren</a> · <a href={weg('billett')}>Billett lösen</a></p>
+        {buch && (
+          <div class="feld">
+            <h3>Werkstattbuch</h3>
+            <a href={weg('werkstattbuch')} class="ohne"><Bild name={buch.nachher} /></a>
+            <p>Woche {buch.woche}: {buch.titel}.</p>
+            <p><a href={weg('werkstattbuch')}>Jede Woche ein Vorher und Nachher</a></p>
+          </div>
+        )}
+        <div class="feld">
+          <h3>Filme</h3>
+          <p>Kurze Filme aus dem Modell, auf dem Kanal {seite.kanal.name}. Zuletzt: «{paket.filme[paket.filme.length - 1].titel}».</p>
+          <p><a href={weg('filme')}>Alle Filme</a></p>
+        </div>
+        <div class="feld">
+          <h3>Mitmachen</h3>
+          <p>Ein Foto aus dem Familienalbum, ein alter Fahrplan, eine Erinnerung: das hilft dem Modell am meisten.</p>
+          <p><a class="knopf" href={weg('ueber') + '#gesucht'}>Foto beitragen</a></p>
+          <p class="daten">Wer mag, löst zusätzlich ein <a href={weg('billett')}>Billett</a>.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -157,6 +182,7 @@ const auswahl = paket.geschichten.slice(0, 6);
       stapel.forEach((b) => b.classList.toggle('an', Number(b.dataset.i) === i));
       knoepfe.forEach((k) => k.setAttribute('aria-pressed', String(Number(k.dataset.i) === i)));
       regler.value = String(i);
+      regler.style.setProperty('--p', String(i / (stapel.length - 1)));
       regler.setAttribute('aria-valuetext', daten[i].was);
       zahl.textContent = daten[i].jahr;
       zahl.classList.remove('klapp'); void zahl.offsetWidth; zahl.classList.add('klapp');
@@ -171,29 +197,68 @@ const auswahl = paket.geschichten.slice(0, 6);
 
 <style>
   .zeitreise { padding: 0 0 14px; }
-  .rahmen-regler { padding: 0; max-width: 1240px; }
-  .bildstapel { position: relative; aspect-ratio: 16 / 9; max-height: 66vh; width: 100%; overflow: hidden; background: #0a1014; }
+  /* gleiche Flucht wie Kopf und Text: Bild beginnt dort, wo das Logo beginnt */
+  .rahmen-regler { max-width: calc(var(--breite) + 40px); padding: 0 20px; }
+  @media (max-width: 760px) { .rahmen-regler { padding: 0; } .regler { padding-left: 18px !important; padding-right: 18px !important; } }
+  .bildstapel { position: relative; aspect-ratio: 16 / 9; max-height: 70vh; width: 100%; overflow: hidden; background: #0a1014; }
   .bildstapel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease; }
   .bildstapel img.an { opacity: 1; }
-  .jahrzahl { position: absolute; left: clamp(14px, 3vw, 34px); bottom: clamp(8px, 2.4vw, 26px); margin: 0;
-    font-family: var(--titel); font-weight: 700; font-size: clamp(3.6rem, 13vw, 9rem); line-height: .8;
-    color: var(--gold); text-shadow: 0 2px 22px rgba(10,16,20,.8); font-variant-numeric: tabular-nums; perspective: 600px; }
+  /* Akt 1: Titel im Startbild, auf einem Verlauf, damit er auf jedem Jahr lesbar bleibt */
+  .titelblock { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(40px, 8vw, 120px) clamp(18px, 3vw, 36px) clamp(18px, 2.6vw, 32px);
+    display: grid; gap: 10px; justify-items: start; color: #f1e8d6;
+    background: linear-gradient(to top, rgba(10,16,20,.88) 0%, rgba(10,16,20,.62) 55%, rgba(10,16,20,0) 100%); }
+  .dachzeile { font-family: var(--daten); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 0; }
+  .titelblock h1 { font-size: clamp(2rem, 4.6vw, 3.9rem); max-width: 16ch; color: #f1e8d6; text-shadow: 0 2px 18px rgba(10,16,20,.6); }
+  .unterzeile { font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 46ch; color: #f1e8d6; }
+  .titelblock .knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .titelblock .knopf { background: var(--gold); color: #17232b; }
+  .titelblock .knopf:hover { background: #f1e8d6; color: #17232b; }
+  .titelblock .knopf.zweit { background: transparent; color: #f1e8d6; border: 1px solid #c9c2b2; }
+  .titelblock .knopf.zweit:hover { border-color: var(--gold); color: var(--gold); }
+  /* Auf schmalen Bildschirmen steht der Titel unter dem Bild, das Bild bleibt frei */
+  @media (max-width: 760px) {
+    .bildstapel { overflow: visible; aspect-ratio: auto; max-height: none; }
+    .bildstapel::before { content: ""; display: block; aspect-ratio: 16 / 9; }
+    .bildstapel img { height: auto; aspect-ratio: 16 / 9; bottom: auto; }
+    .titelblock { position: static; background: none; padding: 18px 18px 6px; }
+  }
+  /* Jahrzahl klein am Regler statt auf den Dächern */
+  .regler-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .jahrzahl { margin: 0; font-family: var(--titel); font-weight: 700; font-size: 2.2rem; line-height: 1; color: var(--gold);
+    font-variant-numeric: tabular-nums; perspective: 600px; }
   .jahrzahl span { display: inline-block; transform-origin: 50% 60%; }
   .jahrzahl span.klapp { animation: klapp .32s ease-out; }
   @keyframes klapp { 0% { transform: rotateX(-80deg); opacity: .2; } 100% { transform: rotateX(0); opacity: 1; } }
-  .regler { padding: 12px 20px 6px; display: grid; gap: 6px; }
+  /* Jahresleiste: eine Schiene. Gold bis zum Griff, Jahreszahlen genau unter den Haltepunkten */
+  .regler { --d: 22px; padding: 14px 0 6px; display: grid; gap: 4px; }
   .regler label { font-family: var(--titel); font-weight: 500; font-size: 1.05rem; letter-spacing: .05em; text-transform: uppercase; color: var(--buehnetext); }
   .regler label .daten { text-transform: none; letter-spacing: 0; color: var(--buehneleise); }
-  .regler input { width: 100%; accent-color: #e9b65c; margin: 0; height: 30px; }
-  .marken { display: grid; grid-template-columns: repeat(6, 1fr); font-family: var(--daten); font-size: .8rem; }
-  .marken button { all: unset; cursor: pointer; text-align: center; padding: 10px 0; color: var(--buehneleise); border-top: 2px solid #4a5a63; }
-  .marken button:first-child { text-align: left; } .marken button:last-child { text-align: right; }
-  .marken button[aria-pressed="true"] { color: var(--gold); border-top-color: var(--gold); }
-  .marken button:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+  .regler input { -webkit-appearance: none; appearance: none; width: 100%; margin: 0; height: 30px; cursor: pointer; background:
+      linear-gradient(to right, var(--gold) 0 calc(var(--d) / 2 + (100% - var(--d)) * var(--p, 1)), #4a5a63 0) center / 100% 3px no-repeat; }
+  .regler input::-webkit-slider-runnable-track { background: transparent; height: 30px; }
+  .regler input::-moz-range-track { background: transparent; height: 30px; }
+  .regler input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: var(--d); height: var(--d); margin-top: calc((30px - var(--d)) / 2);
+    border-radius: 50%; background: var(--gold); border: 3px solid var(--buehne); box-shadow: 0 0 0 1px var(--gold); }
+  .regler input::-moz-range-thumb { width: calc(var(--d) - 6px); height: calc(var(--d) - 6px); border-radius: 50%; background: var(--gold);
+    border: 3px solid var(--buehne); box-shadow: 0 0 0 1px var(--gold); }
+  .regler input:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+  .marken { position: relative; height: 34px; font-family: var(--daten); font-size: .8rem; }
+  .marken button { all: unset; cursor: pointer; position: absolute; top: 0; padding: 6px 4px;
+    left: calc(var(--d) / 2 + (100% - var(--d)) * var(--p)); transform: translateX(-50%); color: var(--buehneleise); white-space: nowrap; }
+  .marken button:first-child { transform: translateX(calc(var(--d) / -2 - 4px)); }
+  .marken button:last-child { transform: translateX(calc(-100% + var(--d) / 2 + 4px)); }
+  .marken button:hover { color: var(--buehnetext); }
+  .marken button[aria-pressed="true"] { color: var(--gold); }
+  .marken button:focus-visible { outline: 3px solid var(--gold); outline-offset: 0; }
+  @media (max-width: 520px) { .marken { font-size: .7rem; } }
   .legende { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; padding-bottom: 6px; }
   .legende .daten { color: var(--buehneleise); font-size: .72rem; }
   .einstieg .blatt { gap: 22px; }
-  .einstieg h1 { max-width: 18ch; }
+  .nach { margin-top: 26px; }
+  .beweis .drei { gap: 14px; }
+  .einblick .blatt { gap: 22px; }
+  .einblick h2 { color: var(--buehnetext); }
+  .ohne { color: inherit; text-decoration: none; }
   .stufenzeile { display: grid; gap: 8px; }
   .stufen-legende { display: flex; flex-wrap: wrap; gap: 4px 26px; align-items: center; }
   .stufen-legende > span { display: inline-flex; gap: 8px; align-items: center; }

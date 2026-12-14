@@ -1,0 +1,56 @@
+---
+// Werkstattbuch: pro Woche ein Eintrag mit Vorher/Nachher aus derselben Kamera (Zweitdurchsicht B3, 14.12.2026).
+import Rahmen from '../layouts/Rahmen.astro';
+import paket from '../paket/paket.json';
+import { weg, bild } from '../lib/weg.js';
+import { srcset } from '../lib/srcset.js';
+const eintraege = paket.werkstattbuch ?? [];
+const kurz = (d) => d.split('.').slice(0, 2).join('.') + '.';
+---
+<Rahmen titel="Werkstattbuch" beschreibung="Was jede Woche am Modell des Zürcher Hauptbahnhofs dazugekommen ist, mit Vorher- und Nachher-Bild."
+        aktiv="werkstatt" stand={{ daten: true }} vorschaubild={eintraege[0]?.nachher}>
+  <div class="seitenkopf">
+    <div class="blatt">
+      <p class="daten"><a href={weg('werkstatt')}>Werkstatt</a> / Werkstattbuch</p>
+      <h1>Werkstattbuch</h1>
+      <p class="vorspann">Jede Woche ein Blick: dieselbe Kamera am Ende der Vorwoche und am Ende der Woche. So sieht man, was dazugekommen ist.</p>
+    </div>
+  </div>
+
+  {eintraege.map((e) => {
+    const v = paket.bilder[e.vorher];
+    const n = paket.bilder[e.nachher];
+    return (
+      <section class="abschnitt woche" id={`woche-${e.woche}`}>
+        <div class="blatt">
+          <header class="kopfzeile">
+            <span class="kw">Woche {e.woche}</span>
+            <span class="daten">{kurz(e.von)} bis {e.bis}{e.laufend && ' · läuft noch'}</span>
+          </header>
+          <h2>{e.titel}.</h2>
+          <div class="paar">
+            <figure>
+              <img src={bild(v.datei)} srcset={srcset(v)} sizes="(max-width: 760px) 100vw, 620px" width={v.breite} height={v.hoehe} alt={v.alt} loading="lazy" decoding="async" />
+              <figcaption><span class="marke">Vorher</span> <span class="daten">Ende Woche {e.woche - 1}</span></figcaption>
+            </figure>
+            <figure>
+              <img src={bild(n.datei)} srcset={srcset(n)} sizes="(max-width: 760px) 100vw, 620px" width={n.breite} height={n.hoehe} alt={n.alt} loading="lazy" decoding="async" />
+              <figcaption><span class="marke neu">Nachher</span> <span class="daten">{e.laufend ? `Stand ${kurz(e.von)}` : `Ende Woche ${e.woche}`}</span></figcaption>
+            </figure>
+          </div>
+          <p class="daten">{n.legende}</p>
+        </div>
+      </section>
+    );
+  })}
+</Rahmen>
+
+<style>
+  .woche > .blatt { gap: 12px; }
+  .kopfzeile { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; border-top: 2px solid var(--tinte); padding-top: 10px; }
+  .kw { font-family: var(--titel); font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--goldtext); }
+  .paar { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); margin-top: 6px; }
+  .paar figure { gap: 6px; }
+  .marke { font-family: var(--titel); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .marke.neu { color: var(--goldtext); }
+</style>

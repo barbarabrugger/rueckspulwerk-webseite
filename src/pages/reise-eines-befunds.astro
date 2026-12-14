@@ -1,0 +1,417 @@
+---
+// «Die Reise eines Befunds»: Sketchnote als Gleiskarte, aus «Wie gebaut» verlinkt (Entscheid «ins beste Licht» Nr. 8, 14.12.2026).
+// Übernommen aus der internen Projektseite: Schriften und rough.js lokal statt von fremden Servern, Personen und Geräte neutral,
+// «höchstens vier» heisst hier «mehrere». Figuren, Tram und Titel sind mit KI gezeichnet (Codex).
+import Rahmen from '../layouts/Rahmen.astro';
+import paket from '../paket/paket.json';
+import { weg, bild } from '../lib/weg.js';
+import '@fontsource/caveat-brush/400.css';
+import '@fontsource/patrick-hand/400.css';
+
+const b = (n) => paket.bilder[n];
+const titel = b('reise-titel');
+const bilder = {
+  tram: bild(b('reise-tram').datei),
+  auftraggeberin: bild(b('reise-auftraggeberin').datei),
+  leitstelle: bild(b('reise-leitstelle').datei),
+  helfer: bild(b('reise-helfer').datei),
+  rechner: bild(b('reise-rechner').datei),
+  cloud: bild(b('reise-cloud').datei),
+  schluessel: bild(b('reise-schluessel').datei),
+};
+---
+<Rahmen titel="Die Reise eines Befunds" beschreibung="Wie ein Fehler im Modell des Zürcher Hauptbahnhofs repariert wird: zehn Stationen vom Melden bis zum Häkchen, als gezeichnete Gleiskarte."
+        aktiv="wie-gebaut">
+  <div class="seitenkopf">
+    <div class="blatt">
+      <p class="daten"><a href={weg('wie-gebaut')}>Wie gebaut</a> / Die Reise eines Befunds</p>
+    </div>
+  </div>
+
+  <div class="reise" id="reise" data-bilder={JSON.stringify(bilder)}>
+    <div class="r-blatt">
+      <div class="r-buehne" id="r-buehne">
+        <header class="r-kopf">
+          <h1><img src={bild(titel.datei)} width={titel.breite} height={titel.hoehe} alt="Die Reise eines Befunds"></h1>
+          <div>
+            <div class="r-leiste">
+              <button id="r-zurueck" type="button" aria-label="Eine Station zurück">◀ Zurück</button>
+              <button id="r-weiter" type="button">Weiter ▶</button>
+              <button id="r-alles" type="button">Ganze Karte</button>
+              <button id="r-vorn" type="button">Von vorn</button>
+              <span class="r-zaehler" id="r-zaehler">Im Depot · Pfeiltasten ← → gehen auch</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="r-karte" id="r-kartenrahmen">
+          <svg id="r-gleis" viewBox="0 0 1200 955" role="img" aria-label="Gleiskarte mit zehn Stationen, Weichen und einem Tram">
+            <g id="l-geist"></g><g id="l-express"></g><g id="l-schw"></g><g id="l-schiene"></g><g id="l-weichen"></g><g id="l-stn"></g><g id="l-tram"></g>
+          </svg>
+        </div>
+
+        <section class="r-halt" id="r-halt" aria-live="polite"></section>
+      </div>
+
+      <section class="r-teil">
+        <h2>Alle Stationen <small>Klick springt hin</small></h2>
+        <ol class="r-liste" id="r-liste"></ol>
+      </section>
+
+      <section class="r-teil">
+        <h2>Wer mitfährt</h2>
+        <div class="r-leute" id="r-leute"></div>
+      </section>
+
+      <footer class="r-fuss">
+        <p>So läuft es in der Werkstatt, Stand Dezember 2026, vereinfacht erzählt. Figuren, Tram und Titel sind mit KI gezeichnet (Codex).</p>
+      </footer>
+    </div>
+  </div>
+</Rahmen>
+
+<style is:global>
+.reise{--paper:#fffdf8;--dot:#dfe3ea;--ink:#1f2230;--mut:#555b6b;--blue:#0a5bb5;--red:#d9342b;--yel:#ffd84a;color:var(--ink);padding:0 20px 40px}
+.reise *{box-sizing:border-box;min-width:0}
+.reise .r-blatt{max-width:calc(var(--breite) + 40px);margin:0 auto;background:var(--paper);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.4px);background-size:22px 22px;border-radius:6px 10px 8px 12px;box-shadow:0 2px 0 #0002,0 18px 40px #0003;padding:clamp(14px,2.6vw,36px) max(16px,2.6vw) clamp(20px,3vw,40px);font:18px/1.45 "Patrick Hand","Comic Sans MS",cursive}
+.reise h1,.reise h2,.reise h3{font-family:"Caveat Brush","Patrick Hand",cursive;font-weight:400;line-height:1.05;margin:0;color:var(--ink);text-transform:none;letter-spacing:0}
+.reise .r-kopf{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(12px,3vw,40px);align-items:center}
+.reise .r-kopf h1 img{display:block;width:100%;max-width:560px;height:auto}
+.reise mark{background:linear-gradient(100deg,#ffd84a00 1%,#ffd84acc 4%,#ffd84a99 94%,#ffd84a00);padding:0 .2em;color:inherit;border-radius:.3em}
+.reise .r-leiste{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.reise button{white-space:nowrap;font:inherit;font-size:19px;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;min-height:46px;padding:4px 16px;cursor:pointer;box-shadow:2px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s;text-transform:none;letter-spacing:0}
+.reise button:hover{transform:translate(-1px,-1px);box-shadow:3px 4px 0 var(--ink)}
+.reise button:active{transform:translate(2px,2px);box-shadow:0 1px 0 var(--ink)}
+.reise button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.reise button:disabled{opacity:.4;cursor:default;transform:none;box-shadow:2px 3px 0 var(--ink)}
+.reise #r-weiter{background:var(--red);color:#fff;font-size:22px;padding-inline:22px}
+.reise .r-zaehler{font-size:17px;color:var(--mut);width:100%}
+.reise .r-karte{overflow-x:auto;margin:clamp(8px,2vw,20px) -6px 0;padding:0 6px;scrollbar-width:thin}
+.reise #r-gleis{display:block;width:100%;min-width:760px;height:auto;overflow:visible}
+.reise #r-gleis text{font-family:"Patrick Hand",cursive;fill:var(--ink)}
+.reise #r-gleis .name{font-family:"Caveat Brush",cursive;font-size:31px;text-anchor:middle}
+.reise #r-gleis .nr{font-family:"Caveat Brush",cursive;font-size:24px;text-anchor:middle;dominant-baseline:central}
+.reise #r-gleis .schild text{font-size:20px}
+.reise .sp,.reise .lab,.reise .schild,.reise .schw,.reise .stn{transition:opacity .5s}
+.reise .aus{opacity:0}
+.reise .geist .nr{fill:#a5abb8}
+.reise .stn{cursor:pointer}
+.reise .r-halt{position:relative;display:block;margin-top:clamp(10px,2vw,18px);padding:clamp(14px,2vw,22px);background:#fff;border:3px solid var(--ink);border-radius:255px 22px 225px 22px/22px 225px 22px 255px;box-shadow:4px 5px 0 #1f223022}
+.reise .r-halt .zeile{display:flex;gap:14px;align-items:center;margin-bottom:.35em}
+.reise .r-halt .badge{flex:none;width:60px;aspect-ratio:1;border-radius:50%;background:var(--yel);border:3px solid var(--ink);display:grid;place-items:center;font:38px/1 "Caveat Brush",cursive}
+.reise .r-halt h2{font-size:clamp(32px,3.4vw,42px)}
+.reise .r-halt p{margin:.25em 0;max-width:40em}
+.reise .r-halt .was{font-size:clamp(19px,2vw,21px)}
+.reise .weiche{color:#b8241c}
+.reise .weiche b,.reise .wer b{font-weight:400;font-family:"Caveat Brush",cursive;font-size:1.15em}
+.reise .r-stufe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:.5em 0 .2em;font-size:16px}
+.reise .r-stufe span{padding:1px 10px;border:2px dashed #9aa0ad;border-radius:999px;color:var(--mut)}
+.reise .r-stufe span.an{border:2px solid var(--ink);background:var(--yel);color:var(--ink)}
+.reise .r-stufe i{font-style:normal;color:var(--mut)}
+.reise .wer{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:.7em}
+.reise .wer figure{margin:0;text-align:center;width:104px}
+.reise .wer img{display:block;height:86px;width:auto;max-width:100%;margin:0 auto}
+.reise .wer figcaption{font-size:16px;line-height:1.15}
+.reise .wer .titel{width:100%;font-family:"Caveat Brush",cursive;font-size:20px;color:var(--mut)}
+.reise .r-halt.neu{animation:r-auf .45s ease-out}
+@keyframes r-auf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.reise section.r-teil{margin-top:clamp(26px,4vw,46px)}
+.reise .r-teil h2{font-size:clamp(30px,3.6vw,40px);margin-bottom:.4em}
+.reise .r-teil h2 small{font-family:"Patrick Hand",cursive;font-size:17px;color:var(--mut);margin-left:.4em}
+.reise .r-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,212px),1fr));gap:12px;padding:0;margin:0;list-style:none}
+.reise .r-liste button{width:100%;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:17px;line-height:1.3;padding:10px 12px;box-shadow:2px 3px 0 #1f223055;border-width:2px;white-space:normal}
+.reise .r-liste .n{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:22px/1 "Caveat Brush",cursive;background:#fff}
+.reise .r-liste button.da .n{background:var(--yel)}
+.reise .r-liste button.jetzt{outline:3px solid var(--red);outline-offset:2px}
+.reise .r-liste b{display:block;font-weight:400;font-family:"Caveat Brush",cursive;font-size:22px;line-height:1.1}
+.reise .r-leute{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px}
+@media(min-width:1080px){.reise .r-leute{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:520px){.reise .r-leute{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.reise .r-leute figure{margin:0;padding:10px;border-radius:14px;transition:background .3s}
+.reise .r-leute figure.aktiv{background:#ffd84a66}
+.reise .r-leute img{display:block;height:120px;width:auto;max-width:100%;margin:0 auto 6px}
+.reise .r-leute figcaption{font-size:16px;line-height:1.3}
+.reise .r-leute figcaption b{display:block;font-weight:400;font-family:"Caveat Brush",cursive;font-size:22px;line-height:1.1}
+.reise .r-fuss{margin-top:clamp(22px,3vw,36px);padding-top:12px;border-top:2px dashed #b7bcc8;font-size:16px;color:var(--mut)}
+.reise .r-fuss p{margin:.3em 0;max-width:70em}
+@media(max-width:760px){.reise{padding:0 0 24px}.reise .r-kopf{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1000px){
+.reise .r-buehne{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,27vw,430px);grid-template-areas:"karte kopf" "karte halt";grid-template-rows:auto 1fr;column-gap:clamp(16px,2vw,32px);align-items:start}
+.reise .r-kopf{grid-area:kopf;grid-template-columns:minmax(0,1fr);gap:10px}
+.reise .r-kopf h1 img{width:auto;max-width:100%;max-height:clamp(96px,17dvh,190px)}
+.reise .r-karte{grid-area:karte;margin:0;padding:0;overflow:visible;position:sticky;top:12px}
+.reise #r-gleis{min-width:0;max-height:calc(100dvh - 60px)}
+.reise .r-halt{grid-area:halt;margin-top:14px}
+.reise .r-leiste{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.reise .r-zaehler{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.reise *{transition:none!important;animation:none!important}}
+</style>
+
+<script>
+import rough from 'roughjs';
+
+const wurzel = document.getElementById('reise');
+const BILD = JSON.parse(wurzel.dataset.bilder);
+const INK = '#1f2230', RED = '#d9342b', BLUE = '#0a5bb5', YEL = '#ffd84a';
+const NS = 'http://www.w3.org/2000/svg';
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+
+const LEUTE = {
+  auftraggeberin: {n: 'Auftraggeberin', r: 'Sie meldet Fehler, schaut alles an und sagt «Passt».'},
+  leitstelle: {n: 'Leitstelle', r: 'Verteilt die Arbeit, damit nie zu viel gleichzeitig läuft.'},
+  helfer: {n: 'KI-Helfer', r: 'Für jede Aufgabe einer. Er repariert, testet und hört danach auf.'},
+  rechner: {n: 'Werkstatt-Rechner', r: 'Hier läuft das Modell, hier wird getestet und am Schluss aufgeräumt.'},
+  cloud: {n: 'Cloud-Helfer und Automat', r: 'Sie übernehmen die Änderung ins Original, aber nur mit dem «Passt».'},
+  schluessel: {n: 'Schlüssel', r: 'Für Teile, die alle brauchen. So kommen sich zwei Helfer nicht in die Quere.'}
+};
+
+// x/y: Haltepunkt auf dem Gleis; st: 0 gemeldet, 1 repariert, 2 abgenommen
+const ST = [
+  {x: 190, y: 210, g: '📝', n: 'Befund', st: 0, wer: ['auftraggeberin', 'helfer'], k: 'Ein Fehler fällt auf und bekommt eine Nummer',
+   was: 'Die Auftraggeberin läuft durchs Modell und sieht etwas, das nicht stimmt, zum Beispiel eine Treppe am falschen Ort. Sie sagt es oder macht ein Foto, und ein KI-Helfer trägt es mit einer Nummer in die Fehlerliste ein.',
+   wl: 'Weiche', w: 'Ganz am Rand des Modells, wo man nur mit einem Trick hinkommt, wird nichts notiert: «Es ist, wie es ist.»'},
+  {x: 440, y: 210, g: '🛤️', n: 'Einordnen', st: 0, wer: ['helfer'], k: 'Der Fehler kommt in ein Fach und wartet',
+   was: 'Der Fehler kommt in ein Fach, zum Beispiel «Gebäude» oder «Züge». Dann wartet er. Nichts wird sofort gebaut.'},
+  {x: 690, y: 210, g: '🚦', n: 'Fahrplan', st: 0, wer: ['leitstelle'], k: 'Mehrere Helfer arbeiten gleichzeitig, nie zu viele',
+   was: 'Die Leitstelle schaut auf ihre Tafel, ob ein Platz frei ist. Mehrere KI-Helfer arbeiten gleichzeitig, aber nie so viele, dass etwas durcheinandergerät.',
+   wl: 'Weiche', w: 'Sind alle Plätze besetzt, wartet der Fehler, bis einer frei wird.'},
+  {x: 940, y: 210, g: '🔨', n: 'Bauen', st: 0, wer: ['helfer', 'schluessel'], k: 'Ein KI-Helfer repariert in seiner eigenen Kopie',
+   was: 'Ein KI-Helfer übernimmt genau diesen einen Fehler. Er repariert ihn in seiner eigenen Kopie des Modells, nicht im Original. Teile, die alle brauchen, wie Treppen, darf er nur mit dem Schlüssel ändern.',
+   wl: 'Weiche', w: 'Geht es um Wände oder den Grundriss, zeichnet er zuerst einen Plan. Gebaut wird erst, wenn die Auftraggeberin den Plan gut findet.'},
+  {x: 900, y: 500, g: '⚡', n: 'Schnelltest', st: 0, wer: ['helfer', 'rechner'], k: '1 bis 2 Minuten, rot heisst zurück zu 4',
+   was: 'Ein Testprogramm schaut in ein bis zwei Minuten nach, ob das Modell noch startet und ob man irgendwo durch eine Wand laufen kann.',
+   wl: 'Weiche', w: 'Fällt der Test durch, geht es zurück zum Bauen (Feld 4).'},
+  {x: 650, y: 500, g: '📦', n: 'Bereitstellen', st: 1, wer: ['helfer', 'rechner'], k: 'Eine Version zum Ausprobieren, mit Vorher-Nachher-Bildern',
+   was: 'Der Helfer macht auf dem Rechner der Werkstatt eine fertige Version zum Ausprobieren. Dazu legt er Bilder der Stelle vorher und nachher nebeneinander.',
+   wl: 'Weiche', w: 'Sieht man auf den Bildern, dass der Fehler noch da ist, wird zuerst nachgebessert.'},
+  {x: 400, y: 500, g: '✅', n: '«Passt»', st: 2, wer: ['auftraggeberin'], k: 'Das «Passt» gibt die Änderung frei',
+   was: 'Die Auftraggeberin schaut sich die Stelle im Modell an. Sagt sie «Passt», ist der Fehler behoben und die Änderung darf ins Original.',
+   wl: 'Weiche', w: 'Sagt sie «immer noch falsch», geht es zurück zum Bauen. Sieht sie dabei etwas Neues, wird daraus ein neuer Befund.'},
+  {x: 360, y: 790, g: '🎯', n: 'Genau prüfen', st: 2, wer: ['helfer', 'rechner'], k: 'Gründlich, aber nur dort, wo sich etwas geändert hat',
+   was: 'Jetzt testet der Computer gründlich, aber nur dort, wo sich etwas geändert hat: in den betroffenen Jahren und Räumen. Das dauert ein paar Minuten.',
+   wl: 'Weiche', w: 'Findet der Test einen Fehler, geht es zurück zum Bauen.'},
+  {x: 640, y: 790, g: '🔀', n: 'Übernehmen', st: 2, wer: ['cloud'], k: 'Ein Automat übernimmt die Änderung ins Original',
+   was: 'Ein KI-Helfer in der Cloud drückt den Knopf, und ein Automat übernimmt die Änderung ins Original. Das «Passt» schreibt er dazu.',
+   wl: 'Weiche', w: 'Liegt im Original noch eine Änderung, die noch niemand angesehen hat, bleibt die Schranke zu: eins nach dem anderen. Reine Textänderungen kommen ohne Blick direkt hierher.'},
+  {x: 920, y: 790, g: '🏁', n: 'Abgehakt', st: 2, wer: ['cloud', 'rechner'], k: 'Häkchen gesetzt, der nächste Fehler ist dran',
+   was: 'Der Automat setzt ein Häkchen: «Gesehen und abgenommen.» Erst jetzt kommt der nächste Fehler am Modell dran. Danach räumt der Rechner von selbst auf.',
+   wl: 'Danach', w: 'Jede Nacht prüft ein Testlauf das ganze Modell.'}
+];
+
+// Gleisstücke: SEG[i] führt zu Station i+1
+const SEG = [
+  'M70 210 L190 210', 'M190 210 L440 210', 'M440 210 L690 210', 'M690 210 L940 210',
+  'M940 210 L1000 210 A145 145 0 0 1 1000 500 L900 500', 'M900 500 L650 500', 'M650 500 L400 500',
+  'M400 500 L200 500 A145 145 0 0 0 200 790 L360 790', 'M360 790 L640 790', 'M640 790 L920 790 L1040 790'
+];
+
+// Weichen-Schilder: s = Station, sp = Stummelgleis, t = Zeilen, c = Mittelpunkt, f = Farbe, z = Zusatz
+const SCH = [
+  {s: 1, sp: [228, 208, 268, 128], c: [350, 78], f: BLUE, t: ['Ganz am Rand:', '«Es ist, wie es ist.»'], z: 'prellbock'},
+  {s: 3, sp: [728, 208, 768, 128], c: [840, 78], f: RED, t: ['Alle Plätze besetzt:', 'warten']},
+  {s: 4, sp: [978, 208, 1018, 128], c: [1085, 78], f: BLUE, t: ['Wände neu?', 'erst ein Plan']},
+  {s: 5, sp: [855, 498, 815, 418], c: [770, 375], f: RED, t: ['Test rot', '↩ zurück zu ④']},
+  {s: 6, sp: [605, 498, 565, 418], c: [520, 375], f: RED, t: ['Fehler noch sichtbar', '↩ zurück zu ④']},
+  {s: 7, sp: [355, 498, 315, 418], c: [265, 375], f: RED, t: ['«immer noch falsch»', '↩ zurück zu ④']},
+  {s: 8, sp: [405, 788, 445, 708], c: [500, 665], f: RED, t: ['Test rot', '↩ zurück zu ④']},
+  {s: 9, sp: null, c: [885, 665], f: RED, t: ['Schranke zu:', 'erst das Vorige ansehen'], z: 'signal'},
+  {s: 10, sp: null, c: [1080, 665], f: BLUE, t: ['🌙 jede Nacht:', 'alles testen'], z: 'ende'}
+];
+
+const svg = document.getElementById('r-gleis');
+const L = id => document.getElementById(id);
+const el = (tag, at = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
+const rc = rough.svg(svg);
+let seed = 7;
+const r = (node, parent, cls) => { if (cls) node.setAttribute('class', cls); parent.appendChild(node); return node; };
+
+// Geisterspur: die ganze Strecke, mit Bleistift vorgezeichnet
+el('path', {d: SEG.join(' '), fill: 'none', stroke: '#b4bac7', 'stroke-width': 2.2, 'stroke-dasharray': '2 9', 'stroke-linecap': 'round'}, L('l-geist'));
+
+// Gleisstücke: Schwellen + gezeichnete Schiene + unsichtbare Fahrlinie
+const segs = SEG.map((d) => {
+  const schw = el('path', {d, fill: 'none', stroke: '#9fa7b8', 'stroke-width': 16, 'stroke-dasharray': '3 13', class: 'schw aus'}, L('l-schw'));
+  const g = rc.path(d, {stroke: INK, strokeWidth: 3.2, roughness: 0.9, bowing: 0.5, seed: seed++});
+  r(g, L('l-schiene'));
+  const strokes = [...g.querySelectorAll('path')].map(p => { const len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len; return {p, len}; });
+  const lauf = el('path', {d, fill: 'none', stroke: 'none'}, L('l-schiene'));
+  return {schw, strokes, lauf, len: lauf.getTotalLength()};
+});
+
+// Expressgleis für reine Textänderungen (erscheint mit Station 9)
+const exp = el('g', {class: 'sp aus'}, L('l-express'));
+r(rc.path('M980 210 L1150 210 Q1185 210 1185 245 L1185 880 Q1185 910 1155 910 L560 910 Q530 910 530 880 L530 820 Q530 790 560 790', {stroke: BLUE, strokeWidth: 3, roughness: 1, strokeLineDash: [14, 9], seed: seed++}), exp);
+el('text', {x: 855, y: 940, 'text-anchor': 'middle', style: 'font-size:21px;fill:' + BLUE}, exp).textContent = 'Nur Text geändert: direkt zum Übernehmen';
+
+// Weichen-Schilder
+const schilder = SCH.map(s => {
+  const g = el('g', {class: 'schild aus'}, L('l-weichen'));
+  if (s.sp) {
+    const [x1, y1, x2, y2] = s.sp;
+    r(rc.line(x1, y1, x2, y2, {stroke: s.f, strokeWidth: 3, roughness: 1.2, strokeLineDash: [8, 6], seed: seed++}), g);
+    const a = Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2, q = 11;
+    r(rc.line(x2 - Math.cos(a) * q, y2 - Math.sin(a) * q, x2 + Math.cos(a) * q, y2 + Math.sin(a) * q, {stroke: s.f, strokeWidth: 5, roughness: 0.8, seed: seed++}), g);
+  }
+  if (s.z === 'signal') {
+    r(rc.line(752, 788, 752, 690, {stroke: INK, strokeWidth: 3, roughness: 0.8, seed: seed++}), g);
+    r(rc.rectangle(738, 650, 28, 50, {fill: INK, fillStyle: 'solid', stroke: INK, roughness: 0.8, seed: seed++}), g);
+    el('circle', {cx: 752, cy: 664, r: 8, fill: RED}, g);
+    el('circle', {cx: 752, cy: 686, r: 8, fill: '#3c4a3c'}, g);
+  }
+  if (s.z === 'ende') {
+    r(rc.rectangle(1040, 760, 18, 34, {fill: RED, fillStyle: 'hachure', hachureGap: 4, stroke: INK, strokeWidth: 2.4, seed: seed++}), g);
+    el('text', {x: 1078, y: 772, 'text-anchor': 'middle', style: 'font-size:38px'}, g).textContent = '🏁';
+  }
+  const t = el('text', {x: s.c[0], y: s.c[1] - 11, 'text-anchor': 'middle'}, g);
+  s.t.forEach((z, i) => { const ts = el('tspan', {x: s.c[0], dy: i ? 24 : 0}, t); ts.textContent = z; if (!i) ts.style.fill = s.f; });
+  return {s: s.s, g, t, f: s.f};
+});
+
+// Stationen: Ringe, Nummern, Namen
+const stn = ST.map((s, i) => {
+  const g = el('g', {class: 'stn geist', tabindex: -1}, L('l-stn'));
+  g.addEventListener('click', () => geh(i + 1, false));
+  el('line', {x1: s.x, y1: s.y + 6, x2: s.x, y2: s.y + 20, stroke: '#b4bac7', 'stroke-width': 3}, g);
+  const geist = el('circle', {cx: s.x, cy: s.y + 40, r: 19, fill: '#fff', stroke: '#b4bac7', 'stroke-width': 2.2, 'stroke-dasharray': '4 5'}, g);
+  const voll = r(rc.circle(s.x, s.y + 40, 42, {fill: YEL, fillStyle: 'hachure', hachureGap: 4.5, fillWeight: 2, stroke: INK, strokeWidth: 2.6, roughness: 1.4, seed: seed++}), g, 'aus');
+  el('text', {x: s.x, y: s.y + 41, class: 'nr'}, g).textContent = i + 1;
+  const lab = el('text', {x: s.x, y: s.y + 96, class: 'name lab aus'}, g);
+  lab.textContent = s.g + ' ' + s.n;
+  return {g, geist, voll, lab};
+});
+
+// Tram
+const tram = el('g', {}, L('l-tram'));
+const tramIn = el('g', {}, tram);
+el('image', {href: BILD.tram, x: -72, y: -90, width: 144, height: 92.6}, tramIn);
+let richtung = 1;
+const setzeTram = (x, y, dx) => {
+  if (dx < -0.25) richtung = -1; else if (dx > 0.25) richtung = 1;
+  tram.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+  tramIn.setAttribute('transform', `scale(${richtung} 1)`);
+};
+
+// Textteile
+const halt = L('r-halt'), zaehler = L('r-zaehler');
+const figur = id => `<figure><img src="${BILD[id]}" alt=""><figcaption>${LEUTE[id].n}</figcaption></figure>`;
+const STUFEN = ['gemeldet', 'repariert', 'abgenommen'];
+const stufe = n => `<div class="r-stufe"><i>Der Fehler ist:</i>${STUFEN.map((t, i) => `<span class="${i === n ? 'an' : ''}">${t}</span>`).join('<i>→</i>')}</div>`;
+
+L('r-liste').innerHTML = ST.map((s, i) => `<li><button type="button" data-i="${i + 1}"><span class="n">${i + 1}</span><span><b>${s.g} ${s.n}</b>${s.k}</span></button></li>`).join('');
+L('r-leute').innerHTML = Object.entries(LEUTE).map(([id, p]) => `<figure data-id="${id}"><img src="${BILD[id]}" alt="" width="200" height="220"><figcaption><b>${p.n}</b>${p.r}</figcaption></figure>`).join('');
+const listBtns = [...document.querySelectorAll('#r-liste button')];
+listBtns.forEach(b => b.addEventListener('click', () => { geh(+b.dataset.i, false); L('r-buehne').scrollIntoView({behavior: ruhig.matches ? 'auto' : 'smooth', block: 'start'}); }));
+const leute = [...document.querySelectorAll('#r-leute figure')];
+
+function textFuer(i) {
+  if (i === 0) {
+    return `<div class="zeile"><div class="badge">0</div><h2>Einsteigen, bitte!</h2></div><div>
+      <p class="was">Das Modell ist der Zürcher Hauptbahnhof zum Begehen, durch die Jahrzehnte. Gebaut wird es von KI-Helfern, ein Mensch entscheidet und schaut alles an.</p>
+      <p class="was">Das Tram fährt einen Fehler durch <mark>zehn Stationen</mark>, vom Melden bis zum Häkchen. Rote Schilder heissen: zurück zum Bauen. Mit <b>Weiter</b> oder → geht es los.</p>
+      ${stufe(0)}</div>
+      <div class="wer"><span class="titel">Wer handelt</span>${figur('auftraggeberin')}</div>`;
+  }
+  const s = ST[i - 1];
+  return `<div class="zeile"><div class="badge">${i}</div><h2>${s.g} ${s.n}</h2></div><div>
+    <p class="was">${s.was}</p>
+    ${s.w ? `<p class="weiche"><b>${s.wl}:</b> ${s.w}</p>` : ''}
+    ${stufe(s.st)}</div>
+    <div class="wer"><span class="titel">Wer handelt</span>${s.wer.map(figur).join('')}</div>`;
+}
+
+// Zustand
+let jetzt = 0, anim = null;
+const ende = (k) => { const s = segs[k]; s.strokes.forEach(o => o.p.style.strokeDashoffset = 0); s.schw.classList.remove('aus'); };
+const leer = (k) => { const s = segs[k]; s.strokes.forEach(o => o.p.style.strokeDashoffset = o.len); s.schw.classList.add('aus'); };
+const punkt = (k, t) => segs[k].lauf.getPointAtLength(segs[k].len * t);
+
+function stationenZeigen(i) {
+  stn.forEach((o, k) => {
+    const da = k < i;
+    o.voll.classList.toggle('aus', !da); o.geist.style.display = da ? 'none' : '';
+    o.lab.classList.toggle('aus', !da); o.g.classList.toggle('geist', !da);
+  });
+  schilder.forEach(o => o.g.classList.toggle('aus', o.s > i));
+  exp.classList.toggle('aus', i < 9);
+}
+
+function textZeigen(i) {
+  halt.innerHTML = textFuer(i);
+  halt.classList.remove('neu'); void halt.offsetWidth; halt.classList.add('neu');
+  zaehler.textContent = i === 0 ? 'Im Depot · Pfeiltasten ← → gehen auch' : `Station ${i} von ${ST.length} · Pfeiltasten ← → gehen auch`;
+  L('r-zurueck').disabled = i === 0; L('r-weiter').disabled = i === ST.length;
+  listBtns.forEach((b, k) => { b.classList.toggle('da', k < i); b.classList.toggle('jetzt', k === i - 1); });
+  const wer = i ? ST[i - 1].wer : ['auftraggeberin'];
+  leute.forEach(f => f.classList.toggle('aktiv', wer.includes(f.dataset.id)));
+}
+
+function tramAufStation(i) {
+  if (i === 0) { const p = punkt(0, 0); setzeTram(p.x, p.y, 1); return; }
+  const p = punkt(i - 1, i === 10 ? (segs[9].len - 120) / segs[9].len : 1), q = punkt(i - 1, 0.98);
+  setzeTram(p.x, p.y, p.x - q.x);
+}
+
+function sichtbar(i) {
+  // Tram auf schmalen Bildschirmen ins Bild rollen
+  const box = L('r-kartenrahmen');
+  if (box.scrollWidth <= box.clientWidth) return;
+  const x = (i ? ST[i - 1].x : 70) / 1200 * box.scrollWidth;
+  box.scrollTo({left: Math.max(0, x - box.clientWidth / 2), behavior: ruhig.matches ? 'auto' : 'smooth'});
+}
+
+function abbrechen() { if (anim) { cancelAnimationFrame(anim.id); anim.fertig(); anim = null; } }
+
+function geh(i, fahren) {
+  abbrechen();
+  i = Math.max(0, Math.min(ST.length, i));
+  segs.forEach((s, k) => k < i ? ende(k) : leer(k));
+  if (fahren && i === jetzt + 1 && !ruhig.matches) {
+    const k = i - 1, s = segs[k];
+    leer(k);
+    stationenZeigen(i - 1);
+    textZeigen(i);
+    sichtbar(i);
+    const bis = i === 10 ? (s.len - 120) / s.len : 1;
+    const dauer = Math.min(2600, 700 + s.len * 2.4);
+    const t0 = performance.now();
+    const fertig = () => { ende(k); stationenZeigen(i); tramAufStation(i); };
+    const schritt = (t) => {
+      const p = Math.min(1, (t - t0) / dauer), e = p < .5 ? 4 * p * p * p : 1 - ((-2 * p + 2) ** 3) / 2;
+      s.strokes.forEach(o => o.p.style.strokeDashoffset = o.len * (1 - e));
+      const a = punkt(k, e * bis), b = punkt(k, Math.max(0, e * bis - 0.004));
+      setzeTram(a.x, a.y, a.x - b.x);
+      if (p < 1) anim.id = requestAnimationFrame(schritt); else { anim = null; fertig(); }
+    };
+    anim = {id: requestAnimationFrame(schritt), fertig};
+  } else {
+    stationenZeigen(i);
+    textZeigen(i);
+    tramAufStation(i);
+    sichtbar(i);
+  }
+  jetzt = i;
+}
+
+L('r-weiter').addEventListener('click', () => geh(jetzt + 1, true));
+L('r-zurueck').addEventListener('click', () => geh(jetzt - 1, false));
+L('r-alles').addEventListener('click', () => geh(ST.length, false));
+L('r-vorn').addEventListener('click', () => geh(0, false));
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const ziel = e.target;
+  if (ziel && ziel.closest && ziel.closest('input, textarea, select')) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); geh(jetzt + 1, true); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); geh(jetzt - 1, false); }
+});
+
+// Schildrahmen erst nach dem Laden der Schrift messen
+const rahmen = () => schilder.forEach(o => {
+  o.g.querySelector('.rahmen')?.remove();
+  const b = o.t.getBBox();
+  const box = r(rc.rectangle(b.x - 12, b.y - 7, b.width + 24, b.height + 14, {fill: '#fff', fillStyle: 'solid', stroke: o.f, strokeWidth: 2.4, roughness: 1.3, seed: 300 + o.s}), o.g, 'rahmen');
+  o.g.insertBefore(box, o.t);
+});
+geh(0, false);
+(document.fonts?.ready ?? Promise.resolve()).then(rahmen);
+</script>

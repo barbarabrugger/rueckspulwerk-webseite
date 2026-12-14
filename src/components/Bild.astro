@@ -1,5 +1,5 @@
 ---
-// Kein Bild ohne Legende: Jahr, Ort, Art (Modellbild oder Foto mit Quelle und Lizenz) und Stand.
+// Kein Bild ohne Legende: Jahr, Ort, Art (Modellbild oder Foto mit Herkunft und Lizenz, verlinkt).
 import { bild } from '../lib/weg.js';
 import { srcset } from '../lib/srcset.js';
 import paket from '../paket/paket.json';
@@ -9,9 +9,11 @@ if (!b) throw new Error(`Bild ${name} fehlt im Paket der Schleuse`);
 ---
 <figure>
   <img src={bild(b.datei)} srcset={srcset(b)} width={b.breite} height={b.hoehe} alt={alt ?? b.alt} loading={laden} decoding="async"
-       sizes={gross ? '(max-width: 1120px) 100vw, 1080px' : '(max-width: 720px) 100vw, 540px'} />
+       sizes={gross ? '(max-width: 1280px) 100vw, 1240px' : '(max-width: 720px) 100vw, 620px'} />
   <figcaption>
     {b.was && <span class="was">{b.was}</span>}
-    <span class="daten">{b.legende}</span>
+    {b.herkunft
+      ? <span class="daten">{b.herkunft_url ? <a href={b.herkunft_url} rel="noopener">{b.herkunft}</a> : b.herkunft} · {b.lizenz_url ? <a href={b.lizenz_url} rel="license noopener">{b.lizenztext}</a> : b.lizenztext}</span>
+      : <span class="daten">{b.legende}</span>}
   </figcaption>
 </figure>

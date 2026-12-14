@@ -11,19 +11,21 @@
   --lauf: "Source Serif 4", Georgia, serif;
   --daten: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --zeile: 1.55;
+  --breite: 1240px; /* eine Flucht für Kopf, Bild und Text */
+  --kante: var(--tinte);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --papier: #10181d; --flaeche: #18232a; --tinte: #f1e8d6; --leise: #a9b3b7; --linie: #3a4952;
-    --goldtext: #e9b65c; --buehne: #0a1014; --buehnetext: #f1e8d6;
+    --goldtext: #e9b65c; --buehne: #10181d; --buehnetext: #f1e8d6; --kante: #4a5a63;
     --belegt: #6cc394; --abgeleitet: #8cb8e0; --geschaetzt: #f0935a; --offen: #9aa4a8;
     --zeile: 1.65; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --papier: #10181d; --flaeche: #18232a; --tinte: #f1e8d6; --leise: #a9b3b7; --linie: #3a4952;
-  --goldtext: #e9b65c; --buehne: #0a1014; --buehnetext: #f1e8d6;
+  --goldtext: #e9b65c; --buehne: #10181d; --buehnetext: #f1e8d6; --kante: #4a5a63;
   --belegt: #6cc394; --abgeleitet: #8cb8e0; --geschaetzt: #f0935a; --offen: #9aa4a8;
   --zeile: 1.65; color-scheme: dark;
 }
@@ -43,7 +45,7 @@ h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); text-transform: uppercase; }
 h3 { font-size: 1.35rem; }
 p { margin: 0; max-width: 66ch; }
 ul, ol { margin: 0; }
-.blatt { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.blatt { max-width: calc(var(--breite) + 40px); margin: 0 auto; padding: 0 20px; }
 .daten { font-family: var(--daten); font-size: .78rem; letter-spacing: .02em; color: var(--leise);
   font-variant-numeric: tabular-nums; }
 .leise { color: var(--leise); }
@@ -51,7 +53,7 @@ ul, ol { margin: 0; }
 .sprung:focus { left: 8px; }
 
 /* Kopf */
-.kopf { border-bottom: 3px double var(--tinte); }
+.kopf { border-bottom: 3px double var(--kante); }
 .kopf .blatt { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between;
   padding-top: 14px; padding-bottom: 12px; }
 .marke { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--tinte); }
@@ -63,9 +65,11 @@ ul, ol { margin: 0; }
 .navi a { color: var(--tinte); text-decoration: none; padding: 6px 0; display: inline-block; border-bottom: 2px solid transparent; }
 .navi a:hover { border-bottom-color: var(--linie); }
 .navi a[aria-current="page"] { border-bottom-color: var(--gold); }
-.modus { display: inline-flex; border: 1px solid var(--tinte); font-family: var(--daten); font-size: .74rem; }
-.modus button { all: unset; cursor: pointer; padding: 6px 12px; color: var(--tinte); min-height: 20px; }
-.modus button[aria-pressed="true"] { background: var(--tinte); color: var(--papier); }
+.modus { display: inline-flex; border: 1px solid var(--kante); font-family: var(--daten); font-size: .74rem; }
+.modus button { all: unset; cursor: pointer; padding: 6px 12px; color: var(--leise); min-height: 20px; }
+.modus button:hover { color: var(--tinte); }
+/* gewählter Modus: Gold in beiden Modi, damit «Nacht» nicht hell aufleuchtet */
+.modus button[aria-pressed="true"] { background: var(--gold); color: #17232b; }
 .modus button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .rechts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
 
@@ -157,7 +161,7 @@ figcaption .daten { font-size: .72rem; }
 .geschichte .quellen { font-family: var(--daten); font-size: .7rem; color: var(--leise); }
 
 /* Fuss */
-.fuss { margin-top: 40px; background: var(--flaeche); border-top: 3px double var(--tinte); }
+.fuss { margin-top: 40px; background: var(--flaeche); border-top: 3px double var(--kante); }
 .fuss .blatt { padding-top: 22px; padding-bottom: 26px; display: grid; gap: 14px; }
 .fuss .reihe { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--daten); font-size: .78rem; }
 .fuss .reihe a { color: var(--tinte); }
@@ -169,16 +173,6 @@ figcaption .daten { font-size: .72rem; }
   background: var(--tinte); color: var(--papier); border: 0; text-decoration: none; cursor: pointer; }
 .knopf:hover { background: var(--goldtext); color: var(--papier); }
 .knopf[disabled], .knopf[aria-disabled="true"] { background: transparent; color: var(--leise); border: 1px dashed var(--leise); cursor: not-allowed; }
-
-/* Auftakt über dem Jahresbild: ein Satz, zwei Knöpfe (Zweitdurchsicht B1, 14.12.2026) */
-.auftakt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 22px; padding: 14px 0 12px; }
-.auftakt p { font-family: var(--titel); font-weight: 600; font-size: clamp(1.15rem, 3.6vw, 1.5rem); line-height: 1.2; color: var(--buehnetext); margin: 0; max-width: 34em; }
-.auftakt .knoepfe { display: flex; flex-wrap: wrap; gap: 10px; }
-@media (max-width: 760px) { .auftakt { padding-left: 18px; padding-right: 18px; } }
-.buehne .auftakt .knopf { background: var(--gold); color: #17232b; }
-.buehne .auftakt .knopf:hover { background: var(--buehnetext); color: #17232b; }
-.buehne .auftakt .knopf.zweit { background: transparent; color: var(--buehnetext); border: 1px solid var(--buehneleise); }
-.buehne .auftakt .knopf.zweit:hover { border-color: var(--gold); color: var(--gold); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

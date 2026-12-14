@@ -2,7 +2,17 @@
 import Rahmen from '../layouts/Rahmen.astro';
 import Stufe from '../components/Stufe.astro';
 import paket from '../paket/paket.json';
+import { weg } from '../lib/weg.js';
 const z = paket.zahlen;
+
+// Fünf Prinzipien im Wortlaut (Entscheid «ins beste Licht» Nr. 6, 14.12.2026), Ablauf nur als Aufklapper
+const grundsaetze = [
+  { name: 'Erst der Beleg, dann der Bau.', was: 'Zuerst Pläne, Fotos, Zeitungen, Archive. Gebaut wird, was sich belegen lässt.' },
+  { name: 'Geschätztes heisst geschätzt.', was: 'Jede Angabe trägt ihre Belegstufe. Keine Annahme wird zur Tatsache.' },
+  { name: 'Grün ist nicht fertig.', was: 'Bestandene Prüfläufe heissen nur «grün». Fertig ist ein Stück erst, wenn ein Mensch es gesehen hat.' },
+  { name: 'Nichts fällt still heraus.', was: 'Jeder Hinweis bekommt eine Nummer und bleibt auf der Liste, bis er erledigt ist.' },
+  { name: 'Die KI baut, der Mensch entscheidet.', was: 'KI-Agents recherchieren, bauen und prüfen. Ziele, Entscheide und Abnahme bleiben bei einem Menschen.' },
+];
 
 const weg_schritte = [
   { name: 'Hinweis', was: 'Jede Beobachtung bekommt eine Nummer und kommt auf eine Liste. Keine fällt still heraus.' },
@@ -10,7 +20,7 @@ const weg_schritte = [
   { name: 'Bau', was: 'Grosse Baukörper entstehen aus Daten, feine Formen als Bauteile. Jede Angabe trägt ihre Belegstufe.' },
   { name: 'Prüfen', was: 'Prüfläufe in drei Stufen, von Minuten bis über Nacht.' },
   { name: 'Vergleichsblatt', was: 'Vorher, nachher und der Unterschied aus derselben Kamera, dazu ein Foto der Stelle.' },
-  { name: 'Abnahme', was: 'Ein Mensch schaut hin. Erst nach seinem «passt» gilt ein Stück als fertig.' },
+  { name: 'Abnahme', was: 'Die Projektleiterin schaut hin. Erst nach ihrem «passt» gilt ein Stück als fertig.' },
   { name: 'Wochenstand', was: 'Geprüfte Stücke kommen in den nächsten Stand für Testerinnen und Tester.' },
 ];
 
@@ -18,7 +28,7 @@ const rollen = [
   { rolle: 'Auftraggeberin', wer: 'Mensch', was: 'Legt Ziele fest, entscheidet, nimmt ab. Nichts geht ohne ihr Ja nach draussen.' },
   { rolle: 'Koordination', wer: 'KI-Agent', was: 'Hält den Fahrplan, verteilt die Arbeit, behält offene Zusagen im Blick. Baut nicht selbst.' },
   { rolle: 'Recherche', wer: 'KI-Agents', was: 'Suchen Belege und schreiben sie mit Quelle und Belegstufe auf.' },
-  { rolle: 'Bau', wer: 'KI-Agents', was: 'Je ein Stück auf einmal, mit Prüflauf und Vergleichsblatt. Höchstens vier gleichzeitig.' },
+  { rolle: 'Bau', wer: 'KI-Agents', was: 'Je ein Stück auf einmal, mit Prüflauf und Vergleichsblatt. Mehrere gleichzeitig.' },
   { rolle: 'Helfer', wer: 'KI-Agents', was: 'Lassen lange Prüfläufe und Filme auf eigenen Rechnern laufen.' },
 ];
 
@@ -28,29 +38,54 @@ const stufen = [
   { name: 'Nachts', wann: 'jeden Tag', was: 'Alles, alle Jahre. Was rot ist, steht am Morgen als Hinweis auf der Liste.' },
 ];
 ---
-<Rahmen titel="Wie gebaut" beschreibung="Wie das Modell des Zürcher Hauptbahnhofs entsteht: mit KI-Agents, Belegen, Prüfläufen und der Abnahme durch einen Menschen."
+<Rahmen titel="Wie gebaut" beschreibung="Nach welchen Prinzipien das Modell des Zürcher Hauptbahnhofs entsteht: belegt statt erfunden, mit KI-Agents und der Abnahme durch einen Menschen."
         aktiv="wie-gebaut" stand={{ angelegt: '14.12.2026', geprueft: paket.erzeugt, reife: 'Entwurf' }}>
   <div class="seitenkopf">
     <div class="blatt">
       <h1>Wie gebaut</h1>
-      <p class="vorspann">Dieses Modell entsteht mit KI-Agents. Sie recherchieren, bauen und prüfen. Ziele setzen, entscheiden und abnehmen tut ein Mensch. Hier steht, wie das zusammengeht.</p>
+      <p class="vorspann">Dieses Modell entsteht mit KI-Agents, nach fünf festen Prinzipien. Rückspulwerk ist das Werk dahinter: Werkzeuge, Regeln und Prüfungen, mit denen sich ein Ort Jahr für Jahr zurückspulen lässt.</p>
     </div>
   </div>
 
   <section class="abschnitt">
     <div class="blatt">
-      <h2>Vom Hinweis zum Wochenstand</h2>
+      <h2>Fünf Prinzipien</h2>
+      <ol class="grundsaetze">
+        {grundsaetze.map((g, i) => (
+          <li><span class="nr">{i + 1}</span><div><h3>{g.name}</h3><p>{g.was}</p></div></li>
+        ))}
+      </ol>
+      <p class="reise-hinweis"><a href={weg('reise-eines-befunds')}>Die Reise eines Befunds</a>: wie ein Fehler in zehn Stationen repariert wird, als gezeichnete Gleiskarte.</p>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <h2>In Zahlen</h2>
+      <p>{z.quellen} Quellen stehen im Katalog. {z.eintraege} Bauteile sagen, wie sicher sie sind:</p>
+      <p class="daten stufenreihe"><Stufe stufe="belegt" /> {z.belegt} <Stufe stufe="abgeleitet" /> {z.abgeleitet} <Stufe stufe="geschaetzt" /> {z.geschaetzt}</p>
+      <p class="leise">Aus geschützten Quellen wie Zeitungsartikeln oder Büchern stehen auf dieser Seite nur Fakten und Masse, kein Text und kein Bild daraus.</p>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <details class="anhang">
+        <summary><span>Wie es im Alltag läuft: Ablauf, Rollen, Prüfungen, Werkzeuge</span></summary>
+  <div class="anhang-teil">
+    <div class="blatt">
+      <h3>Vom Hinweis zum Wochenstand</h3>
       <ol class="strecke">
         {weg_schritte.map((s, i) => (
           <li><span class="halt" aria-hidden="true"></span><b>{s.name}</b><p>{s.was}</p></li>
         ))}
       </ol>
     </div>
-  </section>
+  </div>
 
-  <section class="abschnitt">
+  <div class="anhang-teil">
     <div class="blatt">
-      <h2>Wer was tut</h2>
+      <h3>Wer was tut</h3>
       <div class="rollen">
         <table class="tafel">
           <thead><tr><th scope="col">Rolle</th><th scope="col">Wer</th><th scope="col">Was</th></tr></thead>
@@ -62,11 +97,11 @@ const stufen = [
         </table>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="abschnitt">
+  <div class="anhang-teil">
     <div class="blatt">
-      <h2>Prüfen in drei Stufen</h2>
+      <h3>Prüfen in drei Stufen</h3>
       <div class="drei">
         {stufen.map((s) => (
           <div class="feld"><h3>{s.name}</h3><p class="daten">{s.wann}</p><p>{s.was}</p></div>
@@ -74,31 +109,11 @@ const stufen = [
       </div>
       <p class="leise">«Grün» heisst nur: Die Prüfläufe sind bestanden. «Fertig» heisst es erst, wenn ein Mensch die Stelle gesehen hat.</p>
     </div>
-  </section>
+  </div>
 
-  <section class="abschnitt">
-    <div class="blatt zwei">
-      <div class="feld">
-        <h3>Belege statt Behauptungen</h3>
-        <p>{z.quellen} Quellen stehen im Katalog. {z.eintraege} Bauteile tragen eine Belegstufe:</p>
-        <p class="daten stufenreihe"><Stufe stufe="belegt" /> {z.belegt} <Stufe stufe="abgeleitet" /> {z.abgeleitet} <Stufe stufe="geschaetzt" /> {z.geschaetzt}</p>
-        <p>Geschütztes wie Zeitungsartikel oder Bücher liefert nur Fakten und Masse, nie Text oder Bild.</p>
-      </div>
-      <div class="feld">
-        <h3>Was die KI nicht tut</h3>
-        <ul class="liste">
-          <li>Sie setzt keine Ziele und entscheidet nicht, was gilt.</li>
-          <li>Sie veröffentlicht nichts ohne Ja.</li>
-          <li>Sie umgeht keine Anmeldung und keine Bezahlschranke.</li>
-          <li>Sie trägt nichts Geschätztes als Tatsache ein.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="abschnitt">
+  <div class="anhang-teil">
     <div class="blatt">
-      <h2>Werkzeuge</h2>
+      <h3>Werkzeuge</h3>
       <div class="rollen">
         <table class="tafel">
           <tbody>
@@ -110,6 +125,9 @@ const stufen = [
           </tbody>
         </table>
       </div>
+    </div>
+  </div>
+      </details>
     </div>
   </section>
 </Rahmen>
@@ -126,4 +144,18 @@ const stufen = [
   .mensch td:first-child { box-shadow: inset 4px 0 0 var(--gold); padding-left: 10px; }
   .stufenreihe { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
   .liste { padding-left: 1.1em; display: grid; gap: 4px; }
+  .grundsaetze { list-style: none; padding: 0; margin: 0; display: grid; gap: 0 28px; border-top: 2px solid var(--tinte);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .grundsaetze li { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--linie); }
+  .grundsaetze .nr { font-family: var(--titel); font-weight: 700; font-size: 2.2rem; line-height: 1; color: var(--goldtext); font-variant-numeric: tabular-nums; min-width: 1.1em; }
+  .grundsaetze div { display: grid; gap: 6px; align-content: start; }
+  .reise-hinweis { margin-top: 18px; }
+  .anhang { border-top: 1px solid var(--tinte); border-bottom: 1px solid var(--linie); }
+  .anhang summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 14px; padding: 14px 0;
+    font-family: var(--titel); font-weight: 600; font-size: 1.3rem; text-transform: uppercase; letter-spacing: .03em; }
+  .anhang summary::-webkit-details-marker { display: none; }
+  .anhang summary::after { content: "+"; font-family: var(--daten); color: var(--goldtext); }
+  .anhang[open] summary::after { content: "–"; }
+  .anhang-teil { padding: 10px 0 26px; }
+  .anhang-teil > .blatt { padding: 0; display: grid; gap: 16px; }
 </style>

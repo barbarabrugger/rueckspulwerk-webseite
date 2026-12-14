@@ -2,7 +2,7 @@
  "erzeugt": "14.12.2026",
  "datum_kurz": "14.12.26",
  "jahr": 2026,
- "stand": "4a3308c",
+ "stand": "032e0dda",
  "zahlen": {
   "quellen": 301,
   "eintraege": 1518,
@@ -37,7 +37,11 @@
    "alt": "Modellbild 1847: Blick von Südwesten über Zürich auf das Bahnhofareal mit dem ersten Bahnhof an der Limmat",
    "was": "1847 · Erster Bahnhof, Bahn nach Baden",
    "jahr": 1847,
-   "legende": "Modellbild · Jahr 1847 · Stand a1f7ad3"
+   "legende": "Modellbild · Jahr 1847",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "jahr-1871": {
    "datei": "jahr-1871.jpg",
@@ -56,7 +60,11 @@
    "alt": "Modellbild 1871: dieselbe Kamera, jetzt steht die grosse Halle von 1871 mit dunklem Dach",
    "was": "1871 · Die grosse Halle ist eröffnet",
    "jahr": 1871,
-   "legende": "Modellbild · Jahr 1871 · Stand a1f7ad3"
+   "legende": "Modellbild · Jahr 1871",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "jahr-1933": {
    "datei": "jahr-1933.jpg",
@@ -75,7 +83,11 @@
    "alt": "Modellbild 1933: die Stadt ist dicht gewachsen, vor der alten Halle liegt die neue Gleishalle",
    "was": "1933 · Mit Gleishalle, die alte Halle ohne Gleise",
    "jahr": 1933,
-   "legende": "Modellbild · Jahr 1933 · Stand a1f7ad3"
+   "legende": "Modellbild · Jahr 1933",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "jahr-1960": {
    "datei": "jahr-1960.jpg",
@@ -94,7 +106,57 @@
    "alt": "Modellbild 1960: Bahnhof mit Gleishalle und Gleisfeld, noch ohne Bauten unter dem Bahnhofplatz",
    "was": "1960 · Vor dem Shopville",
    "jahr": 1960,
-   "legende": "Modellbild · Jahr 1960 · Stand a1f7ad3"
+   "legende": "Modellbild · Jahr 1960",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "jahr-1975": {
+   "datei": "jahr-1975.jpg",
+   "breite": 1600,
+   "hoehe": 900,
+   "varianten": [
+    {
+     "datei": "jahr-1975-800.jpg",
+     "breite": 800
+    },
+    {
+     "datei": "jahr-1975-1200.jpg",
+     "breite": 1200
+    }
+   ],
+   "alt": "Modellbild 1975: der Bahnhof mit Gleishalle, unter dem Bahnhofplatz liegt seit 1970 das Shopville",
+   "was": "1975 · Mit Shopville unter dem Bahnhofplatz",
+   "jahr": 1975,
+   "legende": "Modellbild · Jahr 1975",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "jahr-1985": {
+   "datei": "jahr-1985.jpg",
+   "breite": 1600,
+   "hoehe": 900,
+   "varianten": [
+    {
+     "datei": "jahr-1985-800.jpg",
+     "breite": 800
+    },
+    {
+     "datei": "jahr-1985-1200.jpg",
+     "breite": 1200
+    }
+   ],
+   "alt": "Modellbild 1985: der Bahnhof fünf Jahre vor der S-Bahn",
+   "was": "1985 · Fünf Jahre vor der S-Bahn",
+   "jahr": 1985,
+   "legende": "Modellbild · Jahr 1985",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "jahr-1990": {
    "datei": "jahr-1990.jpg",
@@ -113,7 +175,25 @@
    "alt": "Modellbild 1990: der Bahnhof mit dem neuen Tiefbahnhof Museumstrasse für die S-Bahn",
    "was": "1990 · S-Bahn, Bahnhof Museumstrasse",
    "jahr": 1990,
-   "legende": "Modellbild · Jahr 1990 · Stand a1f7ad3"
+   "legende": "Modellbild · Jahr 1990",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "teilen": {
+   "datei": "teilen.jpg",
+   "breite": 1200,
+   "hoehe": 630,
+   "varianten": [],
+   "alt": "Das Modell des Zürcher Hauptbahnhofs von oben, Jahr 2026",
+   "was": null,
+   "jahr": 2026,
+   "legende": "Modellbild · Jahr 2026",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "jahr-2026": {
    "datei": "jahr-2026.jpg",
@@ -132,7 +212,294 @@
    "alt": "Modellbild 2026: der Bahnhof heute, mit dem Durchgangsbahnhof Löwenstrasse unter den Gleisen",
    "was": "2026 · Heute, mit Löwenstrasse",
    "jahr": 2026,
-   "legende": "Modellbild · Jahr 2026 · Stand a1f7ad3"
+   "legende": "Modellbild · Jahr 2026",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "wb-kw49-vorher": {
+   "datei": "wb-kw49-vorher.jpg",
+   "breite": 1280,
+   "hoehe": 720,
+   "varianten": [
+    {
+     "datei": "wb-kw49-vorher-640.jpg",
+     "breite": 640
+    }
+   ],
+   "alt": "Modellbild 2026: Gleishalle mit Stützen, aber noch ohne Tragwerk unter dem Dach",
+   "was": "Gleishalle · vorher",
+   "jahr": 2026,
+   "legende": "Modellbild · Jahr 2026",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "wb-kw49-nachher": {
+   "datei": "wb-kw49-nachher.jpg",
+   "breite": 1280,
+   "hoehe": 720,
+   "varianten": [
+    {
+     "datei": "wb-kw49-nachher-640.jpg",
+     "breite": 640
+    }
+   ],
+   "alt": "Modellbild 2026: Gleishalle mit Bindern unter dem Dach und Rahmen über den Abgängen",
+   "was": "Gleishalle · nachher",
+   "jahr": 2026,
+   "legende": "Modellbild · Jahr 2026",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "wb-kw50-vorher": {
+   "datei": "wb-kw50-vorher.jpg",
+   "breite": 1280,
+   "hoehe": 720,
+   "varianten": [
+    {
+     "datei": "wb-kw50-vorher-640.jpg",
+     "breite": 640
+    }
+   ],
+   "alt": "Modellbild 2026 nachts: die grosse Halle, vor Woche 50 noch fast dunkel",
+   "was": "Haupthalle nachts · vorher",
+   "jahr": 2026,
+   "legende": "Modellbild · Jahr 2026",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "wb-kw50-nachher": {
+   "datei": "wb-kw50-nachher.jpg",
+   "breite": 1280,
+   "hoehe": 720,
+   "varianten": [
+    {
+     "datei": "wb-kw50-nachher-640.jpg",
+     "breite": 640
+    }
+   ],
+   "alt": "Modellbild 2026 nachts: die grosse Halle mit Lichtern unter dem Dach und an den Wänden",
+   "was": "Haupthalle nachts · nachher",
+   "jahr": 2026,
+   "legende": "Modellbild · Jahr 2026",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "beweis-foto-1959": {
+   "datei": "beweis-foto-1959.jpg",
+   "breite": 919,
+   "hoehe": 637,
+   "varianten": [
+    {
+     "datei": "beweis-foto-1959-480.jpg",
+     "breite": 480
+    }
+   ],
+   "alt": "Schwarzweissfoto 1959: Pavillons in der Halle des Hauptbahnhofs, im Westpavillon das Kino",
+   "was": "Foto 1959",
+   "jahr": 1959,
+   "legende": "Foto · Jahr 1959 · Foto: Max Hellstern / ETH-Bibliothek Zürich, 1959, CC BY-SA 4.0",
+   "herkunft": "Foto: Max Hellstern / ETH-Bibliothek Zürich, 1959",
+   "herkunft_url": "https://commons.wikimedia.org/wiki/File:Pavillons_HB_Zuerich_1959.jpg",
+   "lizenztext": "CC BY-SA 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "beweis-modell-1960": {
+   "datei": "beweis-modell-1960.jpg",
+   "breite": 919,
+   "hoehe": 637,
+   "varianten": [
+    {
+     "datei": "beweis-modell-1960-480.jpg",
+     "breite": 480
+    }
+   ],
+   "alt": "Modellbild 1960 aus demselben Blickwinkel wie das Foto: die Pavillons in der Halle",
+   "was": "Modell 1960",
+   "jahr": 1960,
+   "legende": "Modellbild · Jahr 1960",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "beweis-ueberlagert": {
+   "datei": "beweis-ueberlagert.jpg",
+   "breite": 919,
+   "hoehe": 637,
+   "varianten": [
+    {
+     "datei": "beweis-ueberlagert-480.jpg",
+     "breite": 480
+    }
+   ],
+   "alt": "Foto 1959 und Modellbild 1960 übereinandergelegt: Kanten und Pavillons decken sich",
+   "was": "Überlagert",
+   "jahr": null,
+   "legende": "Überlagerung von Foto und Modell · Foto: Max Hellstern / ETH-Bibliothek Zürich, 1959, bearbeitet (Modell 1960 darübergelegt), CC BY-SA 4.0",
+   "herkunft": "Foto: Max Hellstern / ETH-Bibliothek Zürich, 1959, bearbeitet (Modell 1960 darübergelegt)",
+   "herkunft_url": "https://commons.wikimedia.org/wiki/File:Pavillons_HB_Zuerich_1959.jpg",
+   "lizenztext": "CC BY-SA 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "halle-nacht-2026": {
+   "datei": "halle-nacht-2026.jpg",
+   "breite": 1280,
+   "hoehe": 600,
+   "varianten": [
+    {
+     "datei": "halle-nacht-2026-640.jpg",
+     "breite": 640
+    }
+   ],
+   "alt": "Modellbild 2026 nachts: die grosse Halle von 1871 mit Lichtern unter dem Dach und Menschen",
+   "was": "Halle 2026, nachts",
+   "jahr": 2026,
+   "legende": "Modellbild · Jahr 2026",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "halle-tag-2026": {
+   "datei": "halle-tag-2026.jpg",
+   "breite": 960,
+   "hoehe": 540,
+   "varianten": [
+    {
+     "datei": "halle-tag-2026-480.jpg",
+     "breite": 480
+    }
+   ],
+   "alt": "Modellbild 2026: Nordwand der grossen Halle am Tag mit den Bögen",
+   "was": "Halle 2026, Nordwand am Tag",
+   "jahr": 2026,
+   "legende": "Modellbild · Jahr 2026",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "reise-titel": {
+   "datei": "reise-titel.webp",
+   "breite": 1100,
+   "hoehe": 516,
+   "varianten": [],
+   "alt": "Gezeichneter Titel «Die Reise eines Befunds» über einem Gleis",
+   "was": null,
+   "jahr": null,
+   "legende": "Zeichnung (mit KI gezeichnet, Codex)",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "reise-tram": {
+   "datei": "reise-tram.webp",
+   "breite": 560,
+   "hoehe": 360,
+   "varianten": [],
+   "alt": "Gezeichnetes rotes Tram mit Fahrgästen",
+   "was": null,
+   "jahr": null,
+   "legende": "Zeichnung (mit KI gezeichnet, Codex)",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "reise-auftraggeberin": {
+   "datei": "reise-auftraggeberin.webp",
+   "breite": 205,
+   "hoehe": 220,
+   "varianten": [],
+   "alt": "Gezeichnete Frau mit einem Stempel mit Häkchen",
+   "was": null,
+   "jahr": null,
+   "legende": "Zeichnung (mit KI gezeichnet, Codex)",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "reise-leitstelle": {
+   "datei": "reise-leitstelle.webp",
+   "breite": 206,
+   "hoehe": 220,
+   "varianten": [],
+   "alt": "Gezeichneter Fahrdienstleiter mit Kelle",
+   "was": null,
+   "jahr": null,
+   "legende": "Zeichnung (mit KI gezeichnet, Codex)",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "reise-helfer": {
+   "datei": "reise-helfer.webp",
+   "breite": 243,
+   "hoehe": 220,
+   "varianten": [],
+   "alt": "Gezeichneter Roboter mit Helm und Hammer an einer Mauer",
+   "was": null,
+   "jahr": null,
+   "legende": "Zeichnung (mit KI gezeichnet, Codex)",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "reise-rechner": {
+   "datei": "reise-rechner.webp",
+   "breite": 239,
+   "hoehe": 220,
+   "varianten": [],
+   "alt": "Gezeichneter Laptop mit Wecker",
+   "was": null,
+   "jahr": null,
+   "legende": "Zeichnung (mit KI gezeichnet, Codex)",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "reise-cloud": {
+   "datei": "reise-cloud.webp",
+   "breite": 240,
+   "hoehe": 220,
+   "varianten": [],
+   "alt": "Gezeichnete Wolke an einem Weichenhebel",
+   "was": null,
+   "jahr": null,
+   "legende": "Zeichnung (mit KI gezeichnet, Codex)",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
+  },
+  "reise-schluessel": {
+   "datei": "reise-schluessel.webp",
+   "breite": 186,
+   "hoehe": 220,
+   "varianten": [],
+   "alt": "Gezeichneter Schlüssel mit Gesicht",
+   "was": null,
+   "jahr": null,
+   "legende": "Zeichnung (mit KI gezeichnet, Codex)",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "halle-1871": {
    "datei": "halle-1871.jpg",
@@ -147,7 +514,11 @@
    "alt": "Modellbild 1871: Blick in die grosse Halle, in der die Gleise enden",
    "was": "Halle von 1871 · Bis 1930 endeten die Gleise hier",
    "jahr": 1871,
-   "legende": "Modellbild · Jahr 1871 · Stand c1b2132"
+   "legende": "Modellbild · Jahr 1871",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "gleishalle-1960": {
    "datei": "gleishalle-1960.jpg",
@@ -162,7 +533,11 @@
    "alt": "Modellbild 1960: Gleishalle mit Personen- und Gepäckperrons und Zügen",
    "was": "Gleishalle 1960 · Personen- und Gepäckperrons",
    "jahr": 1960,
-   "legende": "Modellbild · Jahr 1960 · Stand c1b2132"
+   "legende": "Modellbild · Jahr 1960",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "querhalle-2026": {
    "datei": "querhalle-2026.jpg",
@@ -177,7 +552,11 @@
    "alt": "Modellbild 2026: Querhalle mit Zügen an den Perronenden",
    "was": "Querhalle 2026",
    "jahr": 2026,
-   "legende": "Modellbild · Jahr 2026 · Stand c1b2132"
+   "legende": "Modellbild · Jahr 2026",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "shopville-2026": {
    "datei": "shopville-2026.jpg",
@@ -192,7 +571,11 @@
    "alt": "Modellbild 2026: Passage im Untergeschoss unter dem Bahnhofplatz",
    "was": "Shopville 2026 · unter dem Bahnhofplatz",
    "jahr": 2026,
-   "legende": "Modellbild · Jahr 2026 · Stand c1b2132"
+   "legende": "Modellbild · Jahr 2026",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "loewenstrasse-2026": {
    "datei": "loewenstrasse-2026.jpg",
@@ -207,7 +590,11 @@
    "alt": "Modellbild 2026: Perron im Tiefbahnhof Löwenstrasse",
    "was": "Bahnhof Löwenstrasse 2026 · 16 m unter den Gleisen",
    "jahr": 2026,
-   "legende": "Modellbild · Jahr 2026 · Stand c1b2132"
+   "legende": "Modellbild · Jahr 2026",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "roentgen-2026": {
    "datei": "roentgen-2026.jpg",
@@ -217,17 +604,25 @@
    "alt": "Modellbild 2026 im Röntgenblick: alle Ebenen des Bahnhofs übereinander sichtbar",
    "was": "Röntgenblick 2026 · alle Ebenen auf einmal",
    "jahr": 2026,
-   "legende": "Modellbild · Jahr 2026 · Stand c1b2132"
+   "legende": "Modellbild · Jahr 2026",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "platz-1933-2026": {
    "datei": "platz-1933-2026.jpg",
-   "breite": 1080,
-   "hoehe": 318,
+   "breite": 1286,
+   "hoehe": 379,
    "varianten": [],
    "alt": "Zwei Modellbilder nebeneinander: der Bahnhofplatz 1933 und 2026 aus derselben Kamera",
    "was": "Bahnhofplatz 1933 und 2026 · gleiche Kamera",
    "jahr": "1933 | 2026",
-   "legende": "Modellbild · Jahr 1933 | 2026 · Stand c1b2132"
+   "legende": "Modellbild · Jahr 1933 | 2026",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "film-stellpult-1988": {
    "datei": "film-stellpult-1988.jpg",
@@ -237,7 +632,11 @@
    "alt": "Standbild: oben ein Gleisbildstellpult, unten die Halle, Text «Oben das Stellpult. Unten die Halle. 1988.»",
    "was": null,
    "jahr": 1988,
-   "legende": "Standbild aus dem eigenen Film · Jahr 1988"
+   "legende": "Standbild aus dem eigenen Film · Jahr 1988",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "film-modell-in-zahlen": {
    "datei": "film-modell-in-zahlen.jpg",
@@ -247,7 +646,11 @@
    "alt": "Standbild: Titeltafel «Das Modell in Zahlen» vor einem Perron mit Rolltreppe",
    "was": null,
    "jahr": 2026,
-   "legende": "Standbild aus dem eigenen Film · Jahr 2026"
+   "legende": "Standbild aus dem eigenen Film · Jahr 2026",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   },
   "film-zeitraffer": {
    "datei": "film-zeitraffer.jpg",
@@ -257,7 +660,11 @@
    "alt": "Modellbild 1933 im Hochformat: die Stadt mit Gleishalle und altem Bahnhof aus der Höhe",
    "was": null,
    "jahr": 1933,
-   "legende": "Modellbild · Jahr 1933 · Stand 4a3308c"
+   "legende": "Modellbild · Jahr 1933",
+   "herkunft": null,
+   "herkunft_url": null,
+   "lizenztext": null,
+   "lizenz_url": null
   }
  },
  "jahre": [
@@ -265,6 +672,8 @@
   "jahr-1871",
   "jahr-1933",
   "jahr-1960",
+  "jahr-1975",
+  "jahr-1985",
   "jahr-1990",
   "jahr-2026"
  ],
@@ -277,7 +686,7 @@
    "stufe": "belegt",
    "quellen": [
     {
-     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», Separatdruck Zürichsee-Zeitung 1999, online bei zuerichseebahn150.ch",
+     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», 1999",
      "url": "https://www.zuerichseebahn150.ch/geschichte/zuerich-hb-wollishofen/aus-den-annalen-des-zuercher-hauptbahnhofs.html"
     },
     {
@@ -294,11 +703,11 @@
    "stufe": "belegt",
    "quellen": [
     {
-     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», Separatdruck Zürichsee-Zeitung 1999, online bei zuerichseebahn150.ch",
+     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», 1999",
      "url": "https://www.zuerichseebahn150.ch/geschichte/zuerich-hb-wollishofen/aus-den-annalen-des-zuercher-hauptbahnhofs.html"
     },
     {
-     "titel": "Zürich Hauptbahnhof, Wikitext im Wortlaut gelesen am 23.11.2026",
+     "titel": "Wikipedia, Zürich Hauptbahnhof",
      "url": "https://de.wikipedia.org/wiki/Z%C3%BCrich_Hauptbahnhof"
     },
     {
@@ -315,15 +724,15 @@
    "stufe": "belegt",
    "quellen": [
     {
-     "titel": "Blog des Landesmuseums, «By train to the revolution», 9.4.2017",
+     "titel": "Blog des Landesmuseums, 9.4.2017",
      "url": "https://blog.nationalmuseum.ch/en/2017/04/by-train-to-the-revolution/"
     },
     {
-     "titel": "Universität Basel, Schenk, Essayband «Lenins Zug» (PDF)",
+     "titel": "Universität Basel, Essayband «Lenins Zug»",
      "url": "https://dg.philhist.unibas.ch/fileadmin/user_upload/dg/Bereiche/Osteuropaeische_Geschichte/Forschung/Forschungsprojekte/Lenins_Zug/Schenk_Essayband.pdf"
     },
     {
-     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», Separatdruck Zürichsee-Zeitung 1999, online bei zuerichseebahn150.ch",
+     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», 1999",
      "url": "https://www.zuerichseebahn150.ch/geschichte/zuerich-hb-wollishofen/aus-den-annalen-des-zuercher-hauptbahnhofs.html"
     }
    ]
@@ -336,11 +745,11 @@
    "stufe": "belegt",
    "quellen": [
     {
-     "titel": "Zürich Hauptbahnhof, Wikitext im Wortlaut gelesen am 23.11.2026",
+     "titel": "Wikipedia, Zürich Hauptbahnhof",
      "url": "https://de.wikipedia.org/wiki/Z%C3%BCrich_Hauptbahnhof"
     },
     {
-     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», Separatdruck Zürichsee-Zeitung 1999, online bei zuerichseebahn150.ch",
+     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», 1999",
      "url": "https://www.zuerichseebahn150.ch/geschichte/zuerich-hb-wollishofen/aus-den-annalen-des-zuercher-hauptbahnhofs.html"
     }
    ]
@@ -353,11 +762,11 @@
    "stufe": "belegt",
    "quellen": [
     {
-     "titel": "Zürich Hauptbahnhof, Wikitext im Wortlaut gelesen am 23.11.2026",
+     "titel": "Wikipedia, Zürich Hauptbahnhof",
      "url": "https://de.wikipedia.org/wiki/Z%C3%BCrich_Hauptbahnhof"
     },
     {
-     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», Separatdruck Zürichsee-Zeitung 1999, online bei zuerichseebahn150.ch",
+     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», 1999",
      "url": "https://www.zuerichseebahn150.ch/geschichte/zuerich-hb-wollishofen/aus-den-annalen-des-zuercher-hauptbahnhofs.html"
     }
    ]
@@ -370,11 +779,11 @@
    "stufe": "belegt",
    "quellen": [
     {
-     "titel": "nzz 9.1.1976 S. 52",
+     "titel": "NZZ, 9.1.1976, S. 52",
      "url": null
     },
     {
-     "titel": "nzz 25.5.1976 S. 45",
+     "titel": "NZZ, 25.5.1976, S. 45",
      "url": null
     }
    ]
@@ -387,15 +796,15 @@
    "stufe": "belegt",
    "quellen": [
     {
-     "titel": "SBB, Kunst im Bahnhof Zürich HB, L'ange protecteur",
+     "titel": "SBB, Kunst im Bahnhof Zürich HB",
      "url": "https://www.sbb.ch/de/reiseinformationen/bahnhoefe/bahnhof-finden/bahnhof-zuerich-hb/kunst/lange-protecteur.html"
     },
     {
-     "titel": "srf Beitrag 24e11697",
+     "titel": "SRF, Fernsehbeitrag",
      "url": null
     },
     {
-     "titel": "srf Dok «3000 Züge pro Tag»",
+     "titel": "SRF, Dok «3000 Züge pro Tag»",
      "url": null
     }
    ]
@@ -408,15 +817,15 @@
    "stufe": "belegt",
    "quellen": [
     {
-     "titel": "srf Schweiz aktuell 20.10.2015",
+     "titel": "SRF, Schweiz aktuell, 20.10.2015",
      "url": null
     },
     {
-     "titel": "Limmattaler Zeitung, 15.10.2015, info24, Oktober 2015, 20 Minuten, 19.10.2015",
+     "titel": "Limmattaler Zeitung, 15.10.2015; 20 Minuten, 19.10.2015",
      "url": "https://www.limmattalerzeitung.ch/limmattal/region-limmattal/in-schlieren-entsteht-die-meistbeachtete-anzeigetafel-der-schweiz-ld.1288491"
     },
     {
-     "titel": "Netzwoche, Digital Signage",
+     "titel": "Netzwoche, Dossier Digital Signage",
      "url": "https://www.netzwoche.ch/dossier/dossier-digital-signage"
     }
    ]
@@ -429,24 +838,24 @@
    "stufe": "belegt",
    "quellen": [
     {
-     "titel": "nzz 17.3.1971 S. 27",
+     "titel": "NZZ, 17.3.1971, S. 27",
      "url": null
     },
     {
-     "titel": "W72 S. 22–23",
+     "titel": "werk 1/1972, S. 22–23",
      "url": null
     },
     {
-     "titel": "adressbuch 1978–1990",
+     "titel": "Adressbuch der Stadt Zürich, 1978–1990",
      "url": null
     },
     {
-     "titel": "Stadt Zürich, Medienmitteilung vom 19.11.2003: Plan «Shop Ville vor und nach dem Umbau» (Amsler, A-09, 1:1000)",
-     "url": ""
+     "titel": "Stadt Zürich, Medienmitteilung 19.11.2003",
+     "url": null
     },
     {
-     "titel": "Foto «Zurich - 24h shopping.jpg», 10.8.2002, Rudolphous, Wikimedia Commons: Automatenwand im Shopville vor dem Umbau",
-     "url": ""
+     "titel": "Foto auf Wikimedia Commons, 2002 (nur als Vorlage)",
+     "url": null
     }
    ]
   }
@@ -454,18 +863,48 @@
  "fragen": [
   {
    "frage": "Wo stand das Kino im HB, und wie lange?",
+   "quellen": [
+    {
+     "titel": "NZZ, 1956 bis 1987, mehrere Artikel",
+     "url": null
+    },
+    {
+     "titel": "Tina Schmid, «Zürikinobuch»",
+     "url": "https://urn.ub.unibe.ch/urn:ch:slsp:zbz:3039422235:ihv:pdf"
+    },
+    {
+     "titel": "Filmbulletin 2/2018, S. 68",
+     "url": "https://www.e-periodica.ch/view/flm-001/2018/60/148"
+    }
+   ],
    "jahr": "1958–1985",
    "stufe": "belegt",
    "antwort": "Im Westpavillon der Halle von 1871. Eröffnet am 24. Juli 1958, über 400 Plätze. Gespielt wurde bis November 1985, 1988 kam der Pavillon weg. Ab etwa 1976 hiess das Kino «Rex»."
   },
   {
    "frage": "Wohin sind Gleis 1 und 2 verschwunden?",
+   "quellen": [
+    {
+     "titel": "Wikipedia, Zürich Hauptbahnhof",
+     "url": "https://de.wikipedia.org/wiki/Z%C3%BCrich_Hauptbahnhof"
+    }
+   ],
    "jahr": "1990",
    "stufe": "belegt",
    "antwort": "Bis 1989 waren 1 und 2 die südlichsten Hallengleise. 1990 bekam die Sihltal-Zürich-Uetliberg-Bahn unter dem Bahnhofplatz die Nummern 1 und 2, die Hallengleise heissen seither 3 bis 18. Seit Dezember 2013 fährt sie auf 21 und 22. Ein Gleis 1 gibt es heute nicht mehr."
   },
   {
    "frage": "Was stand 17 Jahre leer unter dem Bahnhofplatz?",
+   "quellen": [
+    {
+     "titel": "Wikipedia, Zürich Hauptbahnhof",
+     "url": "https://de.wikipedia.org/wiki/Z%C3%BCrich_Hauptbahnhof"
+    },
+    {
+     "titel": "Werner Neuhaus, «Aus den Annalen des Zürcher Hauptbahnhofs», 1999",
+     "url": "https://www.zuerichseebahn150.ch/geschichte/zuerich-hb-wollishofen/aus-den-annalen-des-zuercher-hauptbahnhofs.html"
+    }
+   ],
    "jahr": "1973–1990",
    "stufe": "belegt",
    "antwort": "Ein Rohbau für eine U-Bahn. Beim Bau des Shopville goss man ihn vorsorglich mit, 1973 lehnte das Volk die U-Bahn ab. 1990 zog die Sihltal-Zürich-Uetliberg-Bahn ein."
@@ -542,6 +981,604 @@
    "was": "Die Werkstatt so bauen, dass sie auch andere Bahnhöfe nachbauen kann. Erster Versuch: ein kleiner Bahnhof im Säuliamt.",
    "stand": "im Bau",
    "geprueft": "2026-12-13"
+  }
+ ],
+ "reifegrad": {
+  "jahrzehnte": [
+   1840,
+   1850,
+   1860,
+   1870,
+   1880,
+   1890,
+   1900,
+   1910,
+   1920,
+   1930,
+   1940,
+   1950,
+   1960,
+   1970,
+   1980,
+   1990,
+   2000,
+   2010,
+   2020
+  ],
+  "gruppen": [
+   "Orte",
+   "Themen"
+  ],
+  "zeilen": [
+   {
+    "id": "haupthalle",
+    "name": "Haupthalle",
+    "gruppe": "Orte",
+    "zellen": [
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "teils",
+     "teils",
+     "teils",
+     "belegt",
+     "belegt",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils"
+    ]
+   },
+   {
+    "id": "querhalle",
+    "name": "Querhalle",
+    "gruppe": "Orte",
+    "zellen": [
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils"
+    ]
+   },
+   {
+    "id": "gleishalle",
+    "name": "Hallengleise, Perrons, Stützen",
+    "gruppe": "Orte",
+    "zellen": [
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "geschaetzt",
+     "teils",
+     "teils",
+     "teils"
+    ]
+   },
+   {
+    "id": "gleisfeld",
+    "name": "Gleisfeld, Remisen, Werkstätten",
+    "gruppe": "Orte",
+    "zellen": [
+     "belegt",
+     "teils",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "teils",
+     "teils",
+     "teils",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "teils",
+     "teils"
+    ]
+   },
+   {
+    "id": "fassaden",
+    "name": "Aufnahmegebäude, Fassaden, Platz",
+    "gruppe": "Orte",
+    "zellen": [
+     "teils",
+     "teils",
+     "teils",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt"
+    ]
+   },
+   {
+    "id": "shopville",
+    "name": "Shopville, Passagen (Untergeschoss)",
+    "gruppe": "Orte",
+    "zellen": [
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "teils",
+     "teils",
+     "geschaetzt",
+     "geschaetzt",
+     "teils",
+     "teils"
+    ]
+   },
+   {
+    "id": "museumstrasse",
+    "name": "Museumstrasse, Halle Landesmuseum",
+    "gruppe": "Orte",
+    "zellen": [
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "teils",
+     "teils",
+     "teils",
+     "teils"
+    ]
+   },
+   {
+    "id": "loewenstrasse",
+    "name": "Löwenstrasse (Durchmesserlinie)",
+    "gruppe": "Orte",
+    "zellen": [
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "geschaetzt",
+     "geschaetzt",
+     "teils",
+     "geschaetzt"
+    ]
+   },
+   {
+    "id": "sihlquai",
+    "name": "Sihlquai, Sihlpost",
+    "gruppe": "Orte",
+    "zellen": [
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "geschaetzt",
+     "geschaetzt",
+     "teils",
+     "teils",
+     "teils"
+    ]
+   },
+   {
+    "id": "szu",
+    "name": "SZU-Bahnhof",
+    "gruppe": "Orte",
+    "zellen": [
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt"
+    ]
+   },
+   {
+    "id": "zuege",
+    "name": "Züge (Fahrzeuge)",
+    "gruppe": "Themen",
+    "zellen": [
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt"
+    ]
+   },
+   {
+    "id": "fahrplan",
+    "name": "Fahrplan, Betrieb, Leitstand",
+    "gruppe": "Themen",
+    "zellen": [
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "teils",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "teils",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt"
+    ]
+   },
+   {
+    "id": "tram",
+    "name": "Trams und Strasse",
+    "gruppe": "Themen",
+    "zellen": [
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt"
+    ]
+   },
+   {
+    "id": "menschen",
+    "name": "Menschen (Figuren, Kleider, Gepäck)",
+    "gruppe": "Themen",
+    "zellen": [
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne",
+     "ohne"
+    ]
+   },
+   {
+    "id": "ton",
+    "name": "Ton (Geräusche, Signale, Durchsagen)",
+    "gruppe": "Themen",
+    "zellen": [
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "belegt",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils"
+    ]
+   },
+   {
+    "id": "licht",
+    "name": "Licht und Nacht",
+    "gruppe": "Themen",
+    "zellen": [
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt",
+     "teils",
+     "teils",
+     "teils",
+     "teils"
+    ]
+   },
+   {
+    "id": "treppen",
+    "name": "Treppen, Rolltreppen, Lifte",
+    "gruppe": "Themen",
+    "zellen": [
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "nicht",
+     "geschaetzt",
+     "geschaetzt",
+     "teils",
+     "belegt",
+     "geschaetzt",
+     "geschaetzt",
+     "teils",
+     "teils",
+     "teils",
+     "teils"
+    ]
+   },
+   {
+    "id": "ausstattung",
+    "name": "Ausstattung (Uhren, Tafeln, Automaten)",
+    "gruppe": "Themen",
+    "zellen": [
+     "luecke",
+     "luecke",
+     "luecke",
+     "luecke",
+     "luecke",
+     "luecke",
+     "luecke",
+     "luecke",
+     "luecke",
+     "luecke",
+     "luecke",
+     "luecke",
+     "luecke",
+     "luecke",
+     "luecke",
+     "luecke",
+     "luecke",
+     "teils",
+     "teils"
+    ]
+   },
+   {
+    "id": "laeden",
+    "name": "Läden und Schilder",
+    "gruppe": "Themen",
+    "zellen": [
+     "luecke",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils"
+    ]
+   },
+   {
+    "id": "kunst",
+    "name": "Wahrzeichen und Kunst",
+    "gruppe": "Themen",
+    "zellen": [
+     "nicht",
+     "nicht",
+     "nicht",
+     "belegt",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "teils",
+     "geschaetzt",
+     "geschaetzt",
+     "geschaetzt"
+    ]
+   },
+   {
+    "id": "geschichten",
+    "name": "Geschichten, Infokarten",
+    "gruppe": "Themen",
+    "zellen": [
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt",
+     "belegt"
+    ]
+   }
+  ],
+  "luecken": [
+   "Ausstattung (Uhren, Tafeln, Automaten)",
+   "Züge (Fahrzeuge)",
+   "Licht und Nacht"
+  ]
+ },
+ "werkstattbuch": [
+  {
+   "woche": 50,
+   "von": "7.12.2026",
+   "bis": "13.12.2026",
+   "titel": "Die Haupthalle hat nachts Licht bekommen",
+   "vorher": "wb-kw50-vorher",
+   "nachher": "wb-kw50-nachher"
+  },
+  {
+   "woche": 49,
+   "von": "30.11.2026",
+   "bis": "6.12.2026",
+   "titel": "Die Gleishalle hat ihr Tragwerk bekommen",
+   "vorher": "wb-kw49-vorher",
+   "nachher": "wb-kw49-nachher"
   }
  ]
 }

@@ -1,0 +1,7 @@
+---
+// Quellen lesbar, mit Link, wo der Katalog einen hat (Zweitdurchsicht A10/A11)
+const { liste = [] } = Astro.props;
+---
+{liste.map((q, i) => (
+  <>{i > 0 && ' · '}{q.url ? <a href={q.url} rel="noopener">{q.titel}</a> : q.titel}</>
+))}

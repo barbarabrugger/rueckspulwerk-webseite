@@ -4,6 +4,7 @@ import Bild from '../components/Bild.astro';
 import Stufe from '../components/Stufe.astro';
 import paket from '../paket/paket.json';
 import { weg } from '../lib/weg.js';
+import seite from '../daten/seite.json';
 
 const z = paket.zahlen;
 const etappen = [
@@ -25,9 +26,9 @@ const etappen = [
 
   <section class="abschnitt">
     <div class="blatt">
-      <h2>Stand in Zahlen</h2>
+      <h2>So genau ist das Modell</h2>
       <div class="zahlen">
-        <div><b>{z.eintraege}</b><span>Bauteile mit Belegstufe</span></div>
+        <div><b>{z.eintraege}</b><span>Bauteile im Modell</span></div>
         <div><b>{z.belegt}</b><span>belegt</span></div>
         <div><b>{z.abgeleitet}</b><span>abgeleitet</span></div>
         <div><b>{z.geschaetzt}</b><span>geschätzt</span></div>
@@ -61,6 +62,29 @@ const etappen = [
     </div>
   </section>
 
+  {paket.werkstattbuch?.length > 0 && (
+    <section class="abschnitt">
+      <div class="blatt buch">
+        <div class="buch-text">
+          <h2>Werkstattbuch</h2>
+          <p>Jede Woche ein Vorher und Nachher aus derselben Kamera. Zuletzt, Woche {paket.werkstattbuch[0].woche}: {paket.werkstattbuch[0].titel}.</p>
+          <p><a href={weg('werkstattbuch')}>Zum Werkstattbuch</a></p>
+        </div>
+        <a href={weg('werkstattbuch')} class="buch-bild"><Bild name={paket.werkstattbuch[0].nachher} /></a>
+      </div>
+    </section>
+  )}
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <h2>Tiefer eintauchen</h2>
+      <div class="zwei">
+        <div class="feld"><h3><a href={weg('wie-weit')}>Wie weit ist was?</a></h3><p>Jeder Ort und jedes Thema, Jahrzehnt für Jahrzehnt: was belegt ist, was geschätzt und wo noch Lücken sind.</p></div>
+        <div class="feld"><h3><a href={weg('werkstattbuch')}>Werkstattbuch</a></h3><p>Jede Woche ein Vorher und Nachher aus derselben Kamera.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="abschnitt buehne">
     <div class="blatt">
       <h2 class="hell">Aus der Werkstatt</h2>
@@ -77,9 +101,9 @@ const etappen = [
 
   <section class="abschnitt">
     <div class="blatt">
-      <h2>Wochenstände</h2>
-      <p>Wenn ein Stück fertig geprüft ist, entsteht ein Wochenstand für Windows, macOS und Linux. Der letzte heisst <b>{z.wochenstand}</b>. Er geht vorerst an einen kleinen Kreis von Testerinnen und Testern, noch nicht öffentlich.</p>
-      <p>Wie ein Stück vom Hinweis bis zum Wochenstand kommt, steht auf <a href={weg('wie-gebaut')}>Wie gebaut</a>.</p>
+      <h2>Zum Ausprobieren</h2>
+      <p>Wenn ein Stück fertig geprüft ist, entsteht ein neuer Stand des Modells für Windows, macOS und Linux, zuletzt <b>{z.wochenstand}</b>. Er geht vorerst an einen kleinen Kreis von Testerinnen und Testern, noch nicht öffentlich.{seite.absenderin.email && <> Interesse? Schreib an <a href={`mailto:${seite.absenderin.email}`}>{seite.absenderin.email}</a>.</>}</p>
+      <p>Nach welchen Grundsätzen gebaut wird, steht auf <a href={weg('wie-gebaut')}>Wie gebaut</a>.</p>
     </div>
   </section>
 
@@ -100,6 +124,9 @@ const etappen = [
 
 <style>
   .hell { color: var(--buehnetext); }
+  .buch { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: center; }
+  .buch-text { display: grid; gap: 10px; }
+  .buch-bild { color: inherit; text-decoration: none; }
   .etappen { list-style: none; padding: 0; display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); border-top: 2px solid var(--tinte); }
   .etappen li { display: grid; grid-template-columns: auto 1fr; gap: 12px; padding: 14px 14px 14px 0; border-bottom: 1px solid var(--linie); }
   .etappen .nr { font-family: var(--titel); font-weight: 700; font-size: 2.2rem; line-height: 1; color: var(--leise); font-variant-numeric: tabular-nums; }

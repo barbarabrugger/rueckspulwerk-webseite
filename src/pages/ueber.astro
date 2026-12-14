@@ -3,15 +3,26 @@ import Rahmen from '../layouts/Rahmen.astro';
 import Billett from '../components/Billett.astro';
 import paket from '../paket/paket.json';
 import seite from '../daten/seite.json';
-import { weg } from '../lib/weg.js';
+import { weg, bild } from '../lib/weg.js';
 const a = seite.absenderin;
+// Gesucht: konkrete Lücken mit Ort und Zeit (Zweitdurchsicht B6). Nur Stellen, die im Modell offen sind.
+const gesucht = [
+  { ort: 'Automatenladen im Shopville', zeit: '1970er- und 1980er-Jahre', was: 'Die Wand mit den nummerierten Fächern' },
+  { ort: 'Kino «Rex» im Westpavillon der Halle', zeit: '1976–1985', was: 'Eingang und Leuchtschrift' },
+  { ort: 'Gleishalle, Enden der Perrons', zeit: 'vor 1988', was: 'Perrons und Gepäckperrons vor dem Umbau' },
+  { ort: 'Westtürme der grossen Halle', zeit: '1920–1935', was: 'Wann sie verschwanden' },
+  { ort: 'Strassenlaternen am Bahnhofplatz', zeit: 'jedes Jahrzehnt', was: 'Form und Standort' },
+];
+const betreff = encodeURIComponent('Foto für das Modell');
+const medienbilder = ['jahr-2026', 'querhalle-2026', 'gleishalle-1960'].filter((n) => paket.bilder[n]);
 ---
-<Rahmen titel="Über" beschreibung="Wer hinter dem Modell des Zürcher Hauptbahnhofs steht, wie man mitfährt und welche Lizenzen gelten."
+<Rahmen titel="Über" beschreibung="Wer hinter dem Modell des Zürcher Hauptbahnhofs steht, wie man mitmacht und welche Lizenzen gelten."
         aktiv="ueber" stand={{ angelegt: '14.12.2026', geprueft: paket.erzeugt, reife: 'Entwurf' }}>
   <div class="seitenkopf">
     <div class="blatt">
       <h1>Über</h1>
       <p class="vorspann">Rückspulwerk baut den Zürcher Hauptbahnhof nach, wie er war und wie er ist: aus Neugier auf Geschichte, Technik und Bau, und mit dem Anspruch, nichts zu behaupten, was sich nicht belegen lässt.</p>
+      <p>Rückspulwerk ist das Werk dahinter: Werkzeuge, Regeln und Prüfungen, mit denen sich ein Ort Jahr für Jahr zurückspulen lässt. Der Zürcher Hauptbahnhof ist die erste Rückspulung.</p>
     </div>
   </div>
 
@@ -26,24 +37,51 @@ const a = seite.absenderin;
         <h3>Haltung</h3>
         <ul class="liste">
           <li>Was belegt ist, ist belegt. Was fehlt, heisst «geschätzt».</li>
-          <li>Eigene Bilder statt Lagerware. Fotos Dritter nur mit freier Lizenz.</li>
+          <li>Fotos Dritter nur mit freier Lizenz.</li>
           <li>Namen von Firmen, Zügen und Läden stehen nur als Text, ohne ihre Zeichen.</li>
-          <li>Keine Statistik und keine Cookies auf dieser Seite.</li>
+          <li>Diese Seite hat keine Werbung, keine Statistik, keine Cookies.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="abschnitt" id="mitfahren">
+  <section class="abschnitt" id="mitmachen">
+    <span id="mitfahren" aria-hidden="true"></span>
     <div class="blatt">
-      <h2>Mitfahren</h2>
+      <h2>Mitmachen</h2>
       <div class="drei">
         <div class="feld"><h3>1 Wissen</h3><p>Ein Foto, ein Fahrplan, eine Erinnerung an den Bahnhof. Ein altes Bild aus dem Familienalbum hilft dem Modell mehr als alles andere.</p>
-          <p class="daten">Kontakt: {a.email ? a.email : <span class="offen-stelle">E-Mail folgt</span>}</p></div>
+          <p><a href="#gesucht">Was gerade gesucht ist</a></p></div>
         <div class="feld"><h3>2 Weitersagen</h3><p>Den Kanal <a href={seite.kanal.url} rel="noopener">{seite.kanal.name}</a> abonnieren, einen Film teilen.</p></div>
-        <div class="feld"><h3>3 Billett lösen</h3><p>Freiwillig, ein Betrag nach Wahl, ohne Gegenleistung.</p><p><a href={weg('billett')}>Zum Billett</a></p></div>
+        <div class="feld"><h3>3 Billett lösen</h3><p>Freiwillig, ein Betrag nach Wahl.</p><p><a href={weg('billett')}>Zum Billett</a></p></div>
+      </div>
+      <div class="gesucht" id="gesucht">
+        <h3>Gesucht</h3>
+        <ul>
+          {gesucht.map((g) => (
+            <li><b>{g.ort}</b><span class="daten">{g.zeit}</span><span>{g.was}</span></li>
+          ))}
+        </ul>
+        {a.email
+          ? <p><a class="knopf" href={`mailto:${a.email}?subject=${betreff}`}>Foto schicken</a> <span class="daten">an {a.email}</span></p>
+          : <p class="daten"><span class="offen-stelle">E-Mail folgt</span></p>}
       </div>
       <Billett klein />
+    </div>
+  </section>
+
+  <section class="abschnitt" id="medien">
+    <div class="blatt">
+      <h2>Für Medien</h2>
+      <p class="vorspann">Rückspulwerk baut den Zürcher Hauptbahnhof als Modell nach, Jahr für Jahr von 1847 bis heute. Jede Angabe sagt, wie sicher sie ist: mit Quelle belegt, daraus gerechnet oder geschätzt. Die Bilder unten gibt es in voller Grösse; für eine Verwendung bitte kurz {a.email ? <a href={`mailto:${a.email}`}>{a.email}</a> : 'uns'} anschreiben.</p>
+      <div class="drei">
+        {medienbilder.map((n) => (
+          <figure>
+            <a href={bild(paket.bilder[n].datei)}><img src={bild(paket.bilder[n].datei)} width={paket.bilder[n].breite} height={paket.bilder[n].hoehe} alt={paket.bilder[n].alt} loading="lazy" decoding="async" /></a>
+            <figcaption><span class="was">{paket.bilder[n].was}</span><span class="daten">{paket.bilder[n].legende} · {paket.bilder[n].breite} × {paket.bilder[n].hoehe} px</span></figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -53,7 +91,8 @@ const a = seite.absenderin;
       <div class="rollen">
         <table class="tafel">
           <tbody>
-            <tr><td><b>Modellbilder, Filme, Texte</b></td><td>© {paket.jahr} Rückspulwerk. Bitte frag, bevor du sie anderswo verwendest.</td></tr>
+            <tr><td><b>Modellbilder, Filme, Texte</b></td><td>© {paket.jahr} {a.name ? `${a.name} (${seite.name})` : seite.name}. Bitte frag, bevor du sie anderswo verwendest.</td></tr>
+            <tr><td><b>Fotos Dritter</b></td><td>Das Foto von 1959 auf der Startseite: <a href="https://commons.wikimedia.org/wiki/File:Pavillons_HB_Zuerich_1959.jpg" rel="noopener">Max Hellstern / ETH-Bibliothek Zürich</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">CC BY-SA 4.0</a>. Die Überlagerung mit dem Modell steht unter derselben Lizenz.</td></tr>
             <tr><td><b>Quellen</b></td><td>Das Modell stützt sich auf {paket.zahlen.quellen} Quellen: Pläne, Fotos, Zeitungen, Archive, Bücher und offene Daten. Aus geschützten Quellen stammen nur Fakten und Masse. Die Quellen stehen bei jeder Geschichte.</td></tr>
             <tr><td><b>Schriften</b></td><td>Barlow Condensed, Source Serif 4, IBM Plex Mono, alle unter der SIL Open Font License 1.1, von dieser Seite ausgeliefert.</td></tr>
             <tr><td><b>Namen</b></td><td>SBB, Zürich HB und andere Namen stehen hier nur, um zu sagen, was gemeint ist. {seite.fuss_satz}</td></tr>
@@ -66,5 +105,10 @@ const a = seite.absenderin;
 
 <style>
   .liste { padding-left: 1.1em; display: grid; gap: 4px; font-size: .98rem; }
-  #mitfahren .blatt { gap: 30px; }
+  #mitmachen .blatt { gap: 30px; }
+  .gesucht { display: grid; gap: 12px; }
+  .gesucht ul { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--tinte); }
+  .gesucht li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr); gap: 4px 18px; padding: 10px 0; border-bottom: 1px solid var(--linie); align-items: baseline; }
+  @media (max-width: 640px) { .gesucht li { grid-template-columns: 1fr; } }
+  .gesucht .knopf { margin-right: 10px; }
 </style>

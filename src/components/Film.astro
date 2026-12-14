@@ -6,7 +6,7 @@ const { film } = Astro.props;
 const b = film.vorschau ? paket.bilder[film.vorschau] : null;
 const link = `https://www.youtube.com/watch?v=${film.id}`;
 ---
-<article class="film" data-id={film.id}>
+<article class="film" data-id={film.id} id={`film-${film.id}`}>
   <div class="filmbild">
     {b && <img src={bild(b.datei)} width={b.breite} height={b.hoehe} alt={b.alt} loading="lazy" decoding="async" />}
     <button type="button" class="abspielen" aria-label={`${film.titel} hier abspielen (lädt YouTube)`}>

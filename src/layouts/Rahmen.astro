@@ -12,8 +12,12 @@ import seite from '../daten/seite.json';
 import paket from '../paket/paket.json';
 import { weg, datei, istVorschau } from '../lib/weg.js';
 
-const { titel, beschreibung, aktiv = null, stand = null } = Astro.props;
+const { titel, beschreibung, aktiv = null, stand = null, vorschaubild = 'teilen' } = Astro.props;
 const voll = titel ? `${titel} · ${seite.name}` : `${seite.name} · ${seite.untertitel}`;
+// Vorschaubild beim Teilen (Open Graph): absolute Adresse auf der echten Domain
+const site = Astro.site ? String(Astro.site).replace(/\/$/, '') : 'https://rueckspulwerk.ch';
+const ogBild = paket.bilder[vorschaubild] ?? paket.bilder['jahr-2026'];
+const ogAdresse = site + (Astro.url?.pathname ?? '/');
 ---
 <!doctype html>
 <html lang="de-CH">
@@ -21,8 +25,18 @@ const voll = titel ? `${titel} · ${seite.name}` : `${seite.name} · ${seite.unt
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{voll}</title>
-  <meta name="claude:search" content="Projekt-Webseite Rückspulwerk: ein Modell des Zürcher Hauptbahnhofs Jahr für Jahr von 1847 bis heute. Man blättert mit einem Jahresregler durch Modellbilder, liest belegte Geschichten, sieht die Werkstatt und die Filme. Kursbuch-Look bei Tag, Nachtfahrt in Tintenblau und Gold bei Nacht.">
   <meta name="description" content={beschreibung}>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={seite.name}>
+  <meta property="og:title" content={voll}>
+  <meta property="og:description" content={beschreibung}>
+  <meta property="og:url" content={ogAdresse}>
+  {ogBild && <meta property="og:image" content={`${site}/bilder/${ogBild.datei}`}>}
+  {ogBild && <meta property="og:image:width" content={String(ogBild.breite)}>}
+  {ogBild && <meta property="og:image:height" content={String(ogBild.hoehe)}>}
+  {ogBild && <meta property="og:image:alt" content={ogBild.alt}>}
+  <meta property="og:locale" content="de_CH">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f3ee">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10181d">
@@ -62,12 +76,7 @@ const voll = titel ? `${titel} · ${seite.name}` : `${seite.name} · ${seite.unt
     <slot />
     {stand && (
       <div class="blatt" style="margin-top:28px">
-        <p class="stand">
-          <span>Angelegt {stand.angelegt}</span>
-          <span>Geprüft {stand.geprueft}</span>
-          <span>Reife: {stand.reife}</span>
-          {stand.daten && <span>Daten: Stand {paket.erzeugt}</span>}
-        </p>
+        <p class="stand"><span>Aktualisiert {paket.erzeugt}</span></p>
       </div>
     )}
   </main>
@@ -78,11 +87,12 @@ const voll = titel ? `${titel} · ${seite.name}` : `${seite.name} · ${seite.unt
         <span>Filme auf YouTube: <a href={seite.kanal.url} rel="noopener">{seite.kanal.name}</a></span>
         <a href={weg('billett')}>Billett lösen</a>
         <a href={weg('ueber') + '#lizenzen'}>Quellen und Lizenzen</a>
+        <a href={weg('ueber') + '#medien'}>Für Medien</a>
         <a href={weg('impressum')}>Impressum</a>
         <a href={weg('datenschutz')}>Datenschutz</a>
       </div>
       <p class="satz">{seite.fuss_satz}</p>
-      <p class="satz">Modellbilder und Texte © {paket.jahr} {seite.name}. Keine Cookies, keine Statistik, Schriften von dieser Seite.</p>
+      <p class="satz">Diese Seite hat keine Werbung, keine Statistik und keine Cookies. Die Schriften kommen von dieser Seite.</p>
     </div>
   </footer>
 

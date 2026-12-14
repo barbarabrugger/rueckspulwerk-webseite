@@ -1,0 +1,77 @@
+---
+// «Wie weit ist was?»: öffentliche Fassung der Reifegrad-Karte (Entscheid «ins beste Licht» Nr. 8, 14.12.2026).
+// Nur Name, Gruppe und Stufe je Jahrzehnt; keine Befundnummern, Datensätze oder internen Ziele.
+import Rahmen from '../layouts/Rahmen.astro';
+import paket from '../paket/paket.json';
+import { weg } from '../lib/weg.js';
+const r = paket.reifegrad;
+const stufen = [
+  { id: 'belegt', name: 'belegt', was: 'im Mittel mit Quelle' },
+  { id: 'teils', name: 'teils belegt', was: 'im Mittel aus Belegtem gerechnet' },
+  { id: 'geschaetzt', name: 'geschätzt', was: 'im Mittel ohne Quelle, so markiert' },
+  { id: 'ohne', name: 'gebaut, ohne Angabe', was: 'da, aber noch ohne Belegstufe' },
+  { id: 'luecke', name: 'Lücke', was: 'gab es damals, fehlt im Modell noch' },
+  { id: 'nicht', name: 'gab es noch nicht', was: '' },
+];
+const kurz = (j) => `${String(j).slice(2)}er`;
+---
+<Rahmen titel="Wie weit ist was?" beschreibung="Wie weit das Modell des Zürcher Hauptbahnhofs je Ort, Thema und Jahrzehnt ist: belegt, geschätzt oder noch eine Lücke."
+        aktiv="werkstatt" stand={{ daten: true }}>
+  <div class="seitenkopf">
+    <div class="blatt">
+      <p class="daten"><a href={weg('werkstatt')}>Werkstatt</a> / Wie weit ist was?</p>
+      <h1>Wie weit ist was?</h1>
+      <p class="vorspann">Jede Zeile ein Ort oder ein Thema, jede Spalte ein Jahrzehnt. Die Farbe sagt, wie gut belegt ist, was das Modell dort zeigt.</p>
+    </div>
+  </div>
+
+  <section class="abschnitt">
+    <div class="blatt">
+      <ul class="legende-r" aria-label="Legende">
+        {stufen.map((s) => <li><i class={`z ${s.id}`}></i><b>{s.name}</b>{s.was && <span class="daten"> · {s.was}</span>}</li>)}
+      </ul>
+      <div class="rollen">
+        <table class="karte" style={`--n:${r.jahrzehnte.length}`}>
+          <thead>
+            <tr><th scope="col"><span class="sprung">Ort oder Thema</span></th>{r.jahrzehnte.map((j) => <th scope="col" class="jz">{kurz(j)}</th>)}</tr>
+          </thead>
+          {r.gruppen.map((g) => (
+            <tbody>
+              <tr class="gruppe"><th scope="rowgroup" colspan={r.jahrzehnte.length + 1}>{g}</th></tr>
+              {r.zeilen.filter((z) => z.gruppe === g).map((z) => (
+                <tr>
+                  <th scope="row">{z.name}</th>
+                  {z.zellen.map((s, i) => (
+                    <td><i class={`z ${s}`} title={`${z.name}, ${r.jahrzehnte[i]}er: ${stufen.find((x) => x.id === s)?.name ?? s}`}></i></td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      {r.luecken?.length > 0 && (
+        <p>Die grössten Lücken zurzeit: {r.luecken.join(', ')}. Wer dazu ein Foto oder einen Plan hat, hilft am meisten: <a href={weg('ueber') + '#gesucht'}>Was gesucht ist</a>.</p>
+      )}
+      <p class="daten">Gerechnet aus den Daten des Modells. Eine Zelle zeigt den Mittelwert aller Bauteile dieser Zeile in diesem Jahrzehnt.</p>
+    </div>
+  </section>
+</Rahmen>
+
+<style>
+  .legende-r { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: .95rem; }
+  .legende-r li { display: inline-flex; align-items: center; gap: 8px; }
+  .karte { border-collapse: separate; border-spacing: 2px; width: 100%; min-width: 760px; font-size: .9rem; }
+  .karte th { text-align: left; font-weight: 400; padding: 2px 10px 2px 0; white-space: nowrap; }
+  .karte th.jz { font-family: var(--daten); font-size: .7rem; color: var(--leise); text-align: center; padding: 0 0 4px; }
+  .karte .gruppe th { font-family: var(--titel); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding-top: 14px; color: var(--leise); }
+  .karte td { padding: 0; }
+  .z { display: block; height: 22px; min-width: 18px; border-radius: 3px; }
+  .legende-r .z { width: 22px; height: 16px; }
+  .z.belegt { background: var(--belegt); }
+  .z.teils { background: repeating-linear-gradient(90deg, var(--abgeleitet) 0 6px, color-mix(in srgb, var(--abgeleitet) 55%, transparent) 6px 9px); }
+  .z.geschaetzt { background: repeating-linear-gradient(45deg, var(--geschaetzt) 0 3px, color-mix(in srgb, var(--geschaetzt) 45%, transparent) 3px 6px); }
+  .z.ohne { background: var(--offen); opacity: .6; }
+  .z.luecke { background: transparent; border: 2px dashed var(--geschaetzt); }
+  .z.nicht { background: var(--flaeche); }
+</style>
