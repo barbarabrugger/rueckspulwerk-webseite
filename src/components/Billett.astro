@@ -13,7 +13,7 @@ const aktiv = seite.billett.aktiv && seite.billett.url;
     <div class="b-fuss"><span>Einfach · Gültig immer</span><span class="b-druck">{paket.datum_kurz}</span></div>
   </div>
   <div class="b-text">
-    <p>Die Fahrt durch die Zeit ist gratis und bleibt es. Wenn dir die Zeitreise Freude macht, kannst du freiwillig etwas beitragen. Es fliesst in Rechenleistung, Daten und Bilder für das Modell. Du bekommst dafür nichts ausser einem herzlichen Dank.</p>
+    <p>Die Fahrt durch die Zeit ist gratis. Wenn dir die Zeitreise Freude macht, kannst du freiwillig etwas beitragen. Es fliesst in Rechenleistung, Daten und Bilder für das Modell. Du bekommst dafür nichts ausser einem herzlichen Dank.</p>
     {aktiv
       ? <a class="knopf" href={seite.billett.url} rel="noopener">Billett lösen</a>
       : <button class="knopf" type="button" disabled aria-describedby="billett-zu">Schalter noch geschlossen</button>}

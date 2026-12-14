@@ -1,7 +1,7 @@
 {
  "schleuse": "Export nur Freigegebenes, siehe Liste unten",
- "erzeugt": "2026-12-14T15:10:03+01:00",
- "stand": "55b3ea9",
+ "erzeugt": "2026-12-14T16:42:27+01:00",
+ "stand": "62c03e1",
  "dateien": {
   ".github/workflows/bauen.yml": "2b28e7fc94b6a78e",
   "LIESMICH.md": "363844ff076ced96",
@@ -44,7 +44,7 @@
   "public/bilder/shopville-2026.jpg": "29a68d8046193097",
   "public/zeichen.svg": "3c9bad1215c08283",
   "src/components/Bild.astro": "21b905caf1dd9022",
-  "src/components/Billett.astro": "bc3f7a66ca91b839",
+  "src/components/Billett.astro": "1f95d3412793c598",
   "src/components/Film.astro": "134a3b36a14f4d9d",
   "src/components/Stufe.astro": "383d143f918a9b29",
   "src/daten/seite.json": "a5ed57a662a4f49b",
@@ -60,7 +60,7 @@
   "src/pages/ueber.astro": "f1dee2838aaea709",
   "src/pages/werkstatt.astro": "e2285354c6004732",
   "src/pages/wie-gebaut.astro": "1fe10b4b859af39a",
-  "src/paket/paket.json": "a63bc0002af8a7ee",
+  "src/paket/paket.json": "cca14ec0389d016c",
   "src/styles/grund.css": "7c15ccc216742bc2"
  }
 }
