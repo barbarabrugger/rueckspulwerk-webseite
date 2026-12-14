@@ -10,7 +10,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/grund.css';
 import seite from '../daten/seite.json';
 import paket from '../paket/paket.json';
-import { weg, istVorschau } from '../lib/weg.js';
+import { weg, datei, istVorschau } from '../lib/weg.js';
 
 const { titel, beschreibung, aktiv = null, stand = null } = Astro.props;
 const voll = titel ? `${titel} · ${seite.name}` : `${seite.name} · ${seite.untertitel}`;
@@ -27,7 +27,7 @@ const voll = titel ? `${titel} · ${seite.name}` : `${seite.name} · ${seite.unt
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f3ee">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10181d">
   {istVorschau && <meta name="robots" content="noindex, nofollow">}
-  <link rel="icon" type="image/svg+xml" href={istVorschau ? 'zeichen.svg' : '/zeichen.svg'}>
+  <link rel="icon" type="image/svg+xml" href={datei('zeichen.svg')}>
   <script is:inline>
     // Tag | Nacht: folgt dem Gerät; eine Wahl merkt sich nur dieser Browser.
     try { var m = localStorage.getItem('rsw-modus'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {}

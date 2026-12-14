@@ -15,6 +15,11 @@
     "url": null,
     "_hinweis": "Der Knopf bleibt aus, solange kein Zahlungsweg gewählt ist."
   },
+  "aufschalten": true,
+  "adresse": {
+    "basis": "/rueckspulwerk-webseite/",
+    "_hinweis": "Unterpfad auf github.io, solange rueckspulwerk.ch nicht auf die Seite zeigt. Mit eigener Domain auf \"/\" setzen. aufschalten=true: die Action stellt main auf GitHub Pages (Barbara 14.12.2026 13:44)."
+  },
   "hosting": "GitHub Pages (GitHub Inc., USA, nach dem Swiss-US Data Privacy Framework zertifiziert)",
   "nav": [
     { "weg": "", "text": "Start" },

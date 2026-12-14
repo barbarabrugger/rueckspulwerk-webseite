@@ -1,6 +1,6 @@
 # Baut die Seite bei jedem Push und Pull Request.
-# Aufgeschaltet (GitHub Pages) wird nur von main und nur, wenn die
-# Repo-Variable AUFSCHALTEN den Wert «ja» hat. Diese setzt erst Barbaras Ja.
+# Auf GitHub Pages gestellt wird nur main, und nur wenn in src/daten/seite.json
+# «aufschalten» true ist (setzt erst Barbaras Ja). Der Unterpfad kommt aus «adresse.basis».
 name: Seite bauen
 on:
   push:
@@ -15,6 +15,8 @@ concurrency:
 jobs:
   bauen:
     runs-on: ubuntu-latest
+    outputs:
+      an: ${{ steps.schalter.outputs.an }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -23,14 +25,16 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run build
-      - if: github.ref == 'refs/heads/main' && vars.AUFSCHALTEN == 'ja'
+      - id: schalter
+        run: node -e "const s=require('./src/daten/seite.json'); console.log('an=' + (s.aufschalten === true && process.env.GITHUB_REF === 'refs/heads/main'))" >> "$GITHUB_OUTPUT"
+      - if: steps.schalter.outputs.an == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   aufschalten:
-    if: github.ref == 'refs/heads/main' && vars.AUFSCHALTEN == 'ja'
     needs: bauen
+    if: needs.bauen.outputs.an == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
