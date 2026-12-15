@@ -1,8 +1,8 @@
 {
- "erzeugt": "14.12.2026",
- "datum_kurz": "14.12.26",
+ "erzeugt": "15.12.2026",
+ "datum_kurz": "15.12.26",
  "jahr": 2026,
- "stand": "032e0dda",
+ "stand": "4bf1c228",
  "zahlen": {
   "quellen": 301,
   "eintraege": 1518,
@@ -34,7 +34,7 @@
      "breite": 1200
     }
    ],
-   "alt": "Modellbild 1847: Blick von Südwesten über Zürich auf das Bahnhofareal mit dem ersten Bahnhof an der Limmat",
+   "alt": "Modellbild 1847: vom Gleisfeld aus gesehen, die Gleise führen in die zwei hölzernen Hallen des ersten Bahnhofs",
    "was": "1847 · Erster Bahnhof, Bahn nach Baden",
    "jahr": 1847,
    "legende": "Modellbild · Jahr 1847",
@@ -57,7 +57,7 @@
      "breite": 1200
     }
    ],
-   "alt": "Modellbild 1871: dieselbe Kamera, jetzt steht die grosse Halle von 1871 mit dunklem Dach",
+   "alt": "Modellbild 1871: auf den Gleisen in der grossen Halle, die Gleise führen bis ans Hallenende",
    "was": "1871 · Die grosse Halle ist eröffnet",
    "jahr": 1871,
    "legende": "Modellbild · Jahr 1871",
@@ -80,7 +80,7 @@
      "breite": 1200
     }
    ],
-   "alt": "Modellbild 1933: die Stadt ist dicht gewachsen, vor der alten Halle liegt die neue Gleishalle",
+   "alt": "Modellbild 1933: unter der neuen Gleishalle, die Gleise enden an Prellböcken vor der alten Halle",
    "was": "1933 · Mit Gleishalle, die alte Halle ohne Gleise",
    "jahr": 1933,
    "legende": "Modellbild · Jahr 1933",
@@ -103,7 +103,7 @@
      "breite": 1200
     }
    ],
-   "alt": "Modellbild 1960: Bahnhof mit Gleishalle und Gleisfeld, noch ohne Bauten unter dem Bahnhofplatz",
+   "alt": "Modellbild 1960: unter der Gleishalle, dahinter in der alten Halle der Pavillon",
    "was": "1960 · Vor dem Shopville",
    "jahr": 1960,
    "legende": "Modellbild · Jahr 1960",
@@ -126,7 +126,7 @@
      "breite": 1200
     }
    ],
-   "alt": "Modellbild 1975: der Bahnhof mit Gleishalle, unter dem Bahnhofplatz liegt seit 1970 das Shopville",
+   "alt": "Modellbild 1975: unter der Gleishalle, die Gleise enden vor der alten Halle",
    "was": "1975 · Mit Shopville unter dem Bahnhofplatz",
    "jahr": 1975,
    "legende": "Modellbild · Jahr 1975",
@@ -149,7 +149,7 @@
      "breite": 1200
     }
    ],
-   "alt": "Modellbild 1985: der Bahnhof fünf Jahre vor der S-Bahn",
+   "alt": "Modellbild 1985: unter der Gleishalle, die Gleise enden vor der alten Halle",
    "was": "1985 · Fünf Jahre vor der S-Bahn",
    "jahr": 1985,
    "legende": "Modellbild · Jahr 1985",
@@ -172,7 +172,7 @@
      "breite": 1200
     }
    ],
-   "alt": "Modellbild 1990: der Bahnhof mit dem neuen Tiefbahnhof Museumstrasse für die S-Bahn",
+   "alt": "Modellbild 1990: unter der Gleishalle, die Gleise enden vor der alten Halle",
    "was": "1990 · S-Bahn, Bahnhof Museumstrasse",
    "jahr": 1990,
    "legende": "Modellbild · Jahr 1990",
@@ -186,7 +186,7 @@
    "breite": 1200,
    "hoehe": 630,
    "varianten": [],
-   "alt": "Das Modell des Zürcher Hauptbahnhofs von oben, Jahr 2026",
+   "alt": "Modell des Zürcher Hauptbahnhofs 2026: Blick von den Gleisen in die Halle",
    "was": null,
    "jahr": 2026,
    "legende": "Modellbild · Jahr 2026",
@@ -209,7 +209,7 @@
      "breite": 1200
     }
    ],
-   "alt": "Modellbild 2026: der Bahnhof heute, mit dem Durchgangsbahnhof Löwenstrasse unter den Gleisen",
+   "alt": "Modellbild 2026: unter der Gleishalle, hinter den Prellböcken die Halle von heute",
    "was": "2026 · Heute, mit Löwenstrasse",
    "jahr": 2026,
    "legende": "Modellbild · Jahr 2026",
