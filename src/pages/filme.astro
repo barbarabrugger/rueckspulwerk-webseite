@@ -48,8 +48,8 @@ const filme = [...paket.filme].reverse(); // neuster zuerst
   .filmbild { position: relative; aspect-ratio: 9 / 16; max-height: 560px; background: var(--buehne); overflow: hidden; }
   .filmbild img, .filmbild iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
   .abspielen { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); display: inline-flex; gap: 8px; align-items: center;
-    min-height: 48px; padding: 10px 20px; background: rgba(12,19,23,.86); color: #f1e8d6; border: 2px solid #e9b65c; cursor: pointer;
+    min-height: 48px; padding: 10px 20px; background: var(--buehne); color: var(--buehnetext); border: 0; border-top: 2px solid var(--gold); cursor: pointer;
     font-family: var(--titel); font-weight: 600; font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; }
-  .abspielen:hover { background: #e9b65c; color: #17232b; }
+  .abspielen:hover { background: var(--gold); color: var(--auf-gold); }
   .filmtext { display: grid; gap: 6px; }
 </style>

@@ -200,31 +200,32 @@ const beweis = ['beweis-foto-1959', 'beweis-modell-1960', 'beweis-ueberlagert'].
   /* gleiche Flucht wie Kopf und Text: Bild beginnt dort, wo das Logo beginnt */
   .rahmen-regler { max-width: calc(var(--breite) + 40px); padding: 0 20px; }
   @media (max-width: 760px) { .rahmen-regler { padding: 0; } .regler { padding-left: 18px !important; padding-right: 18px !important; } }
-  .bildstapel { position: relative; aspect-ratio: 16 / 9; max-height: 70vh; width: 100%; overflow: hidden; background: #0a1014; }
+  .bildstapel { position: relative; aspect-ratio: 16 / 9; max-height: 70vh; width: 100%; overflow: hidden; background: var(--buehne); }
   .bildstapel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease; }
   .bildstapel img.an { opacity: 1; }
-  /* Akt 1: Titel im Startbild, auf einem Verlauf, damit er auf jedem Jahr lesbar bleibt */
-  .titelblock { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(40px, 8vw, 120px) clamp(18px, 3vw, 36px) clamp(18px, 2.6vw, 32px);
-    display: grid; gap: 10px; justify-items: start; color: #f1e8d6;
-    background: linear-gradient(to top, rgba(10,16,20,.88) 0%, rgba(10,16,20,.62) 55%, rgba(10,16,20,0) 100%); }
+  /* Akt 1: Titel im Startbild, auf einer eckigen Tafel der Bühne mit Goldkante (Design System: kein Verlauf, kein Glühen),
+     damit er auf jedem Jahr lesbar bleibt */
+  .titelblock { position: absolute; left: 0; bottom: 0; max-width: min(100%, 46rem);
+    padding: clamp(14px, 2vw, 24px) clamp(18px, 2.6vw, 32px) clamp(16px, 2.2vw, 26px);
+    display: grid; gap: 10px; justify-items: start; color: var(--buehnetext); background: var(--buehne); border-top: 2px solid var(--gold); }
   .dachzeile { font-family: var(--daten); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 0; }
-  .titelblock h1 { font-size: clamp(2rem, 4.6vw, 3.9rem); max-width: 16ch; color: #f1e8d6; text-shadow: 0 2px 18px rgba(10,16,20,.6); }
-  .unterzeile { font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 46ch; color: #f1e8d6; }
+  .titelblock h1 { font-size: clamp(2rem, 4.6vw, 3.9rem); max-width: 16ch; color: var(--buehnetext); }
+  .unterzeile { font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 46ch; color: var(--buehnetext); }
   .titelblock .knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-  .titelblock .knopf { background: var(--gold); color: #17232b; }
-  .titelblock .knopf:hover { background: #f1e8d6; color: #17232b; }
-  .titelblock .knopf.zweit { background: transparent; color: #f1e8d6; border: 1px solid #c9c2b2; }
+  .titelblock .knopf { background: var(--gold); color: var(--auf-gold); }
+  .titelblock .knopf:hover { background: var(--buehnetext); color: var(--auf-gold); }
+  .titelblock .knopf.zweit { background: transparent; color: var(--buehnetext); border: 1px solid var(--buehneleise); }
   .titelblock .knopf.zweit:hover { border-color: var(--gold); color: var(--gold); }
   /* Auf schmalen Bildschirmen steht der Titel unter dem Bild, das Bild bleibt frei */
   @media (max-width: 760px) {
     .bildstapel { overflow: visible; aspect-ratio: auto; max-height: none; }
     .bildstapel::before { content: ""; display: block; aspect-ratio: 16 / 9; }
     .bildstapel img { height: auto; aspect-ratio: 16 / 9; bottom: auto; }
-    .titelblock { position: static; background: none; padding: 18px 18px 6px; }
+    .titelblock { position: static; max-width: none; border-top: 0; padding: 18px 18px 6px; }
   }
   /* Jahrzahl klein am Regler statt auf den Dächern */
   .regler-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .jahrzahl { margin: 0; font-family: var(--titel); font-weight: 700; font-size: 2.2rem; line-height: 1; color: var(--gold);
+  .jahrzahl { margin: 0; font-family: var(--titel); font-weight: 600; font-size: 2.2rem; line-height: 1; color: var(--gold);
     font-variant-numeric: tabular-nums; perspective: 600px; }
   .jahrzahl span { display: inline-block; transform-origin: 50% 60%; }
   .jahrzahl span.klapp { animation: klapp .32s ease-out; }
@@ -241,7 +242,7 @@ const beweis = ['beweis-foto-1959', 'beweis-modell-1960', 'beweis-ueberlagert'].
     border-radius: 50%; background: var(--gold); border: 3px solid var(--buehne); box-shadow: 0 0 0 1px var(--gold); }
   .regler input::-moz-range-thumb { width: calc(var(--d) - 6px); height: calc(var(--d) - 6px); border-radius: 50%; background: var(--gold);
     border: 3px solid var(--buehne); box-shadow: 0 0 0 1px var(--gold); }
-  .regler input:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+  .regler input:focus-visible { outline: 3px solid var(--fokus); outline-offset: 4px; }
   .marken { position: relative; height: 34px; font-family: var(--daten); font-size: .8rem; }
   .marken button { all: unset; cursor: pointer; position: absolute; top: 0; padding: 6px 4px;
     left: calc(var(--d) / 2 + (100% - var(--d)) * var(--p)); transform: translateX(-50%); color: var(--buehneleise); white-space: nowrap; }
@@ -249,7 +250,7 @@ const beweis = ['beweis-foto-1959', 'beweis-modell-1960', 'beweis-ueberlagert'].
   .marken button:last-child { transform: translateX(calc(-100% + var(--d) / 2 + 4px)); }
   .marken button:hover { color: var(--buehnetext); }
   .marken button[aria-pressed="true"] { color: var(--gold); }
-  .marken button:focus-visible { outline: 3px solid var(--gold); outline-offset: 0; }
+  .marken button:focus-visible { outline: 3px solid var(--fokus); outline-offset: 0; }
   @media (max-width: 520px) { .marken { font-size: .7rem; } }
   .legende { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; padding-bottom: 6px; }
   .legende .daten { color: var(--buehneleise); font-size: .72rem; }

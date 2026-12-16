@@ -2,7 +2,6 @@
 // Rahmen jeder Seite: Kopf mit Navigation und Schalter «Tag | Nacht», Stand-Zeile, Fuss.
 import '@fontsource/barlow-condensed/latin-500.css';
 import '@fontsource/barlow-condensed/latin-600.css';
-import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/source-serif-4/latin-400.css';
 import '@fontsource/source-serif-4/latin-400-italic.css';
 import '@fontsource/source-serif-4/latin-600.css';
@@ -11,6 +10,7 @@ import '../styles/grund.css';
 import seite from '../daten/seite.json';
 import paket from '../paket/paket.json';
 import { weg, datei, istVorschau } from '../lib/weg.js';
+import Massstab from '../components/Massstab.astro';
 
 const { titel, beschreibung, aktiv = null, stand = null, vorschaubild = 'teilen' } = Astro.props;
 const voll = titel ? `${titel} · ${seite.name}` : `${seite.name} · ${seite.untertitel}`;
@@ -81,6 +81,7 @@ const ogAdresse = site + (Astro.url?.pathname ?? '/');
     )}
   </main>
 
+  <div class="blatt fuss-massstab"><Massstab /></div>
   <footer class="fuss">
     <div class="blatt">
       <div class="reihe">

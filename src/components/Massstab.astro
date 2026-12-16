@@ -1,0 +1,11 @@
+---
+// Massstab aus dem Kanalbanner (Design System Rückspulwerk, Komponente «Massstab»):
+// Striche im Takt 1 · 5 · 10, links in Gold, ab der Mitte blass. Rein schmückend, nie animiert.
+const striche = Array.from({ length: 120 }, (_, i) => {
+  const lang = i % 10 === 0, mittel = i % 5 === 0;
+  return { x: 4 + i * 8, y: lang ? 2 : mittel ? 12 : 20, h: lang ? 28 : mittel ? 18 : 10, fern: i > 65 };
+});
+---
+<svg class="massstab" viewBox="0 0 964 30" preserveAspectRatio="xMinYMax slice" aria-hidden="true" focusable="false">
+  {striche.map((s) => <rect class={s.fern ? 'fern' : undefined} x={s.x} y={s.y} width="2" height={s.h} fill="currentColor" />)}
+</svg>

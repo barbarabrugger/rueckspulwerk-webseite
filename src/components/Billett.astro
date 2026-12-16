@@ -23,7 +23,7 @@ const aktiv = seite.billett.aktiv && seite.billett.url;
 
 <style>
   .billett-block { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: center; }
-  .billett { --karton: #efe3c4; --druck: #17232b; aspect-ratio: 1.87; max-width: 440px; width: 100%;
+  .billett { aspect-ratio: 1.87; max-width: 440px; width: 100%;
     background: var(--karton); color: var(--druck); border-radius: 4px; position: relative;
     box-shadow: 0 1px 0 rgba(0,0,0,.18), 0 10px 24px -12px rgba(0,0,0,.45);
     display: grid; grid-template-rows: auto 1fr auto auto; padding: 5% 6% 4%; gap: 2px;
@@ -33,13 +33,13 @@ const aktiv = seite.billett.aktiv && seite.billett.url;
   .billett::before { left: -7px; } .billett::after { right: -7px; }
   .b-kopf { display: flex; justify-content: space-between; font-family: var(--daten); font-size: clamp(.6rem, 1.6vw, .74rem);
     letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
-  .b-titel { font-family: var(--titel); font-weight: 700; font-size: clamp(2rem, 6vw, 3.1rem); line-height: .95;
+  .b-titel { font-family: var(--titel); font-weight: 600; font-size: clamp(2rem, 6vw, 3.1rem); line-height: .95;
     text-transform: uppercase; align-self: center; }
   .b-strecke { font-family: var(--titel); font-weight: 500; font-size: clamp(1rem, 2.6vw, 1.3rem); letter-spacing: .04em; text-transform: uppercase; }
   .b-strecke span { margin-left: .4em; }
   .b-fuss { display: flex; justify-content: space-between; align-items: end; font-family: var(--daten);
     font-size: clamp(.58rem, 1.5vw, .7rem); letter-spacing: .08em; text-transform: uppercase; }
-  .b-druck { color: #7a2e12; transform: rotate(-4deg); border: 1px solid currentColor; padding: 1px 5px; letter-spacing: .04em; }
+  .b-druck { color: var(--stempel); transform: rotate(-4deg); border: 1px solid currentColor; padding: 1px 5px; letter-spacing: .04em; }
   .b-text { display: grid; gap: 12px; justify-items: start; }
   .klein .billett { max-width: 330px; }
 </style>
